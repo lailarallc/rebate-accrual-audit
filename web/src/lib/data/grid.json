@@ -1,0 +1,841 @@
+{
+ "programs": [
+  {
+   "key": "volume_rebate",
+   "label": "Distributor volume rebate",
+   "members": [
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 115821,
+       "size": 2
+      },
+      "2": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 132003,
+       "size": 2
+      },
+      "3": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 125646,
+       "size": 2
+      },
+      "4": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 91012,
+       "size": 1
+      }
+     },
+     "control": false,
+     "id": "D001",
+     "method": "Flat budget rate",
+     "name": "Braylcrest Equipment Supply",
+     "policy": "P2",
+     "year_gap_cents": 464482
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 2136,
+       "size": 0
+      },
+      "2": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -4027,
+       "size": 0
+      },
+      "3": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 2574,
+       "size": 0
+      },
+      "4": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 1642,
+       "size": 0
+      }
+     },
+     "control": true,
+     "id": "D002",
+     "method": "Rules on total volume",
+     "name": "Fenwmont Supply Co.",
+     "policy": "P4",
+     "year_gap_cents": 2325
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      },
+      "2": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      },
+      "3": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      },
+      "4": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D003",
+     "method": "Tier rate, no lookback",
+     "name": "Ilskdale Equipment Supply",
+     "policy": "P3",
+     "year_gap_cents": -1337700
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 159760,
+       "size": 2
+      },
+      "2": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 189317,
+       "size": 2
+      },
+      "3": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "4": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 158607,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D004",
+     "method": "Flat budget rate",
+     "name": "Dornstead HVAC Supply",
+     "policy": "P2",
+     "year_gap_cents": 507684
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      },
+      "2": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      },
+      "3": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      },
+      "4": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -334425,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D005",
+     "method": "Tier rate, no lookback",
+     "name": "Sorvmont HVAC Supply",
+     "policy": "P3",
+     "year_gap_cents": -1337700
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 2294,
+       "size": 0
+      },
+      "2": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 4323,
+       "size": 0
+      },
+      "3": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -3047,
+       "size": 0
+      },
+      "4": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -1934,
+       "size": 0
+      }
+     },
+     "control": true,
+     "id": "D006",
+     "method": "Flat budget rate",
+     "name": "Braylridge Distribution",
+     "policy": "P2",
+     "year_gap_cents": 1636
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -1029,
+       "size": 0
+      },
+      "2": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -3721,
+       "size": 0
+      },
+      "3": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -3072,
+       "size": 0
+      },
+      "4": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -2279,
+       "size": 0
+      }
+     },
+     "control": true,
+     "id": "D007",
+     "method": "Last year's rate",
+     "name": "Tarvworth Supply Co.",
+     "policy": "P1",
+     "year_gap_cents": -10101
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 98349,
+       "size": 1
+      },
+      "2": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 210572,
+       "size": 2
+      },
+      "3": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 254020,
+       "size": 2
+      },
+      "4": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 129877,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D008",
+     "method": "Rules on total volume",
+     "name": "Holvstead Equipment Supply",
+     "policy": "P4",
+     "year_gap_cents": 692818
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 73320,
+       "size": 1
+      },
+      "2": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 100403,
+       "size": 2
+      },
+      "3": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 95988,
+       "size": 1
+      },
+      "4": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 132076,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D009",
+     "method": "Flat budget rate",
+     "name": "Quenstead Supply Co.",
+     "policy": "P2",
+     "year_gap_cents": 401787
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "growth_misjudged",
+       "driver_label": "Growth bonus misjudged",
+       "gap_cents": 35554,
+       "size": 1
+      },
+      "2": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -42922,
+       "size": 1
+      },
+      "3": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -20946,
+       "size": 1
+      },
+      "4": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -39710,
+       "size": 1
+      }
+     },
+     "control": false,
+     "id": "D010",
+     "method": "Tier rate, no lookback",
+     "name": "Quenrick Distribution",
+     "policy": "P3",
+     "year_gap_cents": -68024
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 4940,
+       "size": 0
+      },
+      "2": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -3355,
+       "size": 0
+      },
+      "3": {
+       "direction": "under",
+       "driver": "tier_misjudged",
+       "driver_label": "Tier misjudged",
+       "gap_cents": -73103,
+       "size": 1
+      },
+      "4": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 5003,
+       "size": 0
+      }
+     },
+     "control": false,
+     "id": "D011",
+     "method": "Last year's rate",
+     "name": "Ulsthurst HVAC Supply",
+     "policy": "P1",
+     "year_gap_cents": -66515
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 266268,
+       "size": 2
+      },
+      "2": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 559825,
+       "size": 3
+      },
+      "3": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 287604,
+       "size": 2
+      },
+      "4": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 272271,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D012",
+     "method": "Rules on total volume",
+     "name": "Tambcrest Supply Co.",
+     "policy": "P4",
+     "year_gap_cents": 1385968
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 42889,
+       "size": 1
+      },
+      "2": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 40765,
+       "size": 1
+      },
+      "3": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 56553,
+       "size": 1
+      },
+      "4": {
+       "direction": "over",
+       "driver": "stale_booking_rate",
+       "driver_label": "Stale booking rate",
+       "gap_cents": 56904,
+       "size": 1
+      }
+     },
+     "control": false,
+     "id": "D013",
+     "method": "Flat budget rate",
+     "name": "Ilskridge Equipment Supply",
+     "policy": "P2",
+     "year_gap_cents": 197111
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "2": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "3": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -1,
+       "size": 0
+      },
+      "4": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      }
+     },
+     "control": false,
+     "id": "D014",
+     "method": "Last year's rate",
+     "name": "Delmdale Distribution",
+     "policy": "P1",
+     "year_gap_cents": -1
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "growth_misjudged",
+       "driver_label": "Growth bonus misjudged",
+       "gap_cents": 52190,
+       "size": 1
+      },
+      "2": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "3": {
+       "direction": "over",
+       "driver": "growth_misjudged",
+       "driver_label": "Growth bonus misjudged",
+       "gap_cents": 106275,
+       "size": 2
+      },
+      "4": {
+       "direction": "over",
+       "driver": "growth_misjudged",
+       "driver_label": "Growth bonus misjudged",
+       "gap_cents": 74803,
+       "size": 1
+      }
+     },
+     "control": false,
+     "id": "D015",
+     "method": "Last year's rate",
+     "name": "Varnstead Equipment Supply",
+     "policy": "P1",
+     "year_gap_cents": 233268
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 747,
+       "size": 0
+      },
+      "2": {
+       "direction": "over",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 1616,
+       "size": 0
+      },
+      "3": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -3309,
+       "size": 0
+      },
+      "4": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -3545,
+       "size": 0
+      }
+     },
+     "control": true,
+     "id": "D016",
+     "method": "Tier rate, no lookback",
+     "name": "Sorvstead Supply Co.",
+     "policy": "P3",
+     "year_gap_cents": -4491
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 396673,
+       "size": 2
+      },
+      "2": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 825809,
+       "size": 3
+      },
+      "3": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 612460,
+       "size": 3
+      },
+      "4": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 380638,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "D017",
+     "method": "Rules on total volume",
+     "name": "Ostrcrest HVAC Supply",
+     "policy": "P4",
+     "year_gap_cents": 2215580
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 73644,
+       "size": 1
+      },
+      "2": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 145481,
+       "size": 2
+      },
+      "3": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 129259,
+       "size": 2
+      },
+      "4": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 73893,
+       "size": 1
+      }
+     },
+     "control": false,
+     "id": "D018",
+     "method": "Rules on total volume",
+     "name": "Alvangate Distribution",
+     "policy": "P4",
+     "year_gap_cents": 422277
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "2": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "3": {
+       "direction": "none",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": 0,
+       "size": 0
+      },
+      "4": {
+       "direction": "under",
+       "driver": "no_gap",
+       "driver_label": "No gap",
+       "gap_cents": -1,
+       "size": 0
+      }
+     },
+     "control": false,
+     "id": "D019",
+     "method": "Last year's rate",
+     "name": "Ilskmere Supply Co.",
+     "policy": "P1",
+     "year_gap_cents": -1
+    },
+    {
+     "cells": {
+      "1": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -88725,
+       "size": 1
+      },
+      "2": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -88725,
+       "size": 1
+      },
+      "3": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -88725,
+       "size": 1
+      },
+      "4": {
+       "direction": "under",
+       "driver": "retro_not_applied",
+       "driver_label": "Retroactive tier not applied",
+       "gap_cents": -88725,
+       "size": 1
+      }
+     },
+     "control": false,
+     "id": "D020",
+     "method": "Tier rate, no lookback",
+     "name": "Yelvmont Supply Co.",
+     "policy": "P3",
+     "year_gap_cents": -354900
+    }
+   ],
+   "quarter_gap_cents": {
+    "1": 565981,
+    "2": 1398514,
+    "3": 809326,
+    "4": 571682
+   },
+   "year_gap_cents": 3345503
+  },
+  {
+   "key": "install_bonus",
+   "label": "Contractor install bonus",
+   "members": [
+    {
+     "cells": {
+      "1": {
+       "direction": "under",
+       "driver": "timing",
+       "driver_label": "Timing",
+       "gap_cents": -455000,
+       "size": 2
+      },
+      "2": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 82000,
+       "size": 1
+      },
+      "3": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 940875,
+       "size": 3
+      },
+      "4": {
+       "direction": "over",
+       "driver": "ineligible_volume",
+       "driver_label": "Ineligible volume accrued",
+       "gap_cents": 352625,
+       "size": 2
+      }
+     },
+     "control": false,
+     "id": "install_bonus",
+     "method": "Every claim received",
+     "name": "Install bonus program",
+     "policy": "P4-A",
+     "year_gap_cents": 920500
+    }
+   ],
+   "quarter_gap_cents": {
+    "1": -455000,
+    "2": 82000,
+    "3": 940875,
+    "4": 352625
+   },
+   "year_gap_cents": 920500
+  }
+ ],
+ "size_edges_cents": [
+  100000,
+  500000
+ ],
+ "total": {
+  "quarter_gap_cents": {
+   "1": 110981,
+   "2": 1480514,
+   "3": 1750201,
+   "4": 924307
+  },
+  "year_gap_cents": 4266003
+ }
+}

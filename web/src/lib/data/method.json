@@ -1,0 +1,243 @@
+{
+ "budget_range_bp": [
+  150,
+  350
+ ],
+ "cells": 84,
+ "control_cells": 16,
+ "controls": [
+  {
+   "member": "D007",
+   "method": "Last year's effective rate",
+   "policy": "P1"
+  },
+  {
+   "member": "D006",
+   "method": "A flat budget rate",
+   "policy": "P2"
+  },
+  {
+   "member": "D016",
+   "method": "The tier rate, without the retroactive lookback",
+   "policy": "P3"
+  },
+  {
+   "member": "D002",
+   "method": "The rulebook rate on total volume, exclusions ignored",
+   "policy": "P4"
+  }
+ ],
+ "drivers": [
+  {
+   "cells": 29,
+   "key": "no_gap",
+   "label": "No gap"
+  },
+  {
+   "cells": 1,
+   "key": "tier_misjudged",
+   "label": "Tier misjudged"
+  },
+  {
+   "cells": 15,
+   "key": "stale_booking_rate",
+   "label": "Stale booking rate"
+  },
+  {
+   "cells": 15,
+   "key": "retro_not_applied",
+   "label": "Retroactive tier not applied"
+  },
+  {
+   "cells": 19,
+   "key": "ineligible_volume",
+   "label": "Ineligible volume accrued"
+  },
+  {
+   "cells": 1,
+   "key": "timing",
+   "label": "Timing"
+  },
+  {
+   "cells": 4,
+   "key": "growth_misjudged",
+   "label": "Growth bonus misjudged"
+  }
+ ],
+ "f2": [
+  {
+   "driver_label": "Retroactive tier not applied",
+   "gap_cents": -42922,
+   "member": "D010",
+   "quarter": 2,
+   "residual_cents": 45803
+  },
+  {
+   "driver_label": "Retroactive tier not applied",
+   "gap_cents": -20946,
+   "member": "D010",
+   "quarter": 3,
+   "residual_cents": 67779
+  },
+  {
+   "driver_label": "Retroactive tier not applied",
+   "gap_cents": -39710,
+   "member": "D010",
+   "quarter": 4,
+   "residual_cents": 49015
+  },
+  {
+   "driver_label": "Ineligible volume accrued",
+   "gap_cents": 82000,
+   "member": "install_bonus",
+   "quarter": 2,
+   "residual_cents": -118000
+  }
+ ],
+ "growth_practice": {
+  "G-always": [
+   "D010",
+   "D015"
+  ],
+  "G-never": [
+   "D013",
+   "D014"
+  ],
+  "G-test": [
+   "D001",
+   "D003",
+   "D004",
+   "D005",
+   "D006",
+   "D007",
+   "D009",
+   "D011",
+   "D016",
+   "D019",
+   "D020"
+  ]
+ },
+ "luck": [
+  {
+   "member": "D004",
+   "policy": "P2",
+   "quarters": [
+    3
+   ]
+  },
+  {
+   "member": "D011",
+   "policy": "P1",
+   "quarters": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "member": "D014",
+   "policy": "P1",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "member": "D015",
+   "policy": "P1",
+   "quarters": [
+    2
+   ]
+  },
+  {
+   "member": "D019",
+   "policy": "P1",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "luck_cells": 13,
+ "over_cells": 38,
+ "policies": [
+  {
+   "budget_bp": {},
+   "key": "P1",
+   "label": "Last year's effective rate",
+   "members": [
+    "D007",
+    "D011",
+    "D014",
+    "D015",
+    "D019"
+   ]
+  },
+  {
+   "budget_bp": {
+    "D001": 275,
+    "D004": 325,
+    "D006": 150,
+    "D009": 275,
+    "D013": 225
+   },
+   "key": "P2",
+   "label": "A flat budget rate",
+   "members": [
+    "D001",
+    "D004",
+    "D006",
+    "D009",
+    "D013"
+   ]
+  },
+  {
+   "budget_bp": {},
+   "key": "P3",
+   "label": "The tier rate, without the retroactive lookback",
+   "members": [
+    "D003",
+    "D005",
+    "D010",
+    "D016",
+    "D020"
+   ]
+  },
+  {
+   "budget_bp": {},
+   "key": "P4",
+   "label": "The rulebook rate on total volume, exclusions ignored",
+   "members": [
+    "D002",
+    "D008",
+    "D012",
+    "D017",
+    "D018"
+   ]
+  },
+  {
+   "budget_bp": {},
+   "key": "P4-A",
+   "label": "Every claim received in the quarter, eligible or not",
+   "members": [
+    "install_bonus"
+   ]
+  }
+ ],
+ "record_as_of": "2026-02-27",
+ "seed": 954396015,
+ "seed_string": "galewick-climate-systems/program-year-2025/accrual-booking",
+ "timing": [
+  {
+   "gap_cents": -455000,
+   "member": "install_bonus",
+   "quarter": 1,
+   "residual_cents": 127500
+  }
+ ],
+ "under_cells": 17
+}

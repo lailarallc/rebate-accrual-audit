@@ -72,6 +72,9 @@ install bonus is under-accrued through Q2 (−$4,550.00, −$3,730.00 cumulative
    −$887.25. That is the arithmetic: the gap between retroactive and graduated rates is fixed within
    a tier ($163,800 × 3.25% − $113,100 × 1.75% at Tier 3; $50,700 × 1.75% at Tier 2). A reader may
    read it as synthetic. View 3 should explain it rather than hide it.
+   *Correction, 2026-12-04 (D18, no number moves):* "within a tier" is too narrow. D005 is Tier 3 in
+   Q1 and Tier 4 from Q2 with the same gap, because Tier 4 is graduated above $327,600 in the
+   rulebook too, so Tiers 3 and 4 share the Tier 3 shortfall.
 2. **Timing is thin.** It is the driver on one cell. Ineligible claims dominate the install bonus
    from Q2. The class exists; it does not carry a story by itself.
 3. **Two P1 rows are exactly right all year** (D014, D019, gaps of cents). Honest both ways, but

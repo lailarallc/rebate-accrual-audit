@@ -4,6 +4,22 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-04 (5) — Max's view 1 fixes in; views 2–5 built and on the preview; stopped for Max's audit
+
+**Did:** R9 applied: "29 of 84 quarters checked", chart title and subtitle split into separate
+blocks, Max's direction sentence verbatim. Views 2–5 built as sections of the one page
+(`web/src/lib/views/`), data from `scripts/views.py` via `build_site_data.py` (D18). Divergent
+palette for direction everywhere (D16); drill and shading rules fixed before building (D17).
+Found and corrected one gate-report sentence (D005's constant gap spans Tiers 3 and 4; no number
+moved). Checked at 1440px and 375px: no page overflow, sort works, no console errors. 57 tests pass.
+
+**State:** seven `[MAX: ...]` placeholders open (view intros 2–5, verdict sentences 2–4), pinned by
+`tests/test_site.py`. The page is on the preview URL (D14).
+
+**Next:** Max audits views 2–5 and writes the seven sentences. Then the design gate (PLAN step 12).
+
+---
+
 ## 2026-12-04 (4) — Review applied; view 1 built and on a preview URL; stopped for Max's audit
 
 **Did:** Step 6 independent review (PASS WITH FINDINGS, `docs/readiness-review.md`); every

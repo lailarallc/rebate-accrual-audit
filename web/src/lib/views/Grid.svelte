@@ -1,0 +1,209 @@
+<script>
+	// View 2: every agreement, every quarter. Data: $lib/data/grid.json (scripts/views.py grid()).
+	// Sorting reorders rows inside their program; it computes no figure.
+	import G from '$lib/data/grid.json';
+	import { dollars, signed } from '$lib/format.js';
+
+	const QS = ['1', '2', '3', '4'];
+	let sortBy = $state('id');
+	const groups = $derived(
+		G.programs.map((p) => ({
+			...p,
+			members:
+				sortBy === 'id' ? p.members : [...p.members].sort((a, b) => b.year_gap_cents - a.year_gap_cents)
+		}))
+	);
+	const shade = (c) => (c.size === 0 ? 'nogap' : (c.gap_cents > 0 ? 'over-' : 'under-') + c.size);
+	const [lo, hi] = G.size_edges_cents;
+	const sizes = [
+		{ n: 1, label: 'under ' + dollars(lo) },
+		{ n: 2, label: dollars(lo) + ' to ' + dollars(hi - 100) },
+		{ n: 3, label: dollars(hi) + ' and up' }
+	];
+</script>
+
+<section class="view" id="grid" aria-labelledby="grid-title">
+	<p class="eyebrow">2 · Every quarter</p>
+	<h2 id="grid-title" class="view-title">Every agreement, every quarter</h2>
+	<p class="placeholder" data-placeholder="max-view-2-intro">[MAX: view 2 intro]</p>
+
+	<div class="controls">
+		<div class="legend" aria-label="Colour key">
+			<span class="key"><span class="swatch nogap"></span>No gap</span>
+			{#each sizes as s}
+				<span class="key"><span class="swatch over-{s.n}"></span><span class="swatch under-{s.n}"></span>{s.label}</span>
+			{/each}
+			<span class="key muted">Green: over-accrued. Red: under-accrued.</span>
+		</div>
+		<div class="sort" role="group" aria-label="Sort rows">
+			<span class="muted">Sort</span>
+			<button type="button" aria-pressed={sortBy === 'id'} onclick={() => (sortBy = 'id')}>By agreement</button>
+			<button type="button" aria-pressed={sortBy === 'gap'} onclick={() => (sortBy = 'gap')}>By year gap</button>
+		</div>
+	</div>
+
+	<div class="table-scroll">
+		<table class="data-table grid" aria-labelledby="grid-title">
+			<thead>
+				<tr>
+					<th scope="col" class="text">Agreement</th>
+					<th scope="col" class="text">Booking method</th>
+					{#each QS as q}<th scope="col" class="num">Q{q}</th>{/each}
+					<th scope="col" class="num">Year to date</th>
+				</tr>
+			</thead>
+			{#each groups as p}
+				<tbody>
+					<tr class="program">
+						<th scope="rowgroup" class="text" colspan="2">{p.label}</th>
+						{#each QS as q}<td class="num">{signed(p.quarter_gap_cents[q])}</td>{/each}
+						<td class="num">{signed(p.year_gap_cents)}</td>
+					</tr>
+					{#each p.members as m (m.id)}
+						<tr>
+							<th scope="row" class="text">
+								{m.id === 'install_bonus' ? m.name : m.id}
+								{#if m.id !== 'install_bonus'}<span class="muted name">{m.name}</span>{/if}
+							</th>
+							<td class="text method">
+								{m.method}
+								{#if m.control}<span class="muted note">booked to the rules</span>{/if}
+							</td>
+							{#each QS as q}
+								{@const c = m.cells[q]}
+								<td class="num cell {shade(c)}">
+									<span class="gap">{signed(c.gap_cents)}</span>
+									<span class="driver">{c.driver_label}</span>
+								</td>
+							{/each}
+							<td class="num year">{signed(m.year_gap_cents)}</td>
+						</tr>
+					{/each}
+				</tbody>
+			{/each}
+			<tfoot>
+				<tr>
+					<th scope="row" class="text" colspan="2">Total</th>
+					{#each QS as q}<td class="num">{signed(G.total.quarter_gap_cents[q])}</td>{/each}
+					<td class="num">{signed(G.total.year_gap_cents)}</td>
+				</tr>
+			</tfoot>
+		</table>
+	</div>
+
+	<p class="placeholder verdict-slot" data-placeholder="max-view-2-verdict">[MAX: view 2 verdict sentence]</p>
+	<p class="footnote">
+		Each cell is booked minus earned in that quarter alone; the year column is the four quarters added up. Plus is
+		over-accrued, minus is under-accrued. The label under each figure is the one booking error that, corrected on its
+		own, closes most of that quarter's gap (view 5 has the rule). A quarter within 2% of earned, or within $50, is no
+		gap and is left unshaded. Shading shows direction and size only.
+	</p>
+</section>
+
+<style>
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px 24px;
+		margin: 8px 0 16px;
+	}
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		font-size: 13px;
+		color: var(--ll-london-20);
+	}
+	.key {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+	}
+	.swatch {
+		display: inline-block;
+		width: 14px;
+		height: 14px;
+	}
+	.swatch.nogap {
+		background: #fff;
+		border: 1px solid var(--ll-london-85);
+	}
+	.sort {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 13px;
+	}
+	.sort button {
+		font-family: var(--ll-sans);
+		font-size: 13px;
+		font-weight: 600;
+		padding: 6px 12px;
+		border-radius: var(--ll-radius);
+		border: 1px solid var(--ll-chicago-20);
+		background: transparent;
+		color: var(--ll-chicago-20);
+		cursor: pointer;
+	}
+	.sort button[aria-pressed='true'] {
+		background: var(--ll-chicago-20);
+		color: #fff;
+	}
+	.sort button:hover {
+		border-color: var(--ll-chicago-10);
+	}
+	.sort button:focus-visible {
+		outline: 2px solid var(--ll-london-5);
+		outline-offset: 2px;
+	}
+	.grid {
+		min-width: 860px;
+	}
+	.grid tbody tr {
+		background: transparent;
+	}
+	.program th,
+	.program td {
+		background: var(--ll-london-95, #f2f2f2);
+		font-weight: 600;
+		color: var(--ll-london-5);
+	}
+	.name,
+	.note {
+		display: block;
+		font-weight: 400;
+		font-size: 12px;
+	}
+	.method {
+		min-width: 150px;
+	}
+	.cell {
+		border-left: 2px solid var(--ll-canvas, #f5f3ee);
+		min-width: 104px;
+	}
+	.cell.nogap {
+		background: #fff;
+	}
+	.gap {
+		display: block;
+		font-weight: 600;
+	}
+	.driver {
+		display: block;
+		font-size: 11px;
+		white-space: normal;
+		line-height: 1.3;
+		opacity: 0.9;
+	}
+	.cell.nogap .driver {
+		color: var(--ll-london-35);
+	}
+	.year {
+		font-weight: 600;
+	}
+	.verdict-slot {
+		margin-top: 24px;
+	}
+</style>

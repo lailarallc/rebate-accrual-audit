@@ -1,0 +1,68 @@
+{
+ "full_year_earned_cents": 51163376,
+ "programs": [
+  {
+   "in_quarter_gap_cents": {
+    "1": 565981,
+    "2": 1398514,
+    "3": 809326,
+    "4": 571682
+   },
+   "key": "volume_rebate",
+   "label": "Distributor volume rebate",
+   "to_date_gap_cents": {
+    "1": 565981,
+    "2": 1964495,
+    "3": 2773821,
+    "4": 3345503
+   }
+  },
+  {
+   "in_quarter_gap_cents": {
+    "1": -455000,
+    "2": 82000,
+    "3": 940875,
+    "4": 352625
+   },
+   "key": "install_bonus",
+   "label": "Contractor install bonus",
+   "to_date_gap_cents": {
+    "1": -455000,
+    "2": -373000,
+    "3": 567875,
+    "4": 920500
+   }
+  }
+ ],
+ "quarters": [
+  {
+   "in_quarter_gap_cents": 110981,
+   "quarter": 1,
+   "to_date_booked_cents": 9870502,
+   "to_date_earned_cents": 9759521,
+   "to_date_gap_cents": 110981
+  },
+  {
+   "in_quarter_gap_cents": 1480514,
+   "quarter": 2,
+   "to_date_booked_cents": 26251642,
+   "to_date_earned_cents": 24660147,
+   "to_date_gap_cents": 1591495
+  },
+  {
+   "in_quarter_gap_cents": 1750201,
+   "quarter": 3,
+   "to_date_booked_cents": 42979379,
+   "to_date_earned_cents": 39637683,
+   "to_date_gap_cents": 3341696
+  },
+  {
+   "in_quarter_gap_cents": 924307,
+   "quarter": 4,
+   "to_date_booked_cents": 55429379,
+   "to_date_earned_cents": 51163376,
+   "to_date_gap_cents": 4266003
+  }
+ ],
+ "year_end_adjustment_cents": -4266003
+}

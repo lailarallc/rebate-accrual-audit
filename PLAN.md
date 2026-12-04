@@ -74,8 +74,9 @@ readiness gate (step 6) for the owner.**
 
 ### Views: one vertical slice at a time, static precompute
 
-- [ ] 7. **View 1, the verdict, end to end.** Built 2026-12-04 and deployed to the preview URL
-      (D14, noindex, no custom domain). Waiting on Max's audit and the direction sentence.
+- [x] 7. **View 1, the verdict, end to end.** Built 2026-12-04 and deployed to the preview URL
+      (D14, noindex, no custom domain). Max audited it 2026-12-04 (R9): three copy fixes applied,
+      direction sentence in place.
       **Copy requirement (owner, 2026-12-04):** the intro says finance already calls this number
       the rebate reserve, and the tool checks that reserve against the rulebook. Max wrote it
       (2026-12-04); use it verbatim, do not edit:
@@ -92,13 +93,19 @@ readiness gate (step 6) for the owner.**
       sentence. Lailara design system read first. Deployed via the org deploy workflow to the
       subdomain reservemath.lailarallc.com (R5). Checked at 1440px and 375px.
 - [ ] 8. View 2, program × quarter grid (sortable by gap; colour only for direction and size).
+      **Built 2026-12-04 (R9, D16, D17); on the preview, waiting on Max's audit.** Open:
+      `[MAX: view 2 intro]`, `[MAX: view 2 verdict sentence]`.
 - [ ] 9. View 3, one row-quarter drilled: rulebook path, policy path, driver.
+      **Built 2026-12-04 (D17, D18): install bonus Q3, D004 Q2, D003 Q1, plus the constant-gap
+      rows.** Open: `[MAX: view 3 intro]`, `[MAX: view 3 verdict sentence]`.
       **View notes (owner, 2026-12-04):** drills the three large drivers (ineligible volume, tier
       misjudged, retroactive not applied). The constant-gap rows (D003, D005, D020) are explained in
       plain words as what a stale booking method looks like: the same wrong number every quarter.
       Not hidden.
 - [ ] 10. View 4, cumulative drift by quarter with the year-end adjustment (D6).
+      **Built 2026-12-04.** Open: `[MAX: view 4 intro]`, `[MAX: view 4 verdict sentence]`.
 - [ ] 11. View 5, method and limits, with the honest-both-ways list.
+      **Built 2026-12-04, with every limit below.** Open: `[MAX: view 5 intro]`.
       **View note (owner, 2026-12-04):** Timing explains one cell, so it gets one sentence here,
       not a drill in view 3. Also states the R3 tolerance in plain words.
       **Limits to state (review):** the four cells where the named driver does not shrink the gap

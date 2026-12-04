@@ -125,6 +125,19 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-04 — R9. Max's audit of view 1: approved with three copy fixes; views 2–5 authorized. (owner)
+- **Numbers tie:** program rows and the five method bars sum to the headline; honest-both-ways line
+  present; headline reads as a CFO sentence. Nothing structural changed.
+- **Fixes applied verbatim:** (1) "29 of 84 agreement quarters" became "29 of 84 quarters checked"
+  (the install bonus is not an agreement). (2) Chart title and subtitle are now separate block
+  elements, so they no longer run together in page text; checked at 1440px and 375px. (3) The
+  direction placeholder is Max's sentence, word for word. A test fails if the split stops being
+  four methods up and one down.
+- **D13–D15 approved.** D15's headline stays.
+- **Views 2–5:** built per PLAN with `[MAX: ...]` placeholders for every intro line and verdict
+  sentence (seven, listed in PLAN step 8–11 and pinned by a test). Same preview URL. Stop for Max's
+  audit before the design gate.
+
 ### 2026-12-04 — R8. Review responses applied; "Tier misjudged" split by what it is. (owner)
 - **Applied:** every proposed response in `docs/readiness-review.md`. None moves a drawn number;
   the rebuild changed 15 driver labels and nothing else (checked field by field).
@@ -204,6 +217,38 @@ readiness gate.)
   artifact-fed; the wording was drafted by the session.
 - **Why:** PLAN step 7 asks for the gap and its direction in one sentence, and only the intro and
   the direction sentence were reserved for Max. Flagged so Max can replace it on audit.
+
+### 2026-12-04 — D16. Direction is coloured with the design system's divergent palette. [fork, for Max]
+- **Decision:** Over-accrued is Hong Kong (teal), under-accrued is Tokyo (berry), darker = larger,
+  on every view. View 1's split bars moved from the Chicago pair to Hong Kong-35 / Tokyo-40 to match.
+- **Why:** LAILARA_DESIGN_SYSTEM.md "Divergent Chart Palette" is the rule for positive-vs-negative
+  values; the Chicago pair is the categorical palette. One meaning, one colour, across five views.
+  No layout or number changed in view 1.
+
+### 2026-12-04 — D17. Display rules for views 2 and 3, fixed before building them. [fork, for Max]
+- **View 2 shading:** a cell inside the R3 band is unshaded. Otherwise shade by |gap|: under $1,000,
+  $1,000 to $4,999.99, $5,000 and up. Fixed dollar edges, stated in the legend. Display only: no
+  finding depends on them.
+- **View 3 drills:** one cell for each of the three drivers that explain most cells (ineligible
+  volume, stale booking rate, retroactive). The cell is the largest |gap| for that driver; ties go to
+  the lower member id, then the earlier quarter; F2 cells (correction does not shrink the gap) are
+  excluded. Result: install bonus Q3, D004 Q2, D003 Q1. A test re-derives the picks.
+- **Why:** a rule picks the examples, so none is hand-chosen. Largest gap shows the driver at
+  its plainest.
+- **Do not:** swap a drilled cell for a tidier one; change the rule and log it instead.
+
+### 2026-12-04 — D18. One page, five sections; drill figures recomputed, then tied to the artifact. [fork, for Max]
+- **Decision:** All five views are sections of one page (`web/src/lib/views/*.svelte`), with an
+  on-page index under view 1. View 3's inputs (volumes, tiers, bands, claim counts) are recomputed
+  by `scripts/views.py` from the vendored data with book.py's own functions, and the build stops
+  unless booked, earned and residual match `build/accruals.json` to the cent.
+- **Why:** PLAN calls the views vertical slices of one story; one URL keeps the 30-second read
+  (design gate) on view 1. accruals.json holds outcomes, not inputs, so the drill must rebuild them;
+  tying back to the artifact keeps every figure artifact-fed.
+- **Correction found while building (no number moves):** the gate report said the P3 constant gap
+  is "fixed within a tier". D005 is Tier 3 in Q1 and Tier 4 from Q2, with the same gap: Tier 4 is
+  graduated above $327,600 in the rulebook too, so Tiers 3 and 4 share one shortfall. Corrected in
+  `docs/readiness-gate.md` finding 1 and explained in view 3.
 
 ---
 

@@ -1,14 +1,23 @@
 """Write the page's data from the build artifacts. The page computes nothing.
 
-Reads build/accruals.json and build/booking.json; writes web/src/lib/data/verdict.json (view 1).
-Every figure is a sum of artifact rows, and the sums are checked here before writing.
+Reads build/accruals.json and build/booking.json; writes web/src/lib/data/:
+  verdict.json  view 1
+  grid.json     view 2, every row and quarter
+  drills.json   view 3, three cells worked through (recomputed from the vendored data, then
+                checked to the cent against build/accruals.json)
+  drift.json    view 4, cumulative gap by quarter and the year-end adjustment
+  method.json   view 5, counts and lists for the method and limits
+Every figure is a sum of artifact rows or ties to one, and that is checked here before writing.
 """
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "web" / "src" / "lib" / "data" / "verdict.json"
+DATA = ROOT / "web" / "src" / "lib" / "data"
+OUT = DATA / "verdict.json"
+sys.path.insert(0, str(ROOT / "scripts"))
 LATEST = "4"   # latest closed quarter of the 2025 program year
 
 PROGRAMS = [
@@ -70,9 +79,18 @@ def main():
     if sum(p["rows"] for p in policies) != len(rows):
         raise SystemExit("a row has a policy outside the page's list")
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, sort_keys=True, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write(OUT, result)
     print(f"verdict: booked {result['booked_cents']} earned {result['earned_cents']} gap {result['gap_cents']}")
+
+    import views  # noqa: E402  views 2-5 need the engine; view 1 does not
+    for name, obj in views.build(a).items():
+        write(DATA / name, obj)
+        print(f"{name}: written")
+
+
+def write(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, sort_keys=True, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

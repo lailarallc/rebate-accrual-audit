@@ -1,0 +1,205 @@
+{
+ "drills": [
+  {
+   "band_cents": 62362,
+   "booked_cents": 4059000,
+   "corrected_booked_cents": 3457000,
+   "driver": "ineligible_volume",
+   "driver_label": "Ineligible volume accrued",
+   "earned_cents": 3118125,
+   "earning_claims_installed": 305,
+   "gap_cents": 940875,
+   "kind": "install_bonus",
+   "member": "install_bonus",
+   "method": "Every claim received in the quarter, eligible or not",
+   "name": "Install bonus program",
+   "not_earned": {
+    "cents": 602000,
+    "denied_cents": 335500,
+    "denied_n": 35,
+    "n": 64,
+    "paid_cents": 266500,
+    "paid_n": 29,
+    "pending_cents": 0,
+    "pending_n": 0
+   },
+   "policy": "P4-A",
+   "quarter": 3,
+   "received": {
+    "cents": 4059000,
+    "n": 428
+   },
+   "residual_cents": 338875,
+   "residual_partial_cents": 45375,
+   "residual_timing_cents": 293500
+  },
+  {
+   "band_cents": 5000,
+   "baseline_cents": 13120538,
+   "booked_cents": 410187,
+   "booked_rebate_cents": 410187,
+   "budget_bp": 325,
+   "corrected_booked_cents": 220870,
+   "driver": "stale_booking_rate",
+   "driver_label": "Stale booking rate",
+   "earned_cents": 220870,
+   "equipment_cents": 12621150,
+   "gap_cents": 189317,
+   "growth_booked_cents": 0,
+   "growth_earned_cents": 0,
+   "growth_practice": "G-test",
+   "growth_threshold_pct": 113,
+   "kind": "part_b",
+   "member": "D004",
+   "method": "A flat budget rate",
+   "name": "Dornstead HVAC Supply",
+   "other_lines_cents": 1908198,
+   "policy": "P2",
+   "quarter": 2,
+   "qv_cents": 12621150,
+   "residual_cents": 0,
+   "returns_cents": 0,
+   "rulebook_rebate_cents": 220870,
+   "tier": 2,
+   "tier_rate_millionths": 17500,
+   "volume_vs_baseline_pct": "96.2"
+  },
+  {
+   "band_cents": 12032,
+   "bands": [
+    {
+     "amount_cents": 197925,
+     "from_cents": 5070000,
+     "rate_millionths": 17500,
+     "tier": 2,
+     "to_cents": 16380000
+    },
+    {
+     "amount_cents": 69297,
+     "from_cents": 16380000,
+     "rate_millionths": 32500,
+     "tier": 3,
+     "to_cents": 18512218
+    }
+   ],
+   "baseline_cents": 18726071,
+   "booked_cents": 267222,
+   "booked_rebate_cents": 267222,
+   "corrected_booked_cents": 601647,
+   "driver": "retro_not_applied",
+   "driver_label": "Retroactive tier not applied",
+   "earned_cents": 601647,
+   "equipment_cents": 18723314,
+   "gap_cents": -334425,
+   "growth_booked_cents": 0,
+   "growth_earned_cents": 0,
+   "growth_practice": "G-test",
+   "growth_threshold_pct": 113,
+   "kind": "part_b",
+   "member": "D003",
+   "method": "The tier rate, without the retroactive lookback",
+   "name": "Ilskdale Equipment Supply",
+   "other_lines_cents": 3684683,
+   "policy": "P3",
+   "quarter": 1,
+   "qv_cents": 18512218,
+   "residual_cents": 0,
+   "returns_cents": 211096,
+   "rulebook_rebate_cents": 601647,
+   "tier": 3,
+   "tier_rate_millionths": 32500,
+   "volume_vs_baseline_pct": "98.9"
+  }
+ ],
+ "lookback": {
+  "2": {
+   "shortfall_cents": 88725,
+   "terms": [
+    {
+     "amount_cents": 88725,
+     "rate_millionths": 17500,
+     "sign": 1,
+     "volume_cents": 5070000
+    }
+   ]
+  },
+  "3": {
+   "shortfall_cents": 334425,
+   "terms": [
+    {
+     "amount_cents": 532350,
+     "rate_millionths": 32500,
+     "sign": 1,
+     "volume_cents": 16380000
+    },
+    {
+     "amount_cents": 197925,
+     "rate_millionths": 17500,
+     "sign": -1,
+     "volume_cents": 11310000
+    }
+   ]
+  }
+ },
+ "rule": "largest gap per driver; ties to the lower member id, then the earlier quarter; cells where the correction does not shrink the gap are not drilled",
+ "stale_rows": [
+  {
+   "gap_cents": -334425,
+   "lookback_tier": 3,
+   "member": "D003",
+   "tiers": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "year_gap_cents": -1337700
+  },
+  {
+   "gap_cents": -334425,
+   "lookback_tier": 3,
+   "member": "D005",
+   "tiers": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "year_gap_cents": -1337700
+  },
+  {
+   "gap_cents": -88725,
+   "lookback_tier": 2,
+   "member": "D020",
+   "tiers": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "year_gap_cents": -354900
+  }
+ ],
+ "tiers": [
+  {
+   "rate_millionths": 0,
+   "threshold_cents": 0,
+   "tier": 1
+  },
+  {
+   "rate_millionths": 17500,
+   "threshold_cents": 5070000,
+   "tier": 2
+  },
+  {
+   "rate_millionths": 32500,
+   "threshold_cents": 16380000,
+   "tier": 3
+  },
+  {
+   "rate_millionths": 52500,
+   "threshold_cents": 32760000,
+   "tier": 4
+  }
+ ]
+}

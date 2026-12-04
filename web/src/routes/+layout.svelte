@@ -1,5 +1,6 @@
 <script>
 	// Lailara brand frame (vendored lailara-frame.css v1.5.1). Header + main + dark footer.
+	import '$lib/site.css';
 	let { children } = $props();
 </script>
 
