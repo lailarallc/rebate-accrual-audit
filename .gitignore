@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+credentials.*
+secrets.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / SvelteKit
+node_modules/
+web/build/
+web/.svelte-kit/
+
+# OS
+.DS_Store
+Thumbs.db
+
+.claude-project-url

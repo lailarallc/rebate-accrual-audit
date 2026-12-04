@@ -1,0 +1,136 @@
+# rebate-accrual-audit — Current Work Plan
+
+Tier: Heavy. Input: `docs/BRIEF.md`. Clarification: `docs/clarify-log.md`. Forks: DECISIONS D1–D8.
+
+---
+
+## Goal
+
+A static page that tells a CFO, per Galewick program row and per quarter of 2025, how far the
+booked rebate accrual sat from what the rulebook says was earned to date, in which direction, and
+why. Live, design-gated, and audited by Max.
+
+## Why this arc, why now
+
+Payout Math is live, public, and signed off. Its universe and rulebook are done and proven, so the
+sequel costs one engine extension and a booking-policy layer, not a new universe.
+
+## Business question this arc answers
+
+The balance sheet says $X. The rules say $Y. The gap is $Z, in this direction, for this reason.
+
+## Owner gate (blocks step 1)
+
+No data generation until the owner answers the open questions at the bottom. Steps 1–3 start on
+the reply. Step 4 also needs the tolerance and cap/floor rulings.
+
+## Tasks
+
+### Readiness: anchors, engine, policies (no views until the readiness gate passes)
+
+- [x] 0. Scaffold repo, copy brief to `docs/BRIEF.md`, clarify against the universe, log forks,
+      write this plan.
+- [ ] 1. **Pin external anchors in `docs/ANCHORS.md`, before any data generation.** Each with URL,
+      accessed date, source tier (standard-setter / Big Four / trade), and the exact paragraph used:
+      - ASC 606: variable consideration (606-10-32-5 to 32-14, including the constraint) and
+        consideration payable to a customer (606-10-32-25 to 32-27). Note that a customer's
+        customer is covered, which brings the installer bonus in scope.
+      - ASC 606 volume-rebate illustration (the volume discount incentive example in 606-10-55),
+        for "estimate the rate you expect to earn, update each period."
+      - IFRS 15: paras 50–59 (variable consideration) and 70–72 (consideration payable), one line.
+      - One Big Four public note on rebate accrual estimation and true-up (KPMG, PwC, Deloitte or
+        EY revenue guide).
+      - Trade commentary that channel rebate accrual error is common. Framing only; no figure from
+        it is used as a number in the tool.
+      - Done when: every anchor resolves, the cited paragraph is quoted under 15 words or
+        paraphrased, and a line says which view or copy uses it.
+- [ ] 2. **Vendor Payout Math (D3).** Copy rulebook, parameters, `data/*.csv`, `validate.py` from
+      `rebate-payout-validator@75d6315` into `vendor/`. Write `vendor/MANIFEST.json` (SHA-256 per
+      file, source SHA). Test: hashes match. Test: running the vendored validator reproduces
+      Payout Math's `build/results.json` byte for byte.
+- [ ] 3. **As-of engine (D8) and engine-identity tests (D4).** `scripts/earned.py`: earned to date
+      per row per quarter (cumulative and in-quarter), Part A by install date, Part B by quarter.
+      Tests: Q4 cumulative earned = Payout Math per-record earned summed by member, to the cent;
+      portfolio total reconciles to paid − over + under + in-process earned; hand-computed golden
+      values at a tier boundary and across the Q1/Q2 spring-rate edge.
+- [ ] 4. **Freeze `docs/DESIGN.md` (needs owner rulings on tolerance and cap/floor).**
+      - Four booking policies, each with its parameter range and a basis label (CITE / DIRECTION /
+        STRUCTURAL, as Payout Math does). Budget-rate and flat-rate ranges come from ANCHORS or
+        are labelled STRUCTURAL.
+      - Policy assignment rule: a seeded draw over the 21 rows, plus the pre-registered rule that
+        puts at least one row per policy within tolerance by construction. The rule is written down
+        before the draw runs.
+      - Driver classes (D5) with a deterministic attribution rule: recompute booked with one
+        policy error removed at a time; the class that closes most of the gap is the driver.
+      - Seed string, derived seed, tolerance.
+- [ ] 5. **Generate booked accruals and drivers.** `scripts/book.py` → `build/accruals.json`.
+      Intent tests (brief section 6): each seeded driver class reported at least once; at least
+      one "No gap" row per policy; gaps in both directions; the engine-identity test; a re-run
+      from the seed reproduces every byte.
+- [ ] 6. **Readiness gate review.** An independent adversarial session reviews ANCHORS, DESIGN,
+      and the generated accruals against the gate list. Findings recorded in
+      `docs/readiness-review.md`. Gate passes only with every finding fixed or accepted on record.
+
+### Views: one vertical slice at a time, static precompute
+
+- [ ] 7. **View 1, the verdict, end to end.** Build step writes `web/static/data/verdict.json`;
+      page renders booked vs. earned for the latest closed quarter, the gap, the direction, one
+      sentence. Lailara design system read first. Deployed via the org deploy workflow to the
+      subdomain that follows the owner's name. Checked at 1440px and 375px.
+- [ ] 8. View 2, program × quarter grid (sortable by gap; colour only for direction and size).
+- [ ] 9. View 3, one row-quarter drilled: rulebook path, policy path, driver.
+- [ ] 10. View 4, cumulative drift by quarter with the year-end adjustment (D6).
+- [ ] 11. View 5, method and limits, with the honest-both-ways list.
+
+### Design gate and launch (owner steps marked)
+
+- [ ] 12. Design gate: 30-second cold read of view 1; no view needs Payout Math; frame
+      compliance; honest-both-ways copy in views 1 and 5; guardrail review; name screen.
+- [ ] 13. Real README (template, artifact-fed numbers), `/pre-ship`.
+- [ ] 14. Owner: Max audits the live page.
+- [ ] 15. Owner: case study, grid card, `/publish` (visibility flip), profile README row.
+
+## Out of scope for this arc
+
+- Monthly view (brief Q6: out unless free; it is not free; pending owner confirmation).
+- Cash timing, FX, multi-year programs.
+- Any change to the Galewick universe, rulebook, or the Payout Math repo.
+- A second program year or 2024 install-bonus data.
+- Payment defects (Payout Math's story).
+
+## Definition of done for this arc
+
+- [ ] ANCHORS.md pinned before any generated file exists (git history shows the order).
+- [ ] DESIGN.md frozen with seed before `build/accruals.json` exists.
+- [ ] All intent tests pass, run unpiped, including engine identity to the cent.
+- [ ] Five views live on the owner-named subdomain, built from committed JSON.
+- [ ] Design gate passed and recorded; Max's audit signed off.
+
+## Estimate
+
+Brief's 1–2 weeks holds. Steps 1–3: 1.5 days. Steps 4–6: 2 days. Step 7: 1 day. Steps 8–11:
+2 days. Steps 12–13: 1 day. Owner steps not counted.
+
+## Open questions for the owner
+
+1. **Name.** "Accrual Math" (recommended: pairs with Payout Math), or Reserve / True-Up / Book /
+   Earned Math. Sets the subdomain. Screened against real businesses after you pick.
+2. **Cap-or-floor driver class.** The Galewick rulebook has no cap or floor, and the brief says
+   reuse it wholesale. Recommend: drop the class and add "Growth bonus misjudged" (B5: finance
+   books the 0.75% growth bonus without testing the 113% hurdle, or never books it). Rulebook
+   untouched. Alternative: add a cap in rulebook v1.2, which changes Payout Math's anchor.
+3. **Tolerance band for "No gap."** Recommend: within 2% of the row-quarter's earned, with a $50
+   floor (one standard bonus on the smallest eligible unit) so zero-earned quarters have a band.
+4. **Monthly view.** Confirm out: booking is quarterly and Part B has no monthly measurement.
+
+---
+
+## Arc history
+
+(none yet)
+
+---
+
+## Improvement history
+
+<!-- Entries are added by /improve — don't delete this section -->

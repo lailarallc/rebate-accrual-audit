@@ -1,0 +1,116 @@
+# rebate-accrual-audit — Decisions Log
+
+Permanent record of choices that should survive session turnover. If a decision is reversed,
+strike it through and add the replacement below; don't delete.
+
+Entries marked **[fork, for Max]** were decided by the session under the global fork policy and
+are flagged for after-the-fact review. Evidence for each is in `docs/clarify-log.md`.
+
+---
+
+## Architecture & Pipeline
+
+### 2026-12-04 — D1. Galewick's books, four quarters of 2025. [fork, for Max]
+- **Decision:** Model the payer's side (Galewick, the manufacturer). Horizon is Q1–Q4 2025.
+- **Why:** Brief default for Q2 and Q3. Galewick's own revenue is what rebates reduce (ASC 606
+  consideration payable to a customer, including a customer's customer, which covers installing
+  contractors). The seeded draw covers 2025 only; 2024 exists only as Part B baselines, so 8
+  quarters would mean generating a new year, which the brief forbids.
+- **Scope:** global.
+
+### 2026-12-04 — D2. A "program" row is one member agreement: 21 rows. [fork, for Max]
+- **Decision:** The grid has 20 distributor volume-rebate rows (Part B, one per distributor) and one
+  contractor install-bonus row (Part A, pooled). Booking policy is drawn per row.
+- **Why:** Galewick runs two programs. The brief needs at least one row per policy type booking
+  within tolerance (4 policies) plus every driver class seeded; two rows cannot hold that.
+  Finance accrues distributor rebates per agreement in practice, so per-distributor rows are the
+  natural grain. Brief Q4 default (per program, not company-wide) is kept at this grain.
+- **Scope:** grid, policies, intent tests.
+- **Do not:** split Part A by contractor. It is one program with one liability.
+
+### 2026-12-04 — D3. Vendor Payout Math at a pinned commit; never edit it from here. [fork, for Max]
+- **Decision:** Copy `rules/galewick-program-rules.md`, `rules/parameters.json`, `data/*.csv`, and
+  `scripts/validate.py` from `lailarallc/rebate-payout-validator` at `75d6315` into `vendor/`, with a
+  MANIFEST of SHA-256 hashes and a test that fails on drift. The as-of cutoff is a wrapper in this
+  repo around the vendored rule functions.
+- **Why:** Brief section 7 says "import or vendor; do not fork the generator" and "add an as-of
+  parameter; otherwise unchanged." Payout Math is public and deploys on push, so editing it is a
+  production change for a sequel's convenience. Vendoring by hash is the fleet's canonical pattern.
+  The engine-identity test (D4) proves the wrapper did not change the engine.
+- **Alternatives rejected:** a shared package (speculative abstraction, two consumers);
+  a git submodule (heavier, and it pins the deploy too).
+- **Do not:** copy `generate_universe.py` or `roll_parameters.py`. The universe is data here.
+
+### 2026-12-04 — D4. Engine-identity test compares earned to earned, not to paid. [fork, for Max]
+- **Decision:** Q4 cumulative earned for each row equals the sum of Payout Math's per-record
+  `earned` for the same member, to the cent. A second test reconciles the portfolio total to
+  Payout Math's published figures: paid − over + under + earned on in-process claims.
+- **Why:** The brief's wording ("equals Payout Math's full-year payout") would compare earned to
+  paid, and paid carries the 129 planted defects by design. The test's stated purpose is "the engine
+  is the same engine," which only an earned-to-earned comparison proves. Breakdowns-sum-to-verdicts
+  doctrine supplies the reconciliation.
+- **Note:** an accrual counts claims in process on the as-of date if the rules say they earn (A9.1);
+  Payout Math skips them (C0). The reconciliation shows that line separately.
+
+### 2026-12-04 — D5. Driver classes are accrual errors, cross-referenced to Payout Math's rules. [fork, for Max]
+- **Decision:** Keep the brief's accrual-side taxonomy (brief Q5). Each class names the booking
+  error and cites the rulebook rule and the Payout Math defect class it echoes:
+  - Tier misjudged (B4.1, B4.2; echoes #12, #17). Redefined at quarter grain: the booked rate
+    reflects a different tier than the quarter's volume earns. There is no mid-year crossing in
+    this rulebook.
+  - Retroactive tier not applied (B4, Table B2; echoes #13).
+  - Ineligible volume accrued (B3.2, B3.3, A2.1; echoes #14, #16, #7).
+  - Timing (A2.2, A4.1, B2.1): install-date or invoice-date activity booked in the wrong quarter.
+  - Cap or floor ignored: **held for the owner** (rulebook has none; see PLAN open questions).
+  - No gap.
+- **Why:** Payout Math's 18 classes describe a wrong check. These describe a wrong estimate before
+  any check. Mapping one onto the other would mislabel both; cross-referencing keeps the link.
+- **Final freeze:** in `docs/DESIGN.md` at the readiness gate, after the owner rules on cap/floor.
+
+### 2026-12-04 — D6. The year-end true-up is Galewick's close, not a rulebook event. [fork, for Max]
+- **Decision:** View 4's last point is full-year earned minus cumulative booked through Q4, booked
+  as the year-end adjustment. It compares accrual to earned, never to paid.
+- **Why:** Part B settles each quarter (B6.2) and Part A has no settlement date, so no rule creates
+  a year-end true-up. Payment defects are Payout Math's story; mixing them in would double-count
+  that tool and blur this one. Method view states this.
+
+### 2026-12-04 — D7. "Prior-year effective rate" is available only where 2024 exists. [fork, for Max]
+- **Decision:** For a distributor row, the 2024 effective rate is the rulebook applied to that
+  distributor's Table B3 baselines (no growth bonus: 2023 baselines don't exist). The install-bonus
+  row cannot draw this policy.
+- **Why:** Deterministic and reproducible from vendored data; no new 2024 data invented.
+
+### 2026-12-04 — D8. "Earned to date" is judged on the full record as of 2026-02-27. [fork, for Max]
+- **Decision:** Earned through quarter Q is the rulebook applied to all activity dated on or before
+  Q's end (install date for Part A, invoice/credit date for Part B), using claims and documents as
+  they stood on Payout Math's as-of date. Finance's booking at Q's end sees only what it could see
+  then, through its policy.
+- **Why:** The question is whether the liability was right, which needs the full record. What
+  finance could know at the cutoff is what the booking policy models, and the timing class is where
+  the difference shows. Payout Math's as-of date keeps the engine identity.
+
+---
+
+## Data & Schema
+
+(Booking policies, parameter ranges, tolerance, and seed are frozen in `docs/DESIGN.md` at the
+readiness gate.)
+
+---
+
+## Repository hygiene
+
+### 2026-12-04 — D9. The repo copy of the brief has the real company name redacted. [fork, for Max]
+- **Decision:** `docs/BRIEF.md` is the brief verbatim except two guardrail lines (26, 88), where a
+  real company's name reads "any real employer or client." The original stays outside the repo at
+  `~/projects/ACCRUAL_MATH_BRIEF.md`.
+- **Why:** Payout Math's DECISIONS (2026-10-16) record a history rewrite because a guardrail line
+  named the owner's employer, and forbid rewrites after publication. This repo flips public at
+  launch. Redacting before the first commit costs nothing; finding it later costs a rewrite.
+- **Do not:** commit any real employer or client name, in any file, including guardrails.
+
+---
+
+## Reversed / Superseded
+
+(none)
