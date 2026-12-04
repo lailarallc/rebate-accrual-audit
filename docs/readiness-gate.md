@@ -15,7 +15,7 @@ Code committed before its first run (`833c093`, "not yet run"); drawn once from 
 | Gaps in both directions | PASS: 38 over, 17 under |
 | Engine identity to the cent (D4) | PASS |
 | Re-run from seed reproduces every byte | PASS |
-| Independent adversarial review (PLAN step 6) | NOT RUN — owner asked to stop here |
+| Independent adversarial review (PLAN step 6) | PASS WITH FINDINGS — `docs/readiness-review.md` |
 
 ## The draw
 

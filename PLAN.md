@@ -68,7 +68,7 @@ readiness gate (step 6) for the owner.**
       Intent tests (brief section 6): each seeded driver class reported at least once; at least
       one "No gap" row per policy; gaps in both directions; the engine-identity test; a re-run
       from the seed reproduces every byte.
-- [ ] 6. **Readiness gate review.** Owner approved the gate 2026-12-04 (R7); review running. An independent adversarial session reviews ANCHORS, DESIGN,
+- [ ] 6. **Readiness gate review.** Owner approved the gate 2026-12-04 (R7); review done: PASS WITH FINDINGS (`docs/readiness-review.md`); responses await the owner. An independent adversarial session reviews ANCHORS, DESIGN,
       and the generated accruals against the gate list. Findings recorded in
       `docs/readiness-review.md`. Gate passes only with every finding fixed or accepted on record.
 
