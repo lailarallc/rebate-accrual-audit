@@ -19,10 +19,10 @@ sequel costs one engine extension and a booking-policy layer, not a new universe
 
 The balance sheet says $X. The rules say $Y. The gap is $Z, in this direction, for this reason.
 
-## Owner gate (blocks step 1)
+## Owner gate
 
-No data generation until the owner answers the open questions at the bottom. Steps 1–3 start on
-the reply. Step 4 also needs the tolerance and cap/floor rulings.
+Owner answered 2026-12-04 (DECISIONS R1–R4). Steps 1–4 done. **Stop: Max reviews ANCHORS.md and
+DESIGN.md before step 5 draws anything.** Open: name-screen MED finding (docs/name-screen.md).
 
 ## Tasks
 
@@ -30,7 +30,7 @@ the reply. Step 4 also needs the tolerance and cap/floor rulings.
 
 - [x] 0. Scaffold repo, copy brief to `docs/BRIEF.md`, clarify against the universe, log forks,
       write this plan.
-- [ ] 1. **Pin external anchors in `docs/ANCHORS.md`, before any data generation.** Each with URL,
+- [x] 1. **Pin external anchors in `docs/ANCHORS.md`, before any data generation.** Each with URL,
       accessed date, source tier (standard-setter / Big Four / trade), and the exact paragraph used:
       - ASC 606: variable consideration (606-10-32-5 to 32-14, including the constraint) and
         consideration payable to a customer (606-10-32-25 to 32-27). Note that a customer's
@@ -44,16 +44,16 @@ the reply. Step 4 also needs the tolerance and cap/floor rulings.
         it is used as a number in the tool.
       - Done when: every anchor resolves, the cited paragraph is quoted under 15 words or
         paraphrased, and a line says which view or copy uses it.
-- [ ] 2. **Vendor Payout Math (D3).** Copy rulebook, parameters, `data/*.csv`, `validate.py` from
+- [x] 2. **Vendor Payout Math (D3).** Copy rulebook, parameters, `data/*.csv`, `validate.py` from
       `rebate-payout-validator@75d6315` into `vendor/`. Write `vendor/MANIFEST.json` (SHA-256 per
       file, source SHA). Test: hashes match. Test: running the vendored validator reproduces
       Payout Math's `build/results.json` byte for byte.
-- [ ] 3. **As-of engine (D8) and engine-identity tests (D4).** `scripts/earned.py`: earned to date
+- [x] 3. **As-of engine (D8) and engine-identity tests (D4).** `scripts/earned.py`: earned to date
       per row per quarter (cumulative and in-quarter), Part A by install date, Part B by quarter.
       Tests: Q4 cumulative earned = Payout Math per-record earned summed by member, to the cent;
       portfolio total reconciles to paid − over + under + in-process earned; hand-computed golden
       values at a tier boundary and across the Q1/Q2 spring-rate edge.
-- [ ] 4. **Freeze `docs/DESIGN.md` (needs owner rulings on tolerance and cap/floor).**
+- [x] 4. **Freeze `docs/DESIGN.md`.** Frozen 2026-12-04; awaiting Max's review before step 5.
       - Four booking policies, each with its parameter range and a basis label (CITE / DIRECTION /
         STRUCTURAL, as Payout Math does). Budget-rate and flat-rate ranges come from ANCHORS or
         are labelled STRUCTURAL.
@@ -100,7 +100,7 @@ the reply. Step 4 also needs the tolerance and cap/floor rulings.
 
 ## Definition of done for this arc
 
-- [ ] ANCHORS.md pinned before any generated file exists (git history shows the order).
+- [ ] ANCHORS.md and DESIGN.md pinned before any booking value is drawn (git history shows the order; D12).
 - [ ] DESIGN.md frozen with seed before `build/accruals.json` exists.
 - [ ] All intent tests pass, run unpiped, including engine identity to the cent.
 - [ ] Five views live on the owner-named subdomain, built from committed JSON.
@@ -113,15 +113,9 @@ Brief's 1–2 weeks holds. Steps 1–3: 1.5 days. Steps 4–6: 2 days. Step 7: 1
 
 ## Open questions for the owner
 
-1. **Name.** "Accrual Math" (recommended: pairs with Payout Math), or Reserve / True-Up / Book /
-   Earned Math. Sets the subdomain. Screened against real businesses after you pick.
-2. **Cap-or-floor driver class.** The Galewick rulebook has no cap or floor, and the brief says
-   reuse it wholesale. Recommend: drop the class and add "Growth bonus misjudged" (B5: finance
-   books the 0.75% growth bonus without testing the 113% hurdle, or never books it). Rulebook
-   untouched. Alternative: add a cap in rulebook v1.2, which changes Payout Math's anchor.
-3. **Tolerance band for "No gap."** Recommend: within 2% of the row-quarter's earned, with a $50
-   floor (one standard bonus on the smallest eligible unit) so zero-earned quarters have a band.
-4. **Monthly view.** Confirm out: booking is quarterly and Part B has no monthly measurement.
+1. Name screen: "Accrual Math" is CLEAR WITH NEAR-MISSES. MED: Accrual, Inc. holds a registered
+   ACCRUAL mark for accounting SaaS (class 42). Keep or rename (`docs/name-screen.md`).
+2. Max's review of `docs/ANCHORS.md` and `docs/DESIGN.md` (and forks D1–D12) before the draw.
 
 ---
 

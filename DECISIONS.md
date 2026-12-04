@@ -135,6 +135,21 @@ readiness gate.)
 - **Do not:** show a distributor row outside its program group, or a program total that is not the
   sum of its rows.
 
+### 2026-12-04 — D11. The install bonus row books from claims received, by assignment. [fork, for Max]
+- **Decision:** The Part A row is not in the policy draw. It books P4-A: Table A1 amounts on every
+  claim received in the quarter, with no eligibility test (DESIGN section 4).
+- **Why:** At a quarter end, finance sees only claims in hand. P1 has no 2024 data (D7), and a
+  budget rate for Part A would be a second invented parameter with no data basis. This is also the
+  only policy that produces the brief's timing driver, which lives in Part A's 60-day claim lag.
+- **Cost, disclosed:** P4 is the only policy that covers both row types (Part B and Part A).
+
+### 2026-12-04 — D12. "Anchors before data" means before any booking draw. [fork, for Max]
+- **Decision:** `build/earned.json` (the rulebook applied to vendored data) was built before
+  ANCHORS.md was pinned. It is a computation on existing data, not generated data. ANCHORS.md and
+  DESIGN.md both precede every drawn value; git history shows it.
+- **Why:** the brief's rule protects the booking policies and ranges from being chosen after seeing
+  results. Earned is fixed by the rulebook and identical to Payout Math's.
+
 ---
 
 ## Repository hygiene
