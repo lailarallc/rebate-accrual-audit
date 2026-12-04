@@ -74,7 +74,8 @@ readiness gate (step 6) for the owner.**
 
 ### Views: one vertical slice at a time, static precompute
 
-- [ ] 7. **View 1, the verdict, end to end.**
+- [ ] 7. **View 1, the verdict, end to end.** Built 2026-12-04 and deployed to the preview URL
+      (D14, noindex, no custom domain). Waiting on Max's audit and the direction sentence.
       **Copy requirement (owner, 2026-12-04):** the intro says finance already calls this number
       the rebate reserve, and the tool checks that reserve against the rulebook. Max wrote it
       (2026-12-04); use it verbatim, do not edit:
@@ -86,7 +87,7 @@ readiness gate (step 6) for the owner.**
       **Direction (owner R8):** the year-end direction is a function of the policy mix. Under the
       headline, show the per-policy split (artifact-fed). Above the split, the marked placeholder
       `[MAX: direction sentence]`. Do not draft it; the design gate fails while it is present.
-      Build step writes `web/static/data/verdict.json`;
+      Build step writes `web/src/lib/data/verdict.json` (D13);
       page renders booked vs. earned for the latest closed quarter, the gap, the direction, one
       sentence. Lailara design system read first. Deployed via the org deploy workflow to the
       subdomain reservemath.lailarallc.com (R5). Checked at 1440px and 375px.

@@ -1,0 +1,72 @@
+{
+ "booked_cents": 55429379,
+ "cells": 84,
+ "cells_no_gap": 29,
+ "earned_cents": 51163376,
+ "gap_cents": 4266003,
+ "member_rows": 21,
+ "policies": [
+  {
+   "controls": 1,
+   "gap_cents": 156650,
+   "key": "P1",
+   "label": "Last year's effective rate",
+   "rows": 5,
+   "unit": "distributors"
+  },
+  {
+   "controls": 1,
+   "gap_cents": 1572700,
+   "key": "P2",
+   "label": "A flat budget rate",
+   "rows": 5,
+   "unit": "distributors"
+  },
+  {
+   "controls": 1,
+   "gap_cents": -3102815,
+   "key": "P3",
+   "label": "The tier rate, without the retroactive lookback",
+   "rows": 5,
+   "unit": "distributors"
+  },
+  {
+   "controls": 1,
+   "gap_cents": 4718968,
+   "key": "P4",
+   "label": "The rulebook rate on total volume, exclusions ignored",
+   "rows": 5,
+   "unit": "distributors"
+  },
+  {
+   "controls": 0,
+   "gap_cents": 920500,
+   "key": "P4-A",
+   "label": "Every claim received in the quarter, eligible or not",
+   "rows": 1,
+   "unit": "install bonus program"
+  }
+ ],
+ "program_year": 2025,
+ "programs": [
+  {
+   "booked_cents": 42996379,
+   "earned_cents": 39650876,
+   "gap_cents": 3345503,
+   "key": "volume_rebate",
+   "label": "Distributor volume rebate",
+   "rows": 20
+  },
+  {
+   "booked_cents": 12433000,
+   "earned_cents": 11512500,
+   "gap_cents": 920500,
+   "key": "install_bonus",
+   "label": "Contractor install bonus",
+   "rows": 1
+  }
+ ],
+ "quarter": 4,
+ "record_as_of": "2026-02-27",
+ "schema_version": 1
+}

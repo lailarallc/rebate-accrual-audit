@@ -178,6 +178,33 @@ readiness gate.)
 - **Why:** the brief's rule protects the booking policies and ranges from being chosen after seeing
   results. Earned is fixed by the rulebook and identical to Payout Math's.
 
+### 2026-12-04 — D13. The web stack is Payout Math's, copied with its lockfile. [fork, for Max]
+- **Decision:** `web/` reuses Payout Math's SvelteKit static setup at 75d6315: `package.json` and
+  `package-lock.json` (only the package name changed), `svelte.config.js`, `vite.config.js`, and
+  lailara-frame v1.5.1 with its fonts. No new dependency. What each does: `svelte` and
+  `@sveltejs/kit` render the page at build time; `@sveltejs/adapter-static` writes plain HTML with
+  no server; `vite` and `@sveltejs/vite-plugin-svelte` run the build. The browser computes nothing.
+- **Why:** CLAUDE.md names the house static pattern. The same lockfile means the same versions
+  Payout Math already ships, so there is nothing new to vet.
+- **Data path:** `scripts/build_site_data.py` writes `web/src/lib/data/verdict.json` (imported at
+  build time), not `web/static/data/` as PLAN first said. CI rebuilds it and fails on any diff.
+
+### 2026-12-04 — D14. View 1 deploys to a preview URL only, noindex, no custom domain. [fork, for Max]
+- **Decision:** The org deploy workflow publishes Cloudflare Pages project `reservemath` on push to
+  main. The preview is its `*.pages.dev` address. The page carries `noindex, nofollow`. There is no
+  domain-attach job; reservemath.lailarallc.com (R5) is attached at launch, after Max's audit and
+  views 2–5.
+- **Why:** Owner instruction: "deploy to a preview URL, and stop for Max's audit before views 2–5."
+  A custom subdomain is a publishing step, owner-class. The repo stays private.
+- **Do not:** add the domain job or drop noindex without the owner's launch word.
+
+### 2026-12-04 — D15. The headline line under the number is session copy. [fork, for Max]
+- **Decision:** View 1's headline reads "$42,660 more rebate reserve on Galewick's books at the
+  2025 year-end close than its program rules say was earned." The number and "more/less" are
+  artifact-fed; the wording was drafted by the session.
+- **Why:** PLAN step 7 asks for the gap and its direction in one sentence, and only the intro and
+  the direction sentence were reserved for Max. Flagged so Max can replace it on audit.
+
 ---
 
 ## Repository hygiene

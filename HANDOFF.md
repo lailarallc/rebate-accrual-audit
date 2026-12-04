@@ -4,6 +4,23 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-04 (4) — Review applied; view 1 built and on a preview URL; stopped for Max's audit
+
+**Did:** Step 6 independent review (PASS WITH FINDINGS, `docs/readiness-review.md`); every
+response applied (R8), including the split of "Tier misjudged": 15 P2 cells are now "Stale
+booking rate", D011 Q3 keeps "Tier misjudged". No number moved. View 1 built
+(`scripts/build_site_data.py` -> `web/src/lib/data/verdict.json`, `web/` SvelteKit static, D13),
+checked at 1440px and 375px, deployed to the Pages preview (D14). 46 tests pass.
+
+**State:** View 1 shows the headline gap (+$42,660.03 at Q4 2025), Max's intro verbatim, booked /
+earned / 29-of-84 no-gap stats, the program table, the `[MAX: direction sentence]` placeholder,
+and the per-policy split. Headline line under the number is session copy (D15).
+
+**Next:** Max audits view 1 and writes the direction sentence. Then view 2 (PLAN step 8). The
+custom domain waits for launch (D14).
+
+---
+
 ## 2026-12-04 (3) — Draw done; stopped at the readiness gate
 
 **Did:** Owner rulings R5 (name: Reserve Math, reservemath.lailarallc.com) and R6 (D10–D12

@@ -1,0 +1,75 @@
+name: Deploy
+
+# Static SvelteKit build in web/, pushed to Cloudflare Pages via the org reusable deploy
+# workflow (house pattern from Payout Math). The data is committed. CI re-runs the whole
+# Python pipeline and refuses to deploy if the committed artifacts differ from what the
+# pipeline produces. Cloudflare Git integration stays OFF; this main-only workflow is the
+# only deploy path.
+#
+# Preview only (DECISIONS D14): the site lives on reservemath.pages.dev with noindex. There is
+# no custom-domain job until the owner approves launch on reservemath.lailarallc.com.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Third-party actions are pinned to a full commit SHA, with the tag in the trailing comment.
+# Bump the SHA and the comment together.
+jobs:
+  verify:
+    name: Pipeline is byte-stable and committed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Rebuild the artifacts in place (stdlib only)
+        run: |
+          python -I scripts/earned.py
+          python -I scripts/book.py
+          python -I scripts/build_site_data.py
+      - name: Run the tests
+        run: python -I -m unittest discover -s tests -v
+      - name: Committed artifacts match the pipeline
+        run: git diff --exit-code -- build web/src/lib/data
+      - name: No new generated files left uncommitted
+        run: |
+          left=$(git status --porcelain -- build web/src/lib/data)
+          if [ -n "$left" ]; then echo "$left"; echo "::error::generated files are not committed"; exit 1; fi
+
+  build:
+    name: Build the static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [verify]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm --prefix web ci
+      - name: Build the static site
+        run: npm --prefix web run build
+      - name: Upload the built site
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: site
+          path: web/build
+
+  # The project name is set to `reservemath` explicitly, not taken from the repo name, so the
+  # repo name never appears on the *.pages.dev URL. secrets: inherit passes the org-level
+  # CLOUDFLARE_* secrets through.
+  deploy:
+    name: Deploy
+    needs: [build]
+    uses: lailarallc/reusable-workflows/.github/workflows/pages-deploy.yml@v1
+    with:
+      project_name: reservemath
+      artifact_name: site
+    secrets: inherit
