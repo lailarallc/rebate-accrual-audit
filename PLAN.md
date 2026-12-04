@@ -68,7 +68,7 @@ readiness gate (step 6) for the owner.**
       Intent tests (brief section 6): each seeded driver class reported at least once; at least
       one "No gap" row per policy; gaps in both directions; the engine-identity test; a re-run
       from the seed reproduces every byte.
-- [ ] 6. **Readiness gate review.** An independent adversarial session reviews ANCHORS, DESIGN,
+- [ ] 6. **Readiness gate review.** Owner approved the gate 2026-12-04 (R7); review running. An independent adversarial session reviews ANCHORS, DESIGN,
       and the generated accruals against the gate list. Findings recorded in
       `docs/readiness-review.md`. Gate passes only with every finding fixed or accepted on record.
 
@@ -76,16 +76,27 @@ readiness gate (step 6) for the owner.**
 
 - [ ] 7. **View 1, the verdict, end to end.**
       **Copy requirement (owner, 2026-12-04):** the intro says finance already calls this number
-      the rebate reserve, and the tool checks that reserve against the rulebook. **Max writes the
-      sentence.** The page carries the marked placeholder `[MAX: rebate-reserve intro sentence]`
-      until he does; the design gate fails while it is present. Do not draft it. Build step writes `web/static/data/verdict.json`;
+      the rebate reserve, and the tool checks that reserve against the rulebook. Max wrote it
+      (2026-12-04); use it verbatim, do not edit:
+
+      > Finance already has a name for this number: the rebate reserve. It gets booked every
+      > quarter from an estimate. Reserve Math works the same number out from the program rules
+      > instead, and shows where the two disagree.
+
+      Build step writes `web/static/data/verdict.json`;
       page renders booked vs. earned for the latest closed quarter, the gap, the direction, one
       sentence. Lailara design system read first. Deployed via the org deploy workflow to the
       subdomain reservemath.lailarallc.com (R5). Checked at 1440px and 375px.
 - [ ] 8. View 2, program × quarter grid (sortable by gap; colour only for direction and size).
 - [ ] 9. View 3, one row-quarter drilled: rulebook path, policy path, driver.
+      **View notes (owner, 2026-12-04):** drills the three large drivers (ineligible volume, tier
+      misjudged, retroactive not applied). The constant-gap rows (D003, D005, D020) are explained in
+      plain words as what a stale booking method looks like: the same wrong number every quarter.
+      Not hidden.
 - [ ] 10. View 4, cumulative drift by quarter with the year-end adjustment (D6).
 - [ ] 11. View 5, method and limits, with the honest-both-ways list.
+      **View note (owner, 2026-12-04):** Timing explains one cell, so it gets one sentence here,
+      not a drill in view 3. Also states the R3 tolerance in plain words.
 
 ### Design gate and launch (owner steps marked)
 

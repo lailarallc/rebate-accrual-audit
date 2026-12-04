@@ -125,6 +125,11 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-04 — R7. Readiness gate approved on the owner's read; view 1 intro sentence supplied. (owner)
+- Nothing re-seeded or tuned. The three disclosed findings are explanation problems, not data
+  problems: Timing gets a sentence in view 5; constant-gap rows are explained in view 3.
+- View 1 intro is Max's sentence, verbatim (PLAN step 7). Step 6 review authorized.
+
 ### 2026-12-04 — R6. D10–D12 approved; step 5 (the draw) authorized. (owner)
 - Stop at the readiness gate and report drivers, directions and "finance was right" rows.
 
