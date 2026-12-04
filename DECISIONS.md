@@ -18,7 +18,7 @@ are flagged for after-the-fact review. Evidence for each is in `docs/clarify-log
   quarters would mean generating a new year, which the brief forbids.
 - **Scope:** global.
 
-### 2026-12-04 — D2. A "program" row is one member agreement: 21 rows. [fork, for Max]
+### ~~2026-12-04 — D2. A "program" row is one member agreement: 21 rows.~~ Superseded by D10 (grain kept, hierarchy added). [fork, for Max]
 - **Decision:** The grid has 20 distributor volume-rebate rows (Part B, one per distributor) and one
   contractor install-bonus row (Part A, pooled). Booking policy is drawn per row.
 - **Why:** Galewick runs two programs. The brief needs at least one row per policy type booking
@@ -39,7 +39,13 @@ are flagged for after-the-fact review. Evidence for each is in `docs/clarify-log
   The engine-identity test (D4) proves the wrapper did not change the engine.
 - **Alternatives rejected:** a shared package (speculative abstraction, two consumers);
   a git submodule (heavier, and it pins the deploy too).
-- **Do not:** copy `generate_universe.py` or `roll_parameters.py`. The universe is data here.
+- **Amended at build (2026-12-04):** `validate.py` imports its rule arithmetic from
+  `generate_universe.py`, so that file is vendored unchanged and imported for its functions and
+  parameters only; its generation code is never called. `data/planted.csv` is not vendored. The
+  as-of extension wraps the engine by closing its C0 in-process window for the run (D8), and a test
+  confirms the window is restored.
+- **Do not:** call any generation function, or vendor `roll_parameters.py` / `render_rules.py`. The
+  universe is data here.
 
 ### 2026-12-04 — D4. Engine-identity test compares earned to earned, not to paid. [fork, for Max]
 - **Decision:** Q4 cumulative earned for each row equals the sum of Payout Math's per-record
@@ -61,11 +67,12 @@ are flagged for after-the-fact review. Evidence for each is in `docs/clarify-log
   - Retroactive tier not applied (B4, Table B2; echoes #13).
   - Ineligible volume accrued (B3.2, B3.3, A2.1; echoes #14, #16, #7).
   - Timing (A2.2, A4.1, B2.1): install-date or invoice-date activity booked in the wrong quarter.
-  - Cap or floor ignored: **held for the owner** (rulebook has none; see PLAN open questions).
+  - ~~Cap or floor ignored~~: dropped by owner ruling R2 (rulebook has none).
+  - Growth bonus misjudged (B5.1, B5.2; echoes #15). Added by owner ruling R2.
   - No gap.
 - **Why:** Payout Math's 18 classes describe a wrong check. These describe a wrong estimate before
   any check. Mapping one onto the other would mislabel both; cross-referencing keeps the link.
-- **Final freeze:** in `docs/DESIGN.md` at the readiness gate, after the owner rules on cap/floor.
+- **Final freeze:** in `docs/DESIGN.md`.
 
 ### 2026-12-04 — D6. The year-end true-up is Galewick's close, not a rulebook event. [fork, for Max]
 - **Decision:** View 4's last point is full-year earned minus cumulative booked through Q4, booked
@@ -95,6 +102,38 @@ are flagged for after-the-fact review. Evidence for each is in `docs/clarify-log
 
 (Booking policies, parameter ranges, tolerance, and seed are frozen in `docs/DESIGN.md` at the
 readiness gate.)
+
+
+## Owner rulings
+
+### 2026-12-04 — R1. Name: Accrual Math. (owner)
+- Subdomain follows: accrualmath.lailarallc.com. Repo name stays `rebate-accrual-audit`.
+- Screen result logged in `docs/name-screen.md`.
+
+### 2026-12-04 — R2. Cap-or-floor driver dropped; "Growth bonus misjudged" added. (owner)
+- **Why:** the Galewick rulebook has no cap or floor, and the rulebook stays untouched.
+- The new class: the 0.75% growth bonus (B5.1) booked without testing the 113% hurdle against the
+  Table B3 baseline (B5.2), or not booked where the hurdle is met.
+
+### 2026-12-04 — R3. "No gap" tolerance: |booked − earned| within 2% of earned, $50 minimum. (owner)
+- Applied per row-quarter. Band = max(2% × earned, $50). Frozen in `docs/DESIGN.md` before any
+  data exists and stated plainly in view 5.
+
+### 2026-12-04 — R4. Monthly view is out. (owner)
+
+---
+
+## Architecture & Pipeline (continued)
+
+### 2026-12-04 — D10. Program is the top level; member rows sit under it. [fork, for Max]
+- **Decision:** The grid has two program rows, each with a subtotal: Distributor Volume Rebate
+  (20 distributor rows grouped under it) and Contractor Install Bonus (one row, the program
+  itself). View 1 rolls up to the two programs and their total. Booking policy is still drawn per
+  member row (D2's grain), so the honest-both-ways and per-policy tests still have rows to land on.
+- **Why:** Owner direction, given for logging as a fork: a CFO books two accruals, not twenty-one.
+  Subtotals are sums of their rows (breakdowns sum to verdicts), tested.
+- **Do not:** show a distributor row outside its program group, or a program total that is not the
+  sum of its rows.
 
 ---
 
