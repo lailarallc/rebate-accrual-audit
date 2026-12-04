@@ -125,6 +125,22 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-04 — R8. Review responses applied; "Tier misjudged" split by what it is. (owner)
+- **Applied:** every proposed response in `docs/readiness-review.md`. None moves a drawn number;
+  the rebuild changed 15 driver labels and nothing else (checked field by field).
+- **Rename and counts:** the P2 budget-rate class is **Stale booking rate**: 15 cells (D001 Q1–Q4,
+  D004 Q1/Q2/Q4, D009 Q1–Q4, D013 Q1–Q4). **Tier misjudged** keeps its one P1 cell, D011 Q3. The
+  owner ruled it keeps its own label.
+  - The review read that cell as a blended-rate error, since D011 was Tier 4 in Q3 of both years.
+  - The session checked it against DESIGN's definition and kept the tier label. The booked rate is
+    D011's 2024 blend, which was Tier 3 in three of four quarters (3.27%). Q3 2025 earned at Tier 4
+    depth (3.47%). So the booked rate reflects a different tier than the quarter earned. Flagged
+    for Max.
+- **View 1 direction:** per-policy split under the headline, with placeholder
+  `[MAX: direction sentence]` above it.
+- **Do not:** fold a cell into a class to make a count tidy, or change the attribution rule after
+  the draw.
+
 ### 2026-12-04 — R7. Readiness gate approved on the owner's read; view 1 intro sentence supplied. (owner)
 - Nothing re-seeded or tuned. The three disclosed findings are explanation problems, not data
   problems: Timing gets a sentence in view 5; constant-gap rows are explained in view 3.

@@ -32,7 +32,7 @@ BUDGET_BP = list(range(150, 351, 25))          # 1.50%..3.50%, in hundredths of 
 GROWTH_PRACTICES = ("G-test", "G-always", "G-never")
 GROWTH_WEIGHTS = (2, 1, 1)
 # Attribution order (DESIGN section 7); ties go to the earlier entry.
-DRIVERS = ("tier_misjudged", "retro_not_applied", "ineligible_volume", "timing", "growth_misjudged")
+DRIVERS = ("tier_misjudged", "stale_booking_rate", "retro_not_applied", "ineligible_volume", "timing", "growth_misjudged")
 GROWTH_MILLIONTHS = round(gu.PARAMS["growth_bonus_pct"] * 10000)
 Q = E.QUARTERS
 
@@ -134,7 +134,9 @@ def book_distributor(d, b, vol, bl, earned_q):
             growth = (gb if gp == "G-test" else qv * GROWTH_MILLIONTHS // 1_000_000
                       if gp == "G-always" else 0)
             booked = rebate + growth
-            corr["retro_not_applied" if pol == "P3" else "tier_misjudged"] = rb(qv) + growth
+            # R8: a P2 budget rate is a stale booking rate; a P1 prior-year rate is a tier call.
+            corr[{"P1": "tier_misjudged", "P2": "stale_booking_rate", "P3": "retro_not_applied"}[pol]] = (
+                rb(qv) + growth)
             corr["growth_misjudged"] = rebate + gb
         if control:
             booked = round_100(earned_q[q])

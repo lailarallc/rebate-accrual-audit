@@ -141,6 +141,25 @@ the pattern.
 **If test 1 or 3 fails on the first draw:** that is a gate failure, disclosed at full size and
 brought to the owner. No re-seed, no range change, no re-weighting to make a class appear.
 
+## 8a. Clarifications after the draw (2026-12-04, review F8, F9; no number changes)
+
+These record what was built where this file's words were looser than the code. Each was confirmed
+by the independent review's recompute.
+
+- **P4-A and Table A1 (F8a).** "Eligible or not" means no A1, A3–A8 test. A claim whose *claimed*
+  model is not in Table A1 has no Table A1 amount, so P4-A books $0 for it (68 of 1,235 claims).
+  The #7 echo cited for Part A therefore never occurs.
+- **Part A ineligibility correction (F8b).** "Drop claims the rules do not pay" keeps the full
+  Table A1 amount on A8 claims that earn 25%. The 75% difference stays in the residual.
+- **Tolerance (F9).** The code compares against |earned|. Earned is never negative, so this is the
+  same rule.
+- **Rename (owner ruling R8).** In section 7, the class produced by P2 is **Stale booking rate**
+  (a budget rate not re-derived from the quarter's tier); P1 keeps **Tier misjudged**. Attribution
+  order: tier misjudged, stale booking rate, retroactive, ineligible, timing, growth. Only one of
+  the first two is available on any row, so no tie changed.
+- **Attribution limit (F2).** The rule does not require the chosen correction to shrink the gap.
+  Four cells are like that; they are disclosed, and the rule is not changed after the draw.
+
 ## 9. Feasibility facts looked at before freezing (structure only, no policy scored)
 
 Read from the vendored data on 2026-12-04, to check the policies can behave as described. No

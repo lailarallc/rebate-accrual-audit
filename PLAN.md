@@ -68,7 +68,7 @@ readiness gate (step 6) for the owner.**
       Intent tests (brief section 6): each seeded driver class reported at least once; at least
       one "No gap" row per policy; gaps in both directions; the engine-identity test; a re-run
       from the seed reproduces every byte.
-- [ ] 6. **Readiness gate review.** Owner approved the gate 2026-12-04 (R7); review done: PASS WITH FINDINGS (`docs/readiness-review.md`); responses await the owner. An independent adversarial session reviews ANCHORS, DESIGN,
+- [x] 6. **Readiness gate review.** Owner approved the gate 2026-12-04 (R7); review done: PASS WITH FINDINGS (`docs/readiness-review.md`); every response applied (R8). An independent adversarial session reviews ANCHORS, DESIGN,
       and the generated accruals against the gate list. Findings recorded in
       `docs/readiness-review.md`. Gate passes only with every finding fixed or accepted on record.
 
@@ -83,6 +83,9 @@ readiness gate (step 6) for the owner.**
       > quarter from an estimate. Reserve Math works the same number out from the program rules
       > instead, and shows where the two disagree.
 
+      **Direction (owner R8):** the year-end direction is a function of the policy mix. Under the
+      headline, show the per-policy split (artifact-fed). Above the split, the marked placeholder
+      `[MAX: direction sentence]`. Do not draft it; the design gate fails while it is present.
       Build step writes `web/static/data/verdict.json`;
       page renders booked vs. earned for the latest closed quarter, the gap, the direction, one
       sentence. Lailara design system read first. Deployed via the org deploy workflow to the
@@ -97,6 +100,10 @@ readiness gate (step 6) for the owner.**
 - [ ] 11. View 5, method and limits, with the honest-both-ways list.
       **View note (owner, 2026-12-04):** Timing explains one cell, so it gets one sentence here,
       not a drill in view 3. Also states the R3 tolerance in plain words.
+      **Limits to state (review):** the four cells where the named driver does not shrink the gap
+      (F2); Q4 earned excludes late-December installs claimed after the 2026-02-27 record date but
+      within 60 days (F10); which "finance was right" rows are controls and which are policy luck
+      (F6); the intent tests that are guaranteed by construction (F3).
 
 ### Design gate and launch (owner steps marked)
 

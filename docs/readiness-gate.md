@@ -1,7 +1,11 @@
 # Readiness gate — first and only draw, 2026-12-04
 
-Code committed before its first run (`833c093`, "not yet run"); drawn once from seed 954396015 per
-`docs/DESIGN.md` section 6. Nothing was changed after seeing results. Artifacts:
+`scripts/book.py` was committed as `833c093` ("not yet run") and is unchanged since. The draw
+commit `533b528` followed 91 seconds later, so git alone cannot prove the order of commit and first
+run; the session's record is that the code ran first after that commit. `tests/test_booking.py`
+arrived with the results: the intent tests were pre-registered in prose (DESIGN section 8), not as
+code (review F7). Drawn once from seed 954396015 per `docs/DESIGN.md` section 6. No drawn number has
+changed since. Artifacts:
 `build/booking.json`, `build/accruals.json`. Tests: 29 pass (`python -I -m unittest discover -s tests`).
 
 ## Gate checklist (brief section 6)
@@ -36,7 +40,8 @@ has no effect); G-never 2 (D013, D014).
 |---|---|
 | No gap | 29 |
 | Ineligible volume accrued | 19 (P4 rows 16, install bonus 3) |
-| Tier misjudged | 16 |
+| Stale booking rate (renamed from Tier misjudged, R8) | 15 (all P2) |
+| Tier misjudged | 1 (D011 Q3, P1) |
 | Retroactive tier not applied | 15 |
 | Growth bonus misjudged | 4 |
 | Timing | 1 (install bonus Q1) |
@@ -46,7 +51,9 @@ has no effect); G-never 2 (D013, D014).
 - **Control rows (by construction):** D007 (P1), D006 (P2), D016 (P3), D002 (P4), all four
   quarters. Booked = earned rounded to $100.
 - **By policy, unaided:** D014 and D019 (P1) all four quarters, D011 (P1) Q1, Q2, Q4, D015 (P1) Q2,
-  D004 (P2) Q3. A prior-year rate is right when the tier didn't move.
+  D004 (P2) Q3. Not one rule explains them (review F6): D014 and D019 sat in one tier in both
+  years; D011 Q2 changed tier and still landed inside the band; D015 Q2 is inside only because the
+  always-booked growth bonus happened to match the growth earned that quarter.
 
 ## Totals (artifact: `build/accruals.json`)
 
@@ -69,5 +76,28 @@ install bonus is under-accrued through Q2 (−$4,550.00, −$3,730.00 cumulative
    from Q2. The class exists; it does not carry a story by itself.
 3. **Two P1 rows are exactly right all year** (D014, D019, gaps of cents). Honest both ways, but
    those rows are right by a stable tier, not by a control. View 5 should say which is which.
-4. **The portfolio verdict is over-accrual.** 38 of 55 gap cells are over. The brief's framing
-   ("the CFO learns the balance sheet was wrong") holds; the direction is over, not under.
+4. **The year-end direction comes from the policy mix, not from the data (review F5).** P4 is over
+   by construction (gross volume ≥ qualifying volume) and P3 is under by construction (graduated ≤
+   retroactive). Q4 to-date gap by policy: P4 +$47,189.68, P2 +$15,727.00, P4-A +$9,205.00,
+   P1 +$1,566.50, P3 −$31,028.15; total +$42,660.03. View 1 says this (Max's sentence) with the
+   split underneath.
+5. **In four cells the named driver does not explain the gap (review F2).** The attribution rule
+   picks the correction with the smallest residual but does not require it to shrink the gap.
+   Install bonus Q2: gap +$820.00, driver ineligible volume, residual −$1,180.00. D010 Q2–Q4: gaps
+   −$429.22 / −$209.46 / −$397.10, driver retroactive not applied, residuals +$458.03 / +$677.79 /
+   +$490.15 (an always-booked growth bonus offsets the retroactive shortfall). The rule is not
+   changed after the draw; view 5 discloses these cells and view 3 does not drill them.
+
+## How much the intent tests can prove (review F3)
+
+| Test | Can it fail on this design? |
+|---|---|
+| Every driver class appears | Only for growth (drawn) and timing (one cell). Stale booking rate (P2), retroactive (P3) and ineligible (P4) are guaranteed by the policy mechanics |
+| No gap per policy | Guaranteed by the control rows; P3 and P4 have No gap cells only there |
+| Both directions | Guaranteed: P4 is always over, P3 always under |
+| Control rows book earned rounded to $100 | True by construction |
+| Earned matches the engine artifact | Circular: book.py reads that artifact |
+| Year-end adjustment reverses the Q4 gap | Restates the code's formula |
+| Reproducible from seed | Proves determinism, not correctness |
+| Engine identity (D4) | Can fail: compares to Payout Math's published results |
+| Formula and draw-order tests (`tests/test_formulas.py`, added after the review) | Can fail: each re-derives a value from DESIGN and raw CSVs; each was mutation-checked |
