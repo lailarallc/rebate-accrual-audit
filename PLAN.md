@@ -21,8 +21,8 @@ The balance sheet says $X. The rules say $Y. The gap is $Z, in this direction, f
 
 ## Owner gate
 
-Owner answered 2026-12-04 (DECISIONS R1–R6). Steps 1–4 done; step 5 authorized. **Stop at the
-readiness gate (step 6) and report.**
+Owner answered 2026-12-04 (DECISIONS R1–R6). Steps 1–4 done; step 5 authorized. **Stopped at the
+readiness gate (step 6) for the owner.**
 
 ## Tasks
 
@@ -63,7 +63,8 @@ readiness gate (step 6) and report.**
       - Driver classes (D5) with a deterministic attribution rule: recompute booked with one
         policy error removed at a time; the class that closes most of the gap is the driver.
       - Seed string, derived seed, tolerance.
-- [ ] 5. **Generate booked accruals and drivers.** `scripts/book.py` → `build/accruals.json`.
+- [x] 5. **Generate booked accruals and drivers.** Drawn once 2026-12-04; results in
+      `docs/readiness-gate.md`. `scripts/book.py` → `build/accruals.json`.
       Intent tests (brief section 6): each seeded driver class reported at least once; at least
       one "No gap" row per policy; gaps in both directions; the engine-identity test; a re-run
       from the seed reproduces every byte.

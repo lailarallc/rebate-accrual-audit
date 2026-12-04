@@ -4,6 +4,20 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-04 (3) — Draw done; stopped at the readiness gate
+
+**Did:** Owner rulings R5 (name: Reserve Math, reservemath.lailarallc.com) and R6 (D10–D12
+approved, draw authorized). Reserve Math screen: CLEAR WITH NEAR-MISSES, two MED (pending/refused
+"Reserve"-prefixed finance marks). View 1 copy placeholder logged in PLAN (Max writes it).
+`scripts/book.py` committed before its first run, then drawn once. 29 tests pass.
+
+**State:** `docs/readiness-gate.md`. All five drivers appear; 38 over / 17 under; every policy has
+No gap cells. Portfolio over-accrued $42,660.03 at Q4. Independent review (step 6) not run.
+
+**Next:** Owner reply on the gate, then PLAN step 6 (independent adversarial review), then view 1.
+
+---
+
 ## 2026-12-04 (2) — Steps 1–4 done; stopped for Max's review
 
 **Did:** Logged owner rulings R1–R4 and forks D10–D12. Name screen (`docs/name-screen.md`):
