@@ -106,9 +106,8 @@ readiness gate.)
 
 ## Owner rulings
 
-### 2026-12-04 — R1. Name: Accrual Math. (owner)
-- Subdomain follows: accrualmath.lailarallc.com. Repo name stays `rebate-accrual-audit`.
-- Screen result logged in `docs/name-screen.md`.
+### ~~2026-12-04 — R1. Name: Accrual Math. (owner)~~ Superseded by R5.
+- Subdomain was to be accrualmath.lailarallc.com. Screen: CLEAR WITH NEAR-MISSES (`docs/name-screen.md`).
 
 ### 2026-12-04 — R2. Cap-or-floor driver dropped; "Growth bonus misjudged" added. (owner)
 - **Why:** the Galewick rulebook has no cap or floor, and the rulebook stays untouched.
@@ -120,6 +119,14 @@ readiness gate.)
   data exists and stated plainly in view 5.
 
 ### 2026-12-04 — R4. Monthly view is out. (owner)
+
+### 2026-12-04 — R5. Name: Reserve Math. (owner)
+- Replaces R1 after the Accrual Math screen found a registered ACCRUAL mark in accounting SaaS.
+- Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
+  reason for leaving Accrual Math: `docs/name-screen.md`.
+
+### 2026-12-04 — R6. D10–D12 approved; step 5 (the draw) authorized. (owner)
+- Stop at the readiness gate and report drivers, directions and "finance was right" rows.
 
 ---
 

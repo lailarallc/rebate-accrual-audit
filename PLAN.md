@@ -21,8 +21,8 @@ The balance sheet says $X. The rules say $Y. The gap is $Z, in this direction, f
 
 ## Owner gate
 
-Owner answered 2026-12-04 (DECISIONS R1–R4). Steps 1–4 done. **Stop: Max reviews ANCHORS.md and
-DESIGN.md before step 5 draws anything.** Open: name-screen MED finding (docs/name-screen.md).
+Owner answered 2026-12-04 (DECISIONS R1–R6). Steps 1–4 done; step 5 authorized. **Stop at the
+readiness gate (step 6) and report.**
 
 ## Tasks
 
@@ -73,10 +73,14 @@ DESIGN.md before step 5 draws anything.** Open: name-screen MED finding (docs/na
 
 ### Views: one vertical slice at a time, static precompute
 
-- [ ] 7. **View 1, the verdict, end to end.** Build step writes `web/static/data/verdict.json`;
+- [ ] 7. **View 1, the verdict, end to end.**
+      **Copy requirement (owner, 2026-12-04):** the intro says finance already calls this number
+      the rebate reserve, and the tool checks that reserve against the rulebook. **Max writes the
+      sentence.** The page carries the marked placeholder `[MAX: rebate-reserve intro sentence]`
+      until he does; the design gate fails while it is present. Do not draft it. Build step writes `web/static/data/verdict.json`;
       page renders booked vs. earned for the latest closed quarter, the gap, the direction, one
       sentence. Lailara design system read first. Deployed via the org deploy workflow to the
-      subdomain that follows the owner's name. Checked at 1440px and 375px.
+      subdomain reservemath.lailarallc.com (R5). Checked at 1440px and 375px.
 - [ ] 8. View 2, program × quarter grid (sortable by gap; colour only for direction and size).
 - [ ] 9. View 3, one row-quarter drilled: rulebook path, policy path, driver.
 - [ ] 10. View 4, cumulative drift by quarter with the year-end adjustment (D6).
@@ -113,9 +117,7 @@ Brief's 1–2 weeks holds. Steps 1–3: 1.5 days. Steps 4–6: 2 days. Step 7: 1
 
 ## Open questions for the owner
 
-1. Name screen: "Accrual Math" is CLEAR WITH NEAR-MISSES. MED: Accrual, Inc. holds a registered
-   ACCRUAL mark for accounting SaaS (class 42). Keep or rename (`docs/name-screen.md`).
-2. Max's review of `docs/ANCHORS.md` and `docs/DESIGN.md` (and forks D1–D12) before the draw.
+(none open; R5 and R6 answered 2026-12-04)
 
 ---
 

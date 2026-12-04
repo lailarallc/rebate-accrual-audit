@@ -1,4 +1,4 @@
-# rebate-accrual-audit (working name: Accrual Math)
+# rebate-accrual-audit (Reserve Math)
 
 Tier: Heavy
 
