@@ -4,6 +4,29 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-05 (6) — Max's views 2–5 audit applied; design gate run: 5 pass, cold read fails
+
+**Did:** R10 applied (`3ba6dd0`, live on the preview):
+- Direction hues now match Payout Math: over is Tokyo, under is Hong Kong.
+- The view 2 legend is one rule.
+- View 3 explains D005 from Table B2. It also explains why the install bonus Q3 gap exceeds the
+  year. This was corrected to the data: only Q1 ran under. Flagged for Max.
+- Max's seven sentences are in verbatim, with their figures rendered from the data.
+- No `[MAX:` remains. 64 tests pass.
+
+Then the design gate (`docs/design-gate.md`): five items pass; the 30-second cold read of view 1
+fails, with five copy findings and a recommended fix for each.
+
+**State:** step 12 is open on the cold read. Nothing was changed to pass it.
+
+**Next:** Max rules on the cold-read fixes:
+- Finding 1 is his intro sentence.
+- Findings 2–5 are session copy, ready to apply on his word.
+
+Then re-run the cold read. Then step 13 (README, `/pre-ship`). Stop before the case study.
+
+---
+
 ## 2026-12-04 (5) — Max's view 1 fixes in; views 2–5 built and on the preview; stopped for Max's audit
 
 **Did:** R9 applied: "29 of 84 quarters checked", chart title and subtitle split into separate

@@ -1,0 +1,37 @@
+# Design gate (PLAN step 12) — 2026-12-05
+
+Run on the live preview, https://reservemath.pages.dev, at commit 3ba6dd0 (R10 applied).
+Result: **5 of 6 pass. The cold read of view 1 fails.** Step 12 stays open.
+
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1 | 30-second cold read of view 1 | **FAIL** | A fresh agent, no context, given view 1's text only. It got the number and direction right ($42,660, 8.3% over), but the cause came out as "mixed methods, mostly over", and it flagged terms that need outside context (below). |
+| 2 | No view needs Payout Math | PASS | Payout Math is named twice, both in view 5 as provenance (the rules engine is reused unchanged; its tests). No figure or step depends on having read it. |
+| 3 | Frame compliance | PASS | lailara-frame v1.5.1 header linking lailarallc.com and the standard dark footer; 1200px container; design-system tokens only. Direction hues now match Payout Math (R10). At 1440px and 375px: no page overflow, wide tables scroll inside their box, no console errors. `noindex, nofollow` set while on the preview. |
+| 4 | Honest both ways, views 1 and 5 | PASS | View 1: "29 of 84 … There, the estimate held." Max's direction sentence says the sign was luck of the mix. View 5: "Where finance was right" is its own full section, with control and by-method counts. |
+| 5 | Guardrail review | PASS | The real company name the brief's guardrail lines carried (D9) is in no tracked file and not in the built page (scripted check, printed counts only). Universe and rulebook are vendored at 75d6315 and unchanged. Booking methods are drawn from ranges (DESIGN). |
+| 6 | Name screen | PASS | Reserve Math screened 2026-12-04 (`docs/name-screen.md`, R5). Owner-ruled. No new names this arc. |
+
+## Cold-read findings (item 1), with the recommended fix
+
+The reader's words are quoted. A fix that touches Max's verbatim copy is his to make.
+
+1. **"Finance already has a name for this number: the rebate reserve."** The reader could not
+   tell whether "this number" meant $42,660 or $554,294. This is Max's intro sentence.
+   Recommendation: Max rewords it so it points at the booked balance.
+2. **"29 of 84 quarters checked."** The 84 is not explained in view 1; it is 21 programs × 4
+   quarters, which view 2 says. Recommendation: add "(21 programs, four quarters each)" to the stat
+   label. That is session copy.
+3. **"one agreement per method was booked to the rules by finance's own review"** read as jargon.
+   It is session copy in the footnote. Recommendation: "In each method, finance booked one
+   agreement exactly as the rules say."
+4. **"before the year-end adjustment"** is undefined in view 1. View 4 defines it. Recommendation:
+   "before the year-end correction to actual," or a pointer to view 4.
+5. **The method bar labels** ("without the retroactive lookback", "exclusions ignored") are not
+   defined in view 1. Views 3 and 5 define them. Recommendation: a one-line pointer under the
+   chart ("Each method is worked through in view 3"), not definitions in view 1.
+
+Not acted on: the reader also asked what "Reserve Math" is. It is the product name in the eyebrow
+and the intro already says what it does.
+
+No number, rule or band moved. Nothing above was changed to pass the gate.
