@@ -101,7 +101,7 @@
 			</tbody>
 			<tfoot>
 				<tr>
-					<th scope="row" class="text" colspan="2">All agreement quarters checked</th>
+					<th scope="row" class="text" colspan="2">All quarters checked</th>
 					<td class="num">{M.cells}</td>
 				</tr>
 			</tfoot>

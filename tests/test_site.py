@@ -178,7 +178,11 @@ class PageCopy(unittest.TestCase):
 
     def test_no_gap_stat_says_quarters_checked(self):
         self.assertIn("quarters checked where finance booked", squash(self.verdict))
-        self.assertNotIn("agreement quarters where", squash(self.verdict))
+
+    def test_no_view_calls_the_84_quarters_agreement_quarters(self):
+        # R9: the install bonus is not an agreement, so the 84 are "quarters checked".
+        for name, s in self.views.items():
+            self.assertNotIn("agreement quarters", squash(s).lower(), name)
 
     def test_chart_title_and_subtitle_are_separate_blocks(self):
         self.assertRegex(self.verdict, r'<div id="split-title" class="chart-title">')
