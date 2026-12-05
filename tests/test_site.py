@@ -20,9 +20,10 @@ OUTPUTS = ("verdict.json", "grid.json", "drills.json", "drift.json", "method.jso
 QS = ("1", "2", "3", "4")
 
 # Owner copy, verbatim (PLAN step 7). The page must carry it unedited.
-MAX_INTRO = ("Finance already has a name for this number: the rebate reserve. It gets booked every quarter "
-             "from an estimate. Reserve Math works the same number out from the program rules instead, and "
-             "shows where the two disagree.")
+# Reworded after the cold read (R11). "$554,294" renders from verdict.json; the test renders it back.
+MAX_INTRO = ("Finance already has a name for the $554,294 above: the rebate reserve. It gets booked every "
+             "quarter from an estimate. Reserve Math works that same reserve out from the program rules "
+             "instead, and shows where the two disagree.")
 MAX_DIRECTION = ("Over-accrued is the total, not the pattern. Four booking methods pushed the books up and one "
                  "pulled them down hard, and the mix decided the sign. Same rules, same claims, a different mix "
                  "of methods, and Galewick could have been under-reserved instead.")
@@ -208,14 +209,31 @@ class PageCopy(unittest.TestCase):
         self.views = {p.name: p.read_text(encoding="utf-8") for p in sorted(VIEWS.glob("*.svelte"))}
 
     def test_max_intro_sentence_is_on_the_page_verbatim(self):
-        self.assertIn(MAX_INTRO, squash(self.verdict))
+        booked = whole_dollars(load("verdict.json")["booked_cents"])
+        self.assertEqual(booked, "$554,294")
+        self.assertIn(MAX_INTRO, squash(self.verdict.replace("{dollars(V.booked_cents)}", booked)))
+
+    def test_intro_follows_the_figure_it_points_at(self):
+        # R11: the intro says "the $554,294 above", so it must sit after the booked stat.
+        m = markup(VERDICT_PAGE)
+        self.assertLess(m.index("{dollars(V.booked_cents)}</span>"), m.index('<p class="lede">'))
+
+    def test_cold_read_fixes_are_on_view_1(self):
+        # R11, design-gate findings 2-5.
+        v = squash(self.verdict)
+        self.assertIn("distributor agreements and the install bonus, four quarters each)", v)
+        self.assertIn("finance booked one agreement to the rules, rounded to the nearest $100", v)
+        self.assertNotIn("by finance's own review", v)
+        self.assertIn("before the year-end correction to actual (view 4)", v)
+        self.assertIn("View 5 defines each method. View 3 works three of them through from the claims.", v)
 
     def test_max_direction_sentence_replaces_the_placeholder_verbatim(self):
         self.assertIn(MAX_DIRECTION, squash(self.verdict))
         self.assertNotIn("[MAX: direction sentence]", self.verdict)
 
     def test_no_gap_stat_says_quarters_checked(self):
-        self.assertIn("quarters checked where finance booked", squash(self.verdict))
+        # R9 wording; R11 adds what the quarters are between "checked" and "where".
+        self.assertRegex(squash(self.verdict), r"quarters checked \([^)]*\) where finance booked")
 
     def test_no_view_calls_the_84_quarters_agreement_quarters(self):
         # R9: the install bonus is not an agreement, so the 84 are "quarters checked".

@@ -125,6 +125,25 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-05 — R11. Cold-read rulings: all five fixes applied; Max rewords the intro. (owner)
+- **Fix 1:** view 1 intro is Max's new sentence, verbatim: "Finance already has a name for the
+  $554,294 above…". The figure renders from verdict.json. **[fork, for Max]** The intro sat above
+  the stats, so "above" was false where it stood. It now sits directly under the three stats, and a
+  test pins that order. No word changed.
+- **Fixes 2–5,** applied from `docs/design-gate.md`. Three were corrected where the recommendation
+  as written was wrong. **[fork, for Max]**
+  - (2) Stat label: "(20 distributor agreements and the install bonus, four quarters each)". The
+    gate file said "21 programs". There are two programs, so that would have contradicted the table
+    under it.
+  - (3) Footnote: "In each method, finance booked one agreement to the rules, rounded to the
+    nearest $100". The gate file said "exactly as the rules say". Control rows round to $100
+    (DESIGN section 5), so "exactly" was false.
+  - (4) "before the year-end correction to actual (view 4)".
+  - (5) Pointer under the chart: "View 5 defines each method. View 3 works three of them through
+    from the claims." The gate file pointed every method to view 3. View 3 drills three of the
+    five; view 5 defines all five.
+- The install bonus correction in R10 is approved by Max.
+
 ### 2026-12-05 — R10. Max's audit of views 2–5: approved with four fixes and seven sentences. (owner)
 - **Fix 1, direction hues:** over-accrued is now Tokyo (berry), under-accrued Hong Kong (teal), on
   every view: view 2 shading, view 1 split bars, view 4 waterfall. This is Payout Math's mapping
