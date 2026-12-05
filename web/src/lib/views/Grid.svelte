@@ -2,6 +2,8 @@
 	// View 2: every agreement, every quarter. Data: $lib/data/grid.json (scripts/views.py grid()).
 	// Sorting reorders rows inside their program; it computes no figure.
 	import G from '$lib/data/grid.json';
+	import M from '$lib/data/method.json';
+	const noGap = M.cells - M.over_cells - M.under_cells;
 	import { dollars, signed } from '$lib/format.js';
 
 	const QS = ['1', '2', '3', '4'];
@@ -16,7 +18,7 @@
 	const shade = (c) => (c.size === 0 ? 'nogap' : (c.gap_cents > 0 ? 'over-' : 'under-') + c.size);
 	const [lo, hi] = G.size_edges_cents;
 	const sizes = [
-		{ n: 1, label: 'under ' + dollars(lo) },
+		{ n: 1, label: 'Outside the band, under ' + dollars(lo) },
 		{ n: 2, label: dollars(lo) + ' to ' + dollars(hi - 100) },
 		{ n: 3, label: dollars(hi) + ' and up' }
 	];
@@ -25,15 +27,19 @@
 <section class="view" id="grid" aria-labelledby="grid-title">
 	<p class="eyebrow">2 · Every quarter</p>
 	<h2 id="grid-title" class="view-title">Every agreement, every quarter</h2>
-	<p class="placeholder" data-placeholder="max-view-2-intro">[MAX: view 2 intro]</p>
+	<p class="body">
+		Twenty distributor agreements and one install bonus, four quarters each. Every cell asks the same question: what
+		finance booked, minus what the rules say was earned.
+	</p>
 
 	<div class="controls">
 		<div class="legend" aria-label="Colour key">
-			<span class="key"><span class="swatch nogap"></span>No gap</span>
+			<span class="key"><span class="swatch over-2"></span>Over-accrued</span>
+			<span class="key"><span class="swatch under-2"></span>Under-accrued</span>
+			<span class="key"><span class="swatch nogap"></span>Unshaded: inside the band, 2% or $50</span>
 			{#each sizes as s}
 				<span class="key"><span class="swatch over-{s.n}"></span><span class="swatch under-{s.n}"></span>{s.label}</span>
 			{/each}
-			<span class="key muted">Green: over-accrued. Red: under-accrued.</span>
 		</div>
 		<div class="sort" role="group" aria-label="Sort rows">
 			<span class="muted">Sort</span>
@@ -91,12 +97,17 @@
 		</table>
 	</div>
 
-	<p class="placeholder verdict-slot" data-placeholder="max-view-2-verdict">[MAX: view 2 verdict sentence]</p>
+	<p class="body verdict-slot">
+		Finance's estimate held in {noGap} of {M.cells} quarters. In the other {M.over_cells + M.under_cells} it missed the
+		same way quarter after quarter, because an agreement booked with the wrong method stays wrong until someone checks
+		it against the rules.
+	</p>
 	<p class="footnote">
 		Each cell is booked minus earned in that quarter alone; the year column is the four quarters added up. Plus is
 		over-accrued, minus is under-accrued. The label under each figure is the one booking error that, corrected on its
-		own, closes most of that quarter's gap (view 5 has the rule). A quarter within 2% of earned, or within $50, is no
-		gap and is left unshaded. Shading shows direction and size only.
+		own, closes most of that quarter's gap (view 5 has the rule). A quarter within 2% of earned, or within $50, is
+		inside the band: no gap, left unshaded. Every shaded quarter is outside the band. Shading shows direction and
+		size only.
 	</p>
 </section>
 

@@ -251,7 +251,12 @@ def drills(a):
         body.update(driver=driver, driver_label=DRIVER_LABEL[driver], name=nm[r["member_id"]],
                     method=POLICY_LABEL[r["policy"]], booked_cents=cell["booked_cents"],
                     earned_cents=cell["earned_cents"], gap_cents=cell["gap_cents"],
-                    residual_cents=cell["residual_cents"], band_cents=cell["band_cents"])
+                    residual_cents=cell["residual_cents"], band_cents=cell["band_cents"],
+                    year_gap_cents=r["to_date"]["4"]["gap_cents"],
+                    other_quarter_gaps_cents={k: c["gap_cents"] for k, c in r["cells"].items() if k != q})
+        # The year is the four quarters added up (R10: view 3 explains a quarter gap above the year's).
+        check(body["year_gap_cents"] == cell["gap_cents"] + sum(body["other_quarter_gaps_cents"].values()),
+              f"{r['member_id']} year gap is not its quarters")
         out.append(body)
     rows = stale_rows(a)
     tiers = tier_rows()

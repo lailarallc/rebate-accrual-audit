@@ -28,7 +28,10 @@
 <section class="view" id="method" aria-labelledby="method-title">
 	<p class="eyebrow">5 · Method and limits</p>
 	<h2 id="method-title" class="view-title">How the numbers were made, and what they cannot show</h2>
-	<p class="placeholder" data-placeholder="max-view-5-intro">[MAX: view 5 intro]</p>
+	<p class="body">
+		Everything above was built to be checked. This section says what earned means, how each booking method was
+		assigned, where the band and the driver rule came from, and what the page cannot tell you.
+	</p>
 
 	<h3 class="block-title">What earned means</h3>
 	<p class="body">

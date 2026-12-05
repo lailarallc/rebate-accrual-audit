@@ -300,10 +300,10 @@
 		stroke-width: 0.3;
 	}
 	.bar-over {
-		fill: var(--ll-hk-35);
+		fill: var(--ll-tokyo-40);
 	}
 	.bar-under {
-		fill: var(--ll-tokyo-40);
+		fill: var(--ll-hk-35);
 	}
 	.split-value {
 		font-size: 14px;

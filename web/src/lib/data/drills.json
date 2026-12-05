@@ -23,6 +23,11 @@
     "pending_cents": 0,
     "pending_n": 0
    },
+   "other_quarter_gaps_cents": {
+    "1": -455000,
+    "2": 82000,
+    "4": 352625
+   },
    "policy": "P4-A",
    "quarter": 3,
    "received": {
@@ -31,7 +36,8 @@
    },
    "residual_cents": 338875,
    "residual_partial_cents": 45375,
-   "residual_timing_cents": 293500
+   "residual_timing_cents": 293500,
+   "year_gap_cents": 920500
   },
   {
    "band_cents": 5000,
@@ -54,6 +60,11 @@
    "method": "A flat budget rate",
    "name": "Dornstead HVAC Supply",
    "other_lines_cents": 1908198,
+   "other_quarter_gaps_cents": {
+    "1": 159760,
+    "3": 0,
+    "4": 158607
+   },
    "policy": "P2",
    "quarter": 2,
    "qv_cents": 12621150,
@@ -62,7 +73,8 @@
    "rulebook_rebate_cents": 220870,
    "tier": 2,
    "tier_rate_millionths": 17500,
-   "volume_vs_baseline_pct": "96.2"
+   "volume_vs_baseline_pct": "96.2",
+   "year_gap_cents": 507684
   },
   {
    "band_cents": 12032,
@@ -100,6 +112,11 @@
    "method": "The tier rate, without the retroactive lookback",
    "name": "Ilskdale Equipment Supply",
    "other_lines_cents": 3684683,
+   "other_quarter_gaps_cents": {
+    "2": -334425,
+    "3": -334425,
+    "4": -334425
+   },
    "policy": "P3",
    "quarter": 1,
    "qv_cents": 18512218,
@@ -108,7 +125,8 @@
    "rulebook_rebate_cents": 601647,
    "tier": 3,
    "tier_rate_millionths": 32500,
-   "volume_vs_baseline_pct": "98.9"
+   "volume_vs_baseline_pct": "98.9",
+   "year_gap_cents": -1337700
   }
  ],
  "lookback": {

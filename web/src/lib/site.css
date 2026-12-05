@@ -111,13 +111,14 @@
 }
 
 /* Direction and size (DECISIONS D16, D17): design system divergent palette.
-   Over-accrued = Hong Kong, under-accrued = Tokyo; darker = larger. */
-.over-1 { background: var(--ll-hk-70); color: var(--ll-hk-5); }
-.over-2 { background: var(--ll-hk-35); color: #fff; }
-.over-3 { background: var(--ll-hk-15); color: #fff; }
-.under-1 { background: var(--ll-tokyo-70); color: var(--ll-tokyo-15); }
-.under-2 { background: var(--ll-tokyo-40); color: #fff; }
-.under-3 { background: var(--ll-tokyo-15); color: #fff; }
+   Over-accrued = Tokyo, under-accrued = Hong Kong, as Payout Math colours overpaid and underpaid
+   (R10). Direction only, not good or bad; darker = larger. */
+.over-1 { background: var(--ll-tokyo-70); color: var(--ll-tokyo-15); }
+.over-2 { background: var(--ll-tokyo-40); color: #fff; }
+.over-3 { background: var(--ll-tokyo-15); color: #fff; }
+.under-1 { background: var(--ll-hk-70); color: var(--ll-hk-5); }
+.under-2 { background: var(--ll-hk-35); color: #fff; }
+.under-3 { background: var(--ll-hk-15); color: #fff; }
 
 @media (max-width: 640px) {
 	.view-title {

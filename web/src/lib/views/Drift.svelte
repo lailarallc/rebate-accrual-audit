@@ -2,7 +2,7 @@
 	// View 4: how the gap built through the year, and the year-end adjustment (DECISIONS D6).
 	// Data: $lib/data/drift.json (scripts/views.py drift()).
 	import R from '$lib/data/drift.json';
-	import { cents, signed, signedCents } from '$lib/format.js';
+	import { cents, dollars, signed, signedCents } from '$lib/format.js';
 
 	const QS = ['1', '2', '3', '4'];
 	const last = R.quarters[R.quarters.length - 1];
@@ -32,7 +32,10 @@
 <section class="view" id="drift" aria-labelledby="drift-title">
 	<p class="eyebrow">4 · Through the year</p>
 	<h2 id="drift-title" class="view-title">How the gap built up, and how the close takes it out</h2>
-	<p class="placeholder" data-placeholder="max-view-4-intro">[MAX: view 4 intro]</p>
+	<p class="body">
+		A reserve gap does not stand still. Each quarter's estimate adds to the last, and the balance sheet carries the sum
+		until the year-end close replaces it with the real number.
+	</p>
 
 	<figure class="chart" aria-labelledby="drift-chart-title">
 		<figcaption>
@@ -85,7 +88,10 @@
 		</table>
 	</div>
 
-	<p class="placeholder verdict-slot" data-placeholder="max-view-4-verdict">[MAX: view 4 verdict sentence]</p>
+	<p class="body verdict-slot">
+		By the end of Q3 the books carried {dollars(R.quarters[2].to_date_gap_cents)} more reserve than the rules supported,
+		and nothing fixed it but waiting for year end. A quarterly check against the rules would have shown the gap at Q2.
+	</p>
 	<p class="footnote">
 		Plus is over-accrued, minus is under-accrued. The year-end adjustment is full-year earned
 		({cents(R.full_year_earned_cents)}) minus everything booked through Q4, booked at Galewick's
@@ -124,11 +130,11 @@
 		stroke-width: 0.3;
 	}
 	.bar-over {
-		fill: var(--ll-hk-35);
+		fill: var(--ll-tokyo-40);
 	}
 	.bar-under,
 	.bar-adjust {
-		fill: var(--ll-tokyo-40);
+		fill: var(--ll-hk-35);
 	}
 	.step-value {
 		text-align: right;

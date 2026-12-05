@@ -19,12 +19,31 @@
 	const ids = stale.map((s) => s.member);
 	const staleNames = ids.slice(0, -1).join(', ') + ' and ' + ids[ids.length - 1];
 	const lb = D.lookback;
+	// R10: an agreement that moves into Tier 4 keeps the Tier 3 gap; name it and the Tier 3 row it matches.
+	const t4 = stale.find((s) => s.tiers.includes(4));
+	const t4From = t4 ? t4.tiers.indexOf(4) + 1 : 0;
+	const t3Twin = t4 ? stale.find((s) => s !== t4 && s.gap_cents === t4.gap_cents) : null;
+	// R10: a quarter gap larger than the year's, explained by the other quarters' directions.
+	const qList = (qs) => qs.map((q) => 'Q' + q).join(qs.length > 2 ? ', ' : ' and ');
+	const offset = (d) => {
+		const o = Object.entries(d.other_quarter_gaps_cents);
+		return {
+			under: qList(o.filter(([, g]) => g < 0).map(([q]) => q)),
+			underCents: -o.filter(([, g]) => g < 0).reduce((t, [, g]) => t + g, 0),
+			over: qList(o.filter(([, g]) => g > 0).map(([q]) => q))
+		};
+	};
+	const exceedsYear = (d) => Math.sign(d.gap_cents) === Math.sign(d.year_gap_cents) &&
+		Math.abs(d.gap_cents) > Math.abs(d.year_gap_cents);
 </script>
 
 <section class="view" id="drills" aria-labelledby="drills-title">
 	<p class="eyebrow">3 · Three gaps worked through</p>
 	<h2 id="drills-title" class="view-title">Three gaps, worked through from the rules</h2>
-	<p class="placeholder" data-placeholder="max-view-3-intro">[MAX: view 3 intro]</p>
+	<p class="body">
+		Three drivers explain most of the money. Each is worked through below for one quarter, starting from the raw
+		claims, so a reviewer can follow the correction instead of taking the label on trust.
+	</p>
 
 	{#each D.drills as d}
 		<article class="drill" aria-labelledby="drill-{d.member}-{d.quarter}">
@@ -99,6 +118,13 @@
 					Gap: <strong>{signedCents(d.gap_cents)}</strong>
 					<span class="muted">({d.gap_cents > 0 ? 'over-accrued' : 'under-accrued'})</span>
 				</p>
+				{#if exceedsYear(d)}
+					{@const o = offset(d)}
+					<p>
+						That is more than the program's {signedCents(d.year_gap_cents)} for the full year, because {o.under} ran
+						{cents(o.underCents)} under, more than {o.over} ran over.
+					</p>
+				{/if}
 				{#if d.policy === 'P2'}
 					<p>
 						Replace the {bp(d.budget_bp)} budget rate with the Tier {d.tier} rate the quarter's volume earned,
@@ -136,10 +162,17 @@
 						only above each threshold. What it misses is fixed by the thresholds, not by the volume. At Tier 3 it is
 						{#each lb['3'].terms as t, i}{i ? ' less ' : ''}{cents(t.volume_cents)} at {rate(t.rate_millionths)}{/each}:
 						{cents(lb['3'].shortfall_cents)}. At Tier 2 it is {cents(lb['2'].terms[0].volume_cents)} at
-						{rate(lb['2'].terms[0].rate_millionths)}: {cents(lb['2'].shortfall_cents)}. Tier 4 shares the Tier 3
-						figure, because the rulebook itself pays Tier 4 graduated above {cents(tier(4).threshold_cents)}. So a
-						method that is never re-derived books the same wrong number every quarter.
+						{rate(lb['2'].terms[0].rate_millionths)}: {cents(lb['2'].shortfall_cents)}. So a method that is never
+						re-derived books the same wrong number every quarter.
 					</p>
+					{#if t4 && t3Twin}
+						<p>
+							{t4.member} sits in Tier 4 from Q{t4From} yet shows the same gap as {t3Twin.member} in Tier 3, because
+							Table B2 pays Tier 4 at {rate(tier(3).rate_millionths)} on the first {cents(tier(4).threshold_cents)} and
+							{rate(tier(4).rate_millionths)} only above it, so from {cents(tier(3).threshold_cents)} up this method
+							books what the rules pay and misses only the same reach-back below {cents(tier(3).threshold_cents)}.
+						</p>
+					{/if}
 					<div class="table-scroll">
 					<table class="data-table stale-table">
 						<thead>
@@ -167,7 +200,10 @@
 		</article>
 	{/each}
 
-	<p class="placeholder verdict-slot" data-placeholder="max-view-3-verdict">[MAX: view 3 verdict sentence]</p>
+	<p class="body verdict-slot">
+		None of these gaps needed new data to find. Each one closes by applying a rule Galewick already published to volume
+		Galewick already had.
+	</p>
 	<p class="footnote">
 		One quarter is worked through for each of the three drivers that explain most quarters. The quarter shown is the
 		one with the largest gap for that driver; ties go to the lower agreement number, then the earlier quarter. Quarters

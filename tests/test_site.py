@@ -26,13 +26,51 @@ MAX_INTRO = ("Finance already has a name for this number: the rebate reserve. It
 MAX_DIRECTION = ("Over-accrued is the total, not the pattern. Four booking methods pushed the books up and one "
                  "pulled them down hard, and the mix decided the sign. Same rules, same claims, a different mix "
                  "of methods, and Galewick could have been under-reserved instead.")
-# Every placeholder still open for Max (R9). Removing one without his text fails here.
-OPEN_PLACEHOLDERS = sorted([
-    "[MAX: view 2 intro]", "[MAX: view 2 verdict sentence]",
-    "[MAX: view 3 intro]", "[MAX: view 3 verdict sentence]",
-    "[MAX: view 4 intro]", "[MAX: view 4 verdict sentence]",
-    "[MAX: view 5 intro]",
-])
+# Max's seven sentences for views 2-5 (R10), verbatim, keyed by view file. Figures in them render
+# from the data; RENDER maps each markup expression to the value the page shows.
+MAX_R10 = {
+    "Grid.svelte": [
+        "Twenty distributor agreements and one install bonus, four quarters each. Every cell asks the same "
+        "question: what finance booked, minus what the rules say was earned.",
+        "Finance's estimate held in 29 of 84 quarters. In the other 55 it missed the same way quarter after "
+        "quarter, because an agreement booked with the wrong method stays wrong until someone checks it "
+        "against the rules.",
+    ],
+    "Drills.svelte": [
+        "Three drivers explain most of the money. Each is worked through below for one quarter, starting from "
+        "the raw claims, so a reviewer can follow the correction instead of taking the label on trust.",
+        "None of these gaps needed new data to find. Each one closes by applying a rule Galewick already "
+        "published to volume Galewick already had.",
+    ],
+    "Drift.svelte": [
+        "A reserve gap does not stand still. Each quarter's estimate adds to the last, and the balance sheet "
+        "carries the sum until the year-end close replaces it with the real number.",
+        "By the end of Q3 the books carried $33,417 more reserve than the rules supported, and nothing fixed it "
+        "but waiting for year end. A quarterly check against the rules would have shown the gap at Q2.",
+    ],
+    "Method.svelte": [
+        "Everything above was built to be checked. This section says what earned means, how each booking method "
+        "was assigned, where the band and the driver rule came from, and what the page cannot tell you.",
+    ],
+}
+
+
+def whole_dollars(c):
+    return "${:,}".format((c + 50) // 100)
+
+
+def render(name, text):
+    """Substitute the data expressions Max's sentences use with the values the page renders."""
+    m, d = load("method.json"), load("drift.json")
+    values = {
+        "{noGap}": str(m["cells"] - m["over_cells"] - m["under_cells"]),
+        "{M.cells}": str(m["cells"]),
+        "{M.over_cells + M.under_cells}": str(m["over_cells"] + m["under_cells"]),
+        "{dollars(R.quarters[2].to_date_gap_cents)}": whole_dollars(d["quarters"][2]["to_date_gap_cents"]),
+    }
+    for k, v in values.items():
+        text = text.replace(k, v)
+    return text
 
 
 def squash(s):
@@ -188,9 +226,58 @@ class PageCopy(unittest.TestCase):
         self.assertRegex(self.verdict, r'<div id="split-title" class="chart-title">')
         self.assertRegex(self.verdict, r'<p class="chart-sub">')
 
-    def test_open_placeholders_are_exactly_the_expected_list(self):
-        found = sorted(m for s in self.views.values() for m in re.findall(r"\[MAX: [^\]]+\]", s))
-        self.assertEqual(found, OPEN_PLACEHOLDERS)
+    def test_no_max_placeholder_remains(self):
+        # R10: every [MAX: ...] slot is filled. A new one fails here until Max writes it.
+        for name, s in self.views.items():
+            self.assertNotIn("[MAX:", s, name)
+            self.assertNotIn('class="placeholder', s, name)
+
+    def test_max_view_2_to_5_sentences_are_on_the_page_verbatim(self):
+        for name, sentences in MAX_R10.items():
+            page = squash(render(name, markup(VIEWS / name)))
+            for sentence in sentences:
+                self.assertIn(sentence, page, f"{name}: {sentence[:50]}")
+
+    def test_view_4_verdict_figure_is_the_q3_balance(self):
+        self.assertEqual(whole_dollars(load("drift.json")["quarters"][2]["to_date_gap_cents"]), "$33,417")
+
+    def test_direction_hues_match_payout_math(self):
+        # R10: over = Tokyo, under = Hong Kong, as Payout Math colours overpaid and underpaid. No
+        # colour names in the copy: the hues mark direction, not good or bad.
+        css = (VIEWS.parent / "site.css").read_text(encoding="utf-8")
+        for n in "123":
+            self.assertRegex(css, rf"\.over-{n} {{ background: var\(--ll-tokyo-")
+            self.assertRegex(css, rf"\.under-{n} {{ background: var\(--ll-hk-")
+        for name in ("Verdict.svelte", "Drift.svelte"):
+            s = self.views[name]
+            self.assertRegex(s, r"\.bar-over \{\s*fill: var\(--ll-tokyo-40\)", name)
+            self.assertRegex(s, r"\.bar-under[^{]*\{\s*fill: var\(--ll-hk-35\)", name)
+        for name, s in self.views.items():
+            self.assertNotRegex(markup(VIEWS / name).lower(), r"(green|red)", name)
+
+    def test_grid_legend_is_one_rule(self):
+        # R10: unshaded = inside the band; lightest = outside the band, under $1,000.
+        g = squash(self.views["Grid.svelte"])
+        self.assertIn("Unshaded: inside the band, 2% or $50", g)
+        self.assertIn("'Outside the band, under ' + dollars(lo)", g)
+        self.assertNotIn(">No gap<", g)
+        self.assertNotIn("No gap under", g)
+
+    def test_tier_4_row_explains_its_tier_3_gap(self):
+        rows = {r["member"]: r for r in load("drills.json")["stale_rows"]}
+        self.assertEqual(rows["D005"]["tiers"][1:], [4, 4, 4])
+        self.assertEqual(rows["D005"]["gap_cents"], rows["D003"]["gap_cents"])
+        self.assertIn("yet shows the same gap as {t3Twin.member} in Tier 3, because Table B2",
+                      squash(self.views["Drills.svelte"]))
+
+    def test_install_bonus_quarter_above_year_is_explained_by_q1(self):
+        # R10 fix 4, as the data has it: only Q1 ran under; Q2 and Q4 ran over, by less.
+        d = next(x for x in load("drills.json")["drills"] if x["kind"] == "install_bonus")
+        o = d["other_quarter_gaps_cents"]
+        self.assertGreater(d["gap_cents"], d["year_gap_cents"])
+        self.assertEqual([q for q, g in sorted(o.items()) if g < 0], ["1"])
+        self.assertEqual([q for q, g in sorted(o.items()) if g > 0], ["2", "4"])
+        self.assertGreater(-o["1"], o["2"] + o["4"])
 
     def test_no_view_has_em_or_en_dashes(self):
         for name, s in self.views.items():

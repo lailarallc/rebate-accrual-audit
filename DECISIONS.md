@@ -125,6 +125,28 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-05 — R10. Max's audit of views 2–5: approved with four fixes and seven sentences. (owner)
+- **Fix 1, direction hues:** over-accrued is now Tokyo (berry), under-accrued Hong Kong (teal), on
+  every view: view 2 shading, view 1 split bars, view 4 waterfall. This is Payout Math's mapping
+  (overpaid Tokyo-40, underpaid Hong Kong). The design system's divergent palette has only these two
+  hues, so the fix is the mapping plus copy: the legend names direction ("Over-accrued",
+  "Under-accrued"), and a test fails if "green" or "red" appears in any view. Supersedes D16's
+  mapping; D16's rule (divergent palette, one meaning per colour) stands.
+- **Fix 2, legend:** one rule. "Unshaded: inside the band, 2% or $50"; the lightest shade is
+  "Outside the band, under $1,000". The "No gap" key is gone. The footnote says the same.
+- **Fix 3, D005:** one sentence from Table B2, no number changed. Tier 4 pays 3.25% on the first
+  $327,600 and 5.25% only above it, so from $163,800 up the no-lookback method books what the rules
+  pay; it misses only the same reach-back below $163,800 that it misses for D003. Rendered from the
+  tier table, so the figures are artifact-fed.
+- **Fix 4, install bonus Q3, corrected to the data [fork, for Max]:** the audit said the quarter gap
+  (+$9,408.75) exceeds the year (+$9,205) "because other quarters ran under". Only Q1 ran under
+  (−$4,550); Q2 (+$820) and Q4 (+$3,526.25) ran over. The page says Q1 ran $4,550 under, more than
+  Q2 and Q4 ran over. Computed from `other_quarter_gaps_cents` (new in drills.json, checked to sum to
+  the year).
+- **Seven sentences:** in verbatim. The counts in the view 2 verdict (29, 84, 55) and the $33,417 in
+  the view 4 verdict render from method.json and drift.json; a test renders them and compares
+  against Max's text word for word. Placeholder test replaced by: no `[MAX:` remains.
+
 ### 2026-12-04 — R9. Max's audit of view 1: approved with three copy fixes; views 2–5 authorized. (owner)
 - **Numbers tie:** program rows and the five method bars sum to the headline; honest-both-ways line
   present; headline reads as a CFO sentence. Nothing structural changed.
@@ -219,6 +241,7 @@ readiness gate.)
   the direction sentence were reserved for Max. Flagged so Max can replace it on audit.
 
 ### 2026-12-04 — D16. Direction is coloured with the design system's divergent palette. [fork, for Max]
+- **Mapping superseded by R10 (2026-12-05):** over = Tokyo, under = Hong Kong, matching Payout Math.
 - **Decision:** Over-accrued is Hong Kong (teal), under-accrued is Tokyo (berry), darker = larger,
   on every view. View 1's split bars moved from the Chicago pair to Hong Kong-35 / Tokyo-40 to match.
 - **Why:** LAILARA_DESIGN_SYSTEM.md "Divergent Chart Palette" is the rule for positive-vs-negative
