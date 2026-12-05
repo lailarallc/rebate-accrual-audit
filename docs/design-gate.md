@@ -35,3 +35,38 @@ Not acted on: the reader also asked what "Reserve Math" is. It is the product na
 and the intro already says what it does.
 
 No number, rule or band moved. Nothing above was changed to pass the gate.
+
+---
+
+## Cold read re-run — 2026-12-05, after R11 (`1f37f79`)
+
+A fresh agent that had not seen the first attempt ran the same prompt. It read view 1's text as
+deployed, with the same model as the first run. **Result: FAIL.** Step 12 stays open.
+
+**What it got right:** the number, the direction and the cause: "$42,660 (about 8.3%) higher than
+the program rules say was earned, mostly because finance's estimating methods overshoot, with one
+method undershooting." That matches the page's finding. The first run also got the finding right.
+Both failed on terms, not on the finding.
+
+**Stumbles, quoted from the reader:**
+1. "View 5 defines each method" / "View 3" / "view 4": these read as views it had not seen. On
+   the page, the next thing under view 1 is a numbered nav ("2 · Every quarter" … "5 · Method and
+   limits"). The reader was given view 1's text only, without the nav, in both runs. Two of these
+   pointers were added by R11.
+2. "Reserve Math" is never defined. It is the product name in the eyebrow; the intro says what it
+   does. The first run raised the same point.
+3. The "29 of 84" stat reads as cluttered, and "the estimate held" is unclear. R11 lengthened the
+   label.
+4. "booked to the rules" and "before the year-end correction to actual" read as jargon.
+5. "Earned" versus "booked" is never plainly defined.
+6. "Every claim received in the quarter, eligible or not" is unclear.
+
+**What Max has to rule on (nothing changed; the gate is not re-scored):**
+- **The pass bar.** The gate's wording is "a cold reader gets the finding right in 30 seconds
+  without outside knowledge". Both readers got the finding right, and both failed the page on
+  jargon. Whether jargon alone fails the gate is Max's ruling, not this session's.
+- **The test setup.** Both runs omitted the nav that sits under view 1. Showing it is a change to
+  the test, so it is also his call.
+- **The copy.** If the bar is no stumbles, the candidates are a plain definition of booked vs
+  earned in view 1, a shorter stat label, and renaming the method labels. The labels are frozen
+  in DESIGN; changing them would be a ruling.

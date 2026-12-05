@@ -4,6 +4,23 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-05 (7) — Cold-read fixes in (R11); the re-run cold read still fails
+
+**Did:**
+- R11 is live (`1f37f79`): Max's reworded intro, moved under the stats so "above" is true.
+- Findings 2–5 are applied, three of them corrected to the facts.
+- 66 tests pass. Checked at 1440px and 375px.
+- A fresh cold reader got the finding right: number, direction, and the cause, methods mostly
+  over with one under. It still failed the page on jargon and on the "view N" pointers.
+
+**State:** step 12 is open. `docs/design-gate.md` has the re-run findings and three questions for
+Max: the pass bar, the test setup (the nav was left out of both runs), and the copy. The
+case-study inputs were not listed, because the gate did not pass.
+
+**Next:** Max rules. Then apply, re-run the cold read with a fresh agent, and close step 12.
+
+---
+
 ## 2026-12-05 (6) — Max's views 2–5 audit applied; design gate run: 5 pass, cold read fails
 
 **Did:** R10 applied (`3ba6dd0`, live on the preview):
