@@ -4,6 +4,19 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-10 — Launch step 1 done: reservemath.lailarallc.com live, noindex gone (R14)
+
+**Did:** Domain job (Payout Math's) added to deploy.yml; robots meta removed (`ffc3ed4`). Deploy
+green; the job logged "domain attached" and "cname created". https://reservemath.lailarallc.com/
+returns 200 (after about a minute of 522/500 while the certificate came up), with no robots meta
+and no X-Robots-Tag header.
+
+**Next (owner order):** README Live line (D19). Website case study branch `work-reserve-math`
+(lailara-website, `d978831`) waits for the owner's merge word. Then grid card, `/publish`,
+profile README row.
+
+---
+
 ## 2026-12-09 (2) — R13 wording live; /pre-ship READY; stopped for Max's case study
 
 **Did:** R13 (`caaac93`): "checked against the rules by finance before booking" in the view 1 bar
