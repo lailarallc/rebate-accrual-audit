@@ -125,6 +125,12 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-09 — R13. One wording for the control agreements; D19 and fix (d) approved. (owner)
+- "booked to the rules" is replaced with "checked against the rules by finance before booking" in
+  the view 1 bar sublabel and the view 2 grid note, so the wording is the same everywhere. A test
+  fails if any view uses the old phrase.
+- D19 (generated README, no Live line until launch) and the adapted R12 fix (d) are approved.
+
 ### 2026-12-09 — D19. README figures are generated; no Live line until launch. [fork, for Max]
 - **Decision:** README.md follows the template and Payout Math's pattern: every number sits in a
   generated block written by `scripts/build_readme.py` from the site data, and

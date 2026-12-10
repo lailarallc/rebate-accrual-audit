@@ -107,7 +107,7 @@
 					<li>
 						<div class="split-label">
 							{b.label}
-							<span class="muted">· {b.rows} {b.unit}{b.controls ? ', ' + b.controls + ' booked to the rules' : ''}</span>
+							<span class="muted">· {b.rows} {b.unit}{b.controls ? ', ' + b.controls + ' checked against the rules by finance before booking' : ''}</span>
 						</div>
 						{#if b.gloss}<div class="split-gloss">{b.gloss}</div>{/if}
 						<div class="split-row">

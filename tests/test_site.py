@@ -239,6 +239,19 @@ class PageCopy(unittest.TestCase):
                      "year-end correction to actual", "the estimate held"):
             self.assertNotIn(gone, v)
 
+    def test_no_view_uses_the_jargon_phrases(self):
+        # R13: "booked to the rules" is replaced everywhere by Max's R12 wording.
+        phrase = "checked against the rules by finance before booking"
+        for name, src in self.views.items():
+            v = squash(src)
+            for gone in ("booked to the rules", "by finance's own review", "year-end correction to actual",
+                         "the estimate held"):
+                self.assertNotIn(gone, v, name)
+        for name in ("Verdict.svelte", "Grid.svelte"):
+            self.assertIn(phrase, squash(self.views[name]), name)
+        self.assertIn("' " + phrase + "'", self.views["Verdict.svelte"])
+        self.assertIn('<span class="muted note">' + phrase + "</span>", self.views["Grid.svelte"])
+
     def test_kicker_line_sits_under_the_eyebrow(self):
         m = markup(VERDICT_PAGE)
         self.assertLess(m.index('class="eyebrow"'), m.index('class="kicker-line"'))

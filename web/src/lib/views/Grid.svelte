@@ -73,7 +73,7 @@
 							</th>
 							<td class="text method">
 								{m.method}
-								{#if m.control}<span class="muted note">booked to the rules</span>{/if}
+								{#if m.control}<span class="muted note">checked against the rules by finance before booking</span>{/if}
 							</td>
 							{#each QS as q}
 								{@const c = m.cells[q]}
