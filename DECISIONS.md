@@ -125,6 +125,14 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-10 — R14. Launch: custom domain attached, noindex removed; no preview route. (owner)
+- **Ruling:** no preview route for the website case study. Launch in order; this is step 1.
+- **Did:** the deploy workflow gains Payout Math's idempotent domain job (Cloudflare REST API,
+  Pages domain plus proxied CNAME), for reservemath.lailarallc.com. `noindex, nofollow` is removed
+  from `web/src/app.html`. Tests pin both. Supersedes D14's preview-only rule.
+- **Not yet:** README Live line (D19 adds it once the domain is confirmed), website branch merge,
+  grid card, `/publish`, profile README row.
+
 ### 2026-12-09 — R13. One wording for the control agreements; D19 and fix (d) approved. (owner)
 - "booked to the rules" is replaced with "checked against the rules by finance before booking" in
   the view 1 bar sublabel and the view 2 grid note, so the wording is the same everywhere. A test

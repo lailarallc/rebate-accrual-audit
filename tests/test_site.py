@@ -203,6 +203,20 @@ class ViewData(unittest.TestCase):
         self.assertEqual(len(m["timing"]), 1)
 
 
+class Launch(unittest.TestCase):
+    """R14: launched on reservemath.lailarallc.com; the preview noindex is gone."""
+
+    def test_page_shell_carries_no_robots_noindex(self):
+        html = (ROOT / "web" / "src" / "app.html").read_text(encoding="utf-8").lower()
+        self.assertNotIn("noindex", html)
+        self.assertNotIn('name="robots"', html)
+
+    def test_deploy_workflow_attaches_the_launch_domain(self):
+        wf = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("DOMAIN: reservemath.lailarallc.com", wf)
+        self.assertIn("PROJECT: reservemath", wf)
+
+
 class PageCopy(unittest.TestCase):
     def setUp(self):
         self.verdict = VERDICT_PAGE.read_text(encoding="utf-8")
