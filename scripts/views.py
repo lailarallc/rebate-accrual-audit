@@ -349,7 +349,7 @@ def method(a):
         "policies": policies, "growth_practice": growth,
         "seed": a["seed"], "seed_string": booking["seed_string"],
         "budget_range_bp": [B.BUDGET_BP[0], B.BUDGET_BP[-1]],
-        "record_as_of": "2026-02-27",
+        "record_as_of": gu.AS_OF.isoformat(),
     }
 
 

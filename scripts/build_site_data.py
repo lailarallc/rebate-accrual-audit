@@ -41,6 +41,7 @@ GLOSSES = {
 def main():
     a = json.loads((ROOT / "build" / "accruals.json").read_text(encoding="utf-8"))
     rows, port = a["rows"], a["portfolio"][LATEST]
+    earned = json.loads((ROOT / "build" / "earned.json").read_text(encoding="utf-8"))
 
     programs = []
     for key, label in PROGRAMS:
@@ -72,7 +73,7 @@ def main():
         "cells": len(cells),
         "cells_no_gap": sum(1 for c in cells if c["driver"] == "no_gap"),
         "member_rows": len(rows),
-        "record_as_of": "2026-02-27",
+        "record_as_of": earned["record_as_of"],
     }
 
     # Breakdowns sum to the verdict.
