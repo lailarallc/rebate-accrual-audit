@@ -98,8 +98,8 @@
 	</div>
 
 	<p class="body verdict-slot">
-		Finance's estimate held in {noGap} of {M.cells} quarters. In the other {M.over_cells + M.under_cells} it missed the
-		same way quarter after quarter, because an agreement booked with the wrong method stays wrong until someone checks
+		Finance's estimate held in {noGap} of {M.cells} quarters. In the other {M.over_cells + M.under_cells} it missed, and
+		for most agreements it missed the same way quarter after quarter, because an agreement booked with the wrong method stays wrong until someone checks
 		it against the rules.
 	</p>
 	<p class="footnote">

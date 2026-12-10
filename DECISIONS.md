@@ -133,6 +133,16 @@ readiness gate.)
 - **Not yet:** README Live line (D19 adds it once the domain is confirmed), website branch merge,
   grid card, `/publish`, profile README row.
 
+### 2026-12-10 — R15. View 2 verdict and the verdict footnote corrected before publish. (owner)
+- **Ruling:** the pre-publish code review found that View 2's "it missed the same way quarter after
+  quarter" is wrong for 2 of 21 rows (D010 and the install bonus change direction after Q1), and
+  that "in each method" counts the install bonus method, which has no checked agreement. Honest
+  both ways applies to the copy too.
+- **Did:** View 2 now reads "In the other 55 it missed, and for most agreements it missed the same
+  way quarter after quarter, ..." (verbatim). Footnote: "In each distributor method, one agreement
+  was checked ...". Sentence test updated; a new test pins the footnote. Figures still render from
+  the data.
+
 ### 2026-12-09 — R13. One wording for the control agreements; D19 and fix (d) approved. (owner)
 - "booked to the rules" is replaced with "checked against the rules by finance before booking" in
   the view 1 bar sublabel and the view 2 grid note, so the wording is the same everywhere. A test

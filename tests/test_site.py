@@ -33,8 +33,8 @@ MAX_R10 = {
     "Grid.svelte": [
         "Twenty distributor agreements and one install bonus, four quarters each. Every cell asks the same "
         "question: what finance booked, minus what the rules say was earned.",
-        "Finance's estimate held in 29 of 84 quarters. In the other 55 it missed the same way quarter after "
-        "quarter, because an agreement booked with the wrong method stays wrong until someone checks it "
+        "Finance's estimate held in 29 of 84 quarters. In the other 55 it missed, and for most agreements it "
+        "missed the same way quarter after quarter, because an agreement booked with the wrong method stays wrong until someone checks it "
         "against the rules.",
     ],
     "Drills.svelte": [
@@ -293,6 +293,13 @@ class PageCopy(unittest.TestCase):
         # R12 (b) supersedes R9/R11: value "29 of 84" then "quarters where finance's estimate landed".
         self.assertRegex(squash(self.verdict),
                          r"\{V\.cells_no_gap\} of \{V\.cells\}</span> <span class=\"stat-label\">quarters where")
+
+    def test_footnote_names_the_distributor_methods_when_counting_checked_agreements(self):
+        # Owner fix 2026-12-10: the install bonus method has no checked agreement, so "each method" was
+        # wrong; the controls are one per distributor method.
+        v = squash(self.verdict)
+        self.assertIn("In each distributor method, one agreement was checked against the rules", v)
+        self.assertNotIn("In each method,", v)
 
     def test_no_view_calls_the_84_quarters_agreement_quarters(self):
         # R9: the install bonus is not an agreement, so the 84 are "quarters checked".

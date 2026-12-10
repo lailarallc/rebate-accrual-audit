@@ -131,7 +131,7 @@
 			Bars sum to the {cents(V.gap_cents)} total. Booked and earned are cumulative through December 31,
 			{V.program_year}, before the year-end entry that replaces the estimate with the earned amount (view 4). Earned applies Galewick's published program rules to every
 			claim and purchase on record as of February 27, 2026. Each distributor agreement uses one booking method all
-			year. In each method, one agreement was checked against the rules by finance before booking, rounded to the nearest $100. A gap within 2% of earned, or
+			year. In each distributor method, one agreement was checked against the rules by finance before booking, rounded to the nearest $100. A gap within 2% of earned, or
 			within $50, counts as no gap.
 		</p>
 </section>
