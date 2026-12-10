@@ -4,6 +4,21 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-09 (2) — R13 wording live; /pre-ship READY; stopped for Max's case study
+
+**Did:** R13 (`caaac93`): "checked against the rules by finance before booking" in the view 1 bar
+sublabel and view 2 grid note; a test fails on the old phrase in any view. Live, checked at 375px.
+D19 and fix (d) approved. `/pre-ship`: READY. A fresh clone ran the README's Run steps, 76 tests
+passed, the artifacts regenerated identical apart from line endings, and the site built.
+
+**Note:** on a Windows clone the regenerated files show as modified (LF written over a CRLF
+checkout; content identical). Payout Math has `.gitattributes` `* text=auto eol=lf`; this repo
+has none. Not fixed; flagged.
+
+**Next:** Max writes the case study. Domain, noindex, grid card, `/publish` wait on the owner.
+
+---
+
 ## 2026-12-09 — Cold read PASSES (R12); copy fixes live; README written; stopped before launch
 
 **Did:**

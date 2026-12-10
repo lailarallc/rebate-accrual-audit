@@ -119,8 +119,8 @@ readiness gate (step 6) for the owner.**
       **Run 2026-12-05 (`docs/design-gate.md`): 5 of 6 pass; the cold read of view 1 fails. Open.**
       **Re-run after R11: the cold read fails again (finding right, terms not). Open; Max rules.**
       **R12 (Max, 2026-12-09): PASS on the finding; copy fixes a–f applied after. 6 of 6. Closed.**
-- [ ] 13. Real README (template, artifact-fed numbers), `/pre-ship`.
-      **README done 2026-12-09 (D19): generated figures, `tests/test_readme.py`. `/pre-ship` not run yet.**
+- [x] 13. Real README (template, artifact-fed numbers), `/pre-ship`.
+      **README done 2026-12-09 (D19): generated figures, `tests/test_readme.py`. `/pre-ship` 2026-12-09: READY (fresh clone runs end to end, 76 tests pass, no secrets).**
 - [ ] 14. Owner: Max audits the live page.
 - [ ] 15. Owner: case study, grid card, `/publish` (visibility flip), profile README row.
 
