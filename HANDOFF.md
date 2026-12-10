@@ -4,6 +4,18 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-09 (late) — Pre-publish: LICENSE, review, improve (branch add-license-review)
+
+**Did:** MIT LICENSE (byte-identical to gtin-validator and four other tool repos). Six-reviewer
+/ce:code-review on the whole repo: no P0/P1, no secrets, no names, no fork exposure. Fixed the one
+integrity-rule finding: `record_as_of` read from the engine, not typed (artifacts byte-identical,
+79/79 tests). /improve logged in PLAN.md Improvement history with the deferred list.
+
+**Waits for Shawn:** merge of this branch (main deploys Pages); the word "publish"; ruling on the
+View 2 "missed the same way" sentence (2 of 21 rows change direction).
+
+---
+
 ## 2026-12-10 — Launch step 1 done: reservemath.lailarallc.com live, noindex gone (R14)
 
 **Did:** Domain job (Payout Math's) added to deploy.yml; robots meta removed (`ffc3ed4`). Deploy

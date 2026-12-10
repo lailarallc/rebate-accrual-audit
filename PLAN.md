@@ -160,3 +160,18 @@ Brief's 1–2 weeks holds. Steps 1–3: 1.5 days. Steps 4–6: 2 days. Step 7: 1
 ## Improvement history
 
 <!-- Entries are added by /improve — don't delete this section -->
+
+### 2026-12-09 — Improvement pass (pre-publish)
+- **Trigger:** user-initiated, before flipping the repo public.
+- **What was reviewed:** workflow files, scripts/, web/src, tests/, CI workflow, README, git history
+  (six-reviewer /ce:code-review: correctness, security, testing, maintainability, project
+  standards, Python).
+- **What was fixed:** MIT LICENSE added (same text as the other tool repos); `record_as_of` now read
+  from the engine instead of a typed date (output byte-identical).
+- **Deferred (none blocks publishing):** View 2 sentence "missed the same way quarter after
+  quarter" is not true of 2 of 21 rows (Max copy, owner ruling); verdict footnote "in each method"
+  skips the install bonus method, which has no control row (Max copy); attribution and guard paths
+  lack direct unit tests; frozen constants (2%/$50, 0.75%, Feb 27) typed in Svelte prose; dead
+  `compact()` in format.js; duplicated label tables; `python3 -c` without `-I` in the domain job;
+  reusable workflow pinned by tag with `secrets: inherit` (same as Payout Math).
+- **Next review:** 2027-01-06.
