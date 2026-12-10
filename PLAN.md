@@ -120,6 +120,7 @@ readiness gate (step 6) for the owner.**
       **Re-run after R11: the cold read fails again (finding right, terms not). Open; Max rules.**
       **R12 (Max, 2026-12-09): PASS on the finding; copy fixes a–f applied after. 6 of 6. Closed.**
 - [ ] 13. Real README (template, artifact-fed numbers), `/pre-ship`.
+      **README done 2026-12-09 (D19): generated figures, `tests/test_readme.py`. `/pre-ship` not run yet.**
 - [ ] 14. Owner: Max audits the live page.
 - [ ] 15. Owner: case study, grid card, `/publish` (visibility flip), profile README row.
 

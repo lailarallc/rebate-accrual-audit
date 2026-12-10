@@ -125,6 +125,15 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-09 — D19. README figures are generated; no Live line until launch. [fork, for Max]
+- **Decision:** README.md follows the template and Payout Math's pattern: every number sits in a
+  generated block written by `scripts/build_readme.py` from the site data, and
+  `tests/test_readme.py` fails on a digit outside a block or a stale README. The `**Live:**` line
+  is omitted: the template drops it when there is no lailarallc.com deployment, and the README
+  standard forbids a `.pages.dev` URL. It goes in when reservemath.lailarallc.com is attached.
+- **Why:** artifact-fed copy (CLAUDE.md integrity rules); the domain is an owner launch step (D14).
+- **Do not:** hand-type a figure into README.md, or add the preview URL to it.
+
 ### 2026-12-09 — R12. Cold read passes on the finding; Max's copy fixes a–f applied. (owner)
 - **Gate:** design-gate item 1 is PASS. Number, direction and cause were read correctly in both
   runs; jargon is copy, not a gate failure. No third run. Step 12 closed, 6 of 6.
