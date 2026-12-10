@@ -42,8 +42,13 @@ class Readme(unittest.TestCase):
         self.assertEqual(sum(p["gap_cents"] for p in v["policies"]), v["gap_cents"])
 
     def test_readme_names_no_preview_host(self):
-        # Live URLs use lailarallc.com subdomains only (README standard); none until launch.
+        # Live URLs use lailarallc.com subdomains only (README standard).
         self.assertNotIn("pages.dev", self.text)
+
+    def test_readme_live_line_is_the_launch_domain(self):
+        # D19: added at launch (R14), template format, no call to action.
+        live = [line for line in self.text.splitlines() if line.startswith("**Live:**")]
+        self.assertEqual(live, ["**Live:** https://reservemath.lailarallc.com"])
 
 
 if __name__ == "__main__":
