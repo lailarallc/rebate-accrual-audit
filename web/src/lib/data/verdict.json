@@ -9,6 +9,7 @@
   {
    "controls": 1,
    "gap_cents": 156650,
+   "gloss": null,
    "key": "P1",
    "label": "Last year's effective rate",
    "rows": 5,
@@ -17,6 +18,7 @@
   {
    "controls": 1,
    "gap_cents": 1572700,
+   "gloss": null,
    "key": "P2",
    "label": "A flat budget rate",
    "rows": 5,
@@ -25,6 +27,7 @@
   {
    "controls": 1,
    "gap_cents": -3102815,
+   "gloss": null,
    "key": "P3",
    "label": "The tier rate, without the retroactive lookback",
    "rows": 5,
@@ -33,6 +36,7 @@
   {
    "controls": 1,
    "gap_cents": 4718968,
+   "gloss": null,
    "key": "P4",
    "label": "The rulebook rate on total volume, exclusions ignored",
    "rows": 5,
@@ -41,6 +45,7 @@
   {
    "controls": 0,
    "gap_cents": 920500,
+   "gloss": "finance books every install claim that arrives, before checking eligibility",
    "key": "P4-A",
    "label": "Every claim received in the quarter, eligible or not",
    "rows": 1,

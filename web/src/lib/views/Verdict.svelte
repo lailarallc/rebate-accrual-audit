@@ -6,7 +6,6 @@
 
 	const over = V.gap_cents > 0;
 	const q = 'Q' + V.quarter + ' ' + V.program_year;
-	const agreements = V.programs.filter((p) => p.rows > 1).reduce((t, p) => t + p.rows, 0);
 
 	// Per-policy split: bars diverge from a zero line. Scale to the largest absolute gap.
 	const maxAbs = Math.max(...V.policies.map((p) => Math.abs(p.gap_cents)));
@@ -16,6 +15,7 @@
 <section class="verdict-view" id="verdict" aria-labelledby="verdict-title">
 		<div class="ll-column">
 			<p class="eyebrow">Reserve Math · Galewick Climate Systems · {V.program_year} program year</p>
+			<p class="kicker-line">A check of the rebate reserve against the program rules that set it.</p>
 			<h1 id="verdict-title" class="verdict">
 				<span class="ll-headline-number">{dollars(Math.abs(V.gap_cents))}</span>
 				<span class="verdict-line">
@@ -36,12 +36,12 @@
 			</div>
 			<div class="stat">
 				<span class="ll-benchmark-value">{V.cells_no_gap} of {V.cells}</span>
-				<span class="stat-label">
-					quarters checked ({agreements} distributor agreements and the install bonus, four quarters each) where
-					finance booked within 2% or $50 of what was earned. There, the estimate held.
-				</span>
+				<span class="stat-label">quarters where finance's estimate landed within 2% or $50 of what was earned.</span>
 			</div>
 		</div>
+		<p class="stats-gloss">
+			Booked is what finance put on the balance sheet. Earned is what the program rules say Galewick owed on that date.
+		</p>
 
 		<div class="ll-column">
 			<p class="lede">
@@ -109,6 +109,7 @@
 							{b.label}
 							<span class="muted">· {b.rows} {b.unit}{b.controls ? ', ' + b.controls + ' booked to the rules' : ''}</span>
 						</div>
+						{#if b.gloss}<div class="split-gloss">{b.gloss}</div>{/if}
 						<div class="split-row">
 							<svg class="split-bar" viewBox="0 0 100 16" preserveAspectRatio="none" role="img"
 								aria-label="{b.label}: {signed(b.gap_cents)} {dir(b.gap_cents)}-accrued">
@@ -128,9 +129,9 @@
 		</figure>
 		<p class="footnote">
 			Bars sum to the {cents(V.gap_cents)} total. Booked and earned are cumulative through December 31,
-			{V.program_year}, before the year-end correction to actual (view 4). Earned applies Galewick's published program rules to every
+			{V.program_year}, before the year-end entry that replaces the estimate with the earned amount (view 4). Earned applies Galewick's published program rules to every
 			claim and purchase on record as of February 27, 2026. Each distributor agreement uses one booking method all
-			year. In each method, finance booked one agreement to the rules, rounded to the nearest $100. A gap within 2% of earned, or
+			year. In each method, one agreement was checked against the rules by finance before booking, rounded to the nearest $100. A gap within 2% of earned, or
 			within $50, counts as no gap.
 		</p>
 </section>
@@ -147,6 +148,13 @@
 		text-transform: uppercase;
 		color: var(--ll-red-42);
 		margin: 0 0 12px;
+	}
+	.kicker-line {
+		font-family: var(--ll-sans);
+		font-size: 15px;
+		line-height: 1.4;
+		color: var(--ll-london-35);
+		margin: -4px 0 16px;
 	}
 	.verdict {
 		margin: 0;
@@ -187,6 +195,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
+	}
+	.stats-gloss {
+		font-size: 15px;
+		line-height: 1.5;
+		color: var(--ll-london-35);
+		max-width: var(--ll-content-measure);
+		margin: 12px 0 0;
 	}
 	.stat .ll-benchmark-value {
 		color: var(--ll-london-5);
@@ -295,6 +310,12 @@
 		font-size: 14px;
 		color: var(--ll-london-20);
 		margin-bottom: 4px;
+	}
+	.split-gloss {
+		font-size: 13px;
+		line-height: 1.4;
+		color: var(--ll-london-35);
+		margin: -2px 0 4px;
 	}
 	.split-row {
 		display: grid;

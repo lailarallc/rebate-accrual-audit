@@ -125,6 +125,26 @@ readiness gate.)
 - Domain: reservemath.lailarallc.com. Repo name stays `rebate-accrual-audit`. Screen and the
   reason for leaving Accrual Math: `docs/name-screen.md`.
 
+### 2026-12-09 — R12. Cold read passes on the finding; Max's copy fixes a–f applied. (owner)
+- **Gate:** design-gate item 1 is PASS. Number, direction and cause were read correctly in both
+  runs; jargon is copy, not a gate failure. No third run. Step 12 closed, 6 of 6.
+- **Test setup:** future cold reads include the nav under view 1. Recorded in `docs/design-gate.md`.
+- **Labels:** method labels stay as frozen in DESIGN. Glosses allowed, renames not.
+- **Copy, verbatim:** (a) a line under the eyebrow: "A check of the rebate reserve against the
+  program rules that set it." (b) The no-gap stat label is now "quarters where finance's estimate
+  landed within 2% or $50 of what was earned."; the value "29 of 84" reads into it. This drops the
+  R11 parenthetical and "There, the estimate held." (c) Under the stats: "Booked is what finance
+  put on the balance sheet. Earned is what the program rules say Galewick owed on that date."
+  (e) Footnote: "before the year-end entry that replaces the estimate with the earned amount
+  (view 4)". (f) Gloss under the install bonus method, carried in verdict.json as `gloss`.
+- **(d), adapted to the live text [fork, for Max]:** the phrase Max named ("booked to the rules by
+  finance's own review") was the pre-R11 wording. Live it read "In each method, finance booked one
+  agreement to the rules, rounded to the nearest $100." It now reads "In each method, one agreement
+  was checked against the rules by finance before booking, rounded to the nearest $100." Max's
+  phrase is verbatim; the sentence around it was turned to take it.
+- **Not changed, flagged for Max:** the bar sublabel in view 1 (", 1 booked to the rules") and the
+  view 2 grid note ("booked to the rules") still use the phrase. The ruling named only the footnote.
+
 ### 2026-12-05 — R11. Cold-read rulings: all five fixes applied; Max rewords the intro. (owner)
 - **Fix 1:** view 1 intro is Max's new sentence, verbatim: "Finance already has a name for the
   $554,294 above…". The figure renders from verdict.json. **[fork, for Max]** The intro sat above

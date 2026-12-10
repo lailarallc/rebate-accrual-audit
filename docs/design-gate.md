@@ -3,6 +3,8 @@
 Run on the live preview, https://reservemath.pages.dev, at commit 3ba6dd0 (R10 applied).
 Result: **5 of 6 pass. The cold read of view 1 fails.** Step 12 stays open.
 
+**Final result (Max, R12, 2026-12-09): 6 of 6 pass. Step 12 is closed.** See the ruling at the end.
+
 | # | Item | Result | Evidence |
 |---|---|---|---|
 | 1 | 30-second cold read of view 1 | **FAIL** | A fresh agent, no context, given view 1's text only. It got the number and direction right ($42,660, 8.3% over), but the cause came out as "mixed methods, mostly over", and it flagged terms that need outside context (below). |
@@ -70,3 +72,21 @@ Both failed on terms, not on the finding.
 - **The copy.** If the bar is no stumbles, the candidates are a plain definition of booked vs
   earned in view 1, a shorter stat label, and renaming the method labels. The labels are frozen
   in DESIGN; changing them would be a ruling.
+
+---
+
+## Max's ruling — R12: the cold read PASSES
+
+**Item 1 result: PASS.** The gate is "a cold reader gets the finding right in 30 seconds without
+outside knowledge". Both readers got the number, the direction and the cause right, so the
+finding was read correctly. The jargon stumbles above are copy defects, not a gate failure. Max's
+copy fixes were applied after the ruling (R12, a to f). They did not decide the result. There is
+no third cold-read run.
+
+**Test setup, from now on:** a cold read of view 1 includes the numbered nav that sits under it
+("2 · Every quarter" … "5 · Method and limits"). The "view N" pointers in view 1 are read against
+that nav.
+
+**Method labels** stay as frozen in DESIGN. Glosses under a label are allowed; renames are not.
+
+Gate result: **6 of 6 pass.** No number, rule, band or label moved.

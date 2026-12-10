@@ -32,6 +32,10 @@ POLICIES = [
     ("P4", "The rulebook rate on total volume, exclusions ignored", "distributors"),
     ("P4-A", "Every claim received in the quarter, eligible or not", "install bonus program"),
 ]
+# Glosses under a method label (R12: glosses allowed, labels stay as frozen in DESIGN).
+GLOSSES = {
+    "P4-A": "finance books every install claim that arrives, before checking eligibility",
+}
 
 
 def main():
@@ -50,7 +54,8 @@ def main():
     policies = []
     for key, label, unit in POLICIES:
         members = [r for r in rows if r["policy"] == key]
-        policies.append({"key": key, "label": label, "unit": unit, "rows": len(members),
+        policies.append({"key": key, "label": label, "gloss": GLOSSES.get(key), "unit": unit,
+                         "rows": len(members),
                          "controls": sum(1 for r in members if r["control"]),
                          "gap_cents": sum(r["to_date"][LATEST]["gap_cents"] for r in members)})
 

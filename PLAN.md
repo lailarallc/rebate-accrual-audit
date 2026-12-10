@@ -114,10 +114,11 @@ readiness gate (step 6) for the owner.**
 
 ### Design gate and launch (owner steps marked)
 
-- [ ] 12. Design gate: 30-second cold read of view 1; no view needs Payout Math; frame
+- [x] 12. Design gate: 30-second cold read of view 1; no view needs Payout Math; frame
       compliance; honest-both-ways copy in views 1 and 5; guardrail review; name screen.
       **Run 2026-12-05 (`docs/design-gate.md`): 5 of 6 pass; the cold read of view 1 fails. Open.**
       **Re-run after R11: the cold read fails again (finding right, terms not). Open; Max rules.**
+      **R12 (Max, 2026-12-09): PASS on the finding; copy fixes a–f applied after. 6 of 6. Closed.**
 - [ ] 13. Real README (template, artifact-fed numbers), `/pre-ship`.
 - [ ] 14. Owner: Max audits the live page.
 - [ ] 15. Owner: case study, grid card, `/publish` (visibility flip), profile README row.

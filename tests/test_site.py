@@ -219,21 +219,53 @@ class PageCopy(unittest.TestCase):
         self.assertLess(m.index("{dollars(V.booked_cents)}</span>"), m.index('<p class="lede">'))
 
     def test_cold_read_fixes_are_on_view_1(self):
-        # R11, design-gate findings 2-5.
+        # R11 pointer under the chart, kept: future cold reads include the nav (R12).
         v = squash(self.verdict)
-        self.assertIn("distributor agreements and the install bonus, four quarters each)", v)
-        self.assertIn("finance booked one agreement to the rules, rounded to the nearest $100", v)
-        self.assertNotIn("by finance's own review", v)
-        self.assertIn("before the year-end correction to actual (view 4)", v)
         self.assertIn("View 5 defines each method. View 3 works three of them through from the claims.", v)
+
+    def test_max_r12_copy_fixes_are_on_view_1_verbatim(self):
+        # R12 (a)-(e), Max's words verbatim.
+        v = squash(self.verdict)
+        for sentence in (
+            "A check of the rebate reserve against the program rules that set it.",
+            "quarters where finance's estimate landed within 2% or $50 of what was earned.",
+            "Booked is what finance put on the balance sheet. Earned is what the program rules say "
+            "Galewick owed on that date.",
+            "checked against the rules by finance before booking",
+            "before the year-end entry that replaces the estimate with the earned amount",
+        ):
+            self.assertIn(sentence, v)
+        for gone in ("booked to the rules, rounded", "by finance's own review",
+                     "year-end correction to actual", "the estimate held"):
+            self.assertNotIn(gone, v)
+
+    def test_kicker_line_sits_under_the_eyebrow(self):
+        m = markup(VERDICT_PAGE)
+        self.assertLess(m.index('class="eyebrow"'), m.index('class="kicker-line"'))
+        self.assertLess(m.index('class="kicker-line"'), m.index('id="verdict-title"'))
+
+    def test_booked_and_earned_gloss_sits_under_the_stats_and_above_the_intro(self):
+        m = markup(VERDICT_PAGE)
+        self.assertLess(m.index('class="stats"'), m.index('class="stats-gloss"'))
+        self.assertLess(m.index('class="stats-gloss"'), m.index('<p class="lede">'))
+
+    def test_install_bonus_method_carries_max_gloss_and_labels_stay_frozen(self):
+        # R12 (f): glosses allowed, renames not. Labels are DESIGN's, unchanged.
+        pol = {p["key"]: p for p in load("verdict.json")["policies"]}
+        self.assertEqual(pol["P4-A"]["label"], "Every claim received in the quarter, eligible or not")
+        self.assertEqual(pol["P4-A"]["gloss"],
+                         "finance books every install claim that arrives, before checking eligibility")
+        self.assertEqual([k for k, p in pol.items() if p["gloss"]], ["P4-A"])
+        self.assertIn("{#if b.gloss}", self.verdict)
 
     def test_max_direction_sentence_replaces_the_placeholder_verbatim(self):
         self.assertIn(MAX_DIRECTION, squash(self.verdict))
         self.assertNotIn("[MAX: direction sentence]", self.verdict)
 
-    def test_no_gap_stat_says_quarters_checked(self):
-        # R9 wording; R11 adds what the quarters are between "checked" and "where".
-        self.assertRegex(squash(self.verdict), r"quarters checked \([^)]*\) where finance booked")
+    def test_no_gap_stat_value_reads_into_max_label(self):
+        # R12 (b) supersedes R9/R11: value "29 of 84" then "quarters where finance's estimate landed".
+        self.assertRegex(squash(self.verdict),
+                         r"\{V\.cells_no_gap\} of \{V\.cells\}</span> <span class=\"stat-label\">quarters where")
 
     def test_no_view_calls_the_84_quarters_agreement_quarters(self):
         # R9: the install bonus is not an agreement, so the 84 are "quarters checked".
