@@ -62,26 +62,28 @@
 
 	<h3 id="drift-table-title" class="block-title">Quarter by quarter</h3>
 	<div class="table-scroll">
-		<table class="data-table drift-table" aria-labelledby="drift-table-title">
-			<thead>
-				<tr>
-					<th scope="col" class="text"></th>
-					{#each QS as q}<th scope="col" class="num">Q{q}</th>{/each}
+		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
+		<!-- svelte-ignore a11y_no_redundant_roles -->
+		<table class="data-table drift-table" aria-labelledby="drift-table-title" role="table">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th scope="col" class="text" role="columnheader"></th>
+					{#each QS as q}<th scope="col" class="num" role="columnheader">Q{q}</th>{/each}
 				</tr>
 			</thead>
-			<tbody>
-				<tr>
-					<th scope="row" class="text">Gap added in the quarter</th>
-					{#each R.quarters as x}<td class="num">{signedCents(x.in_quarter_gap_cents)}</td>{/each}
+			<tbody role="rowgroup">
+				<tr role="row">
+					<th scope="row" class="text" role="rowheader">Gap added in the quarter</th>
+					{#each R.quarters as x}<td class="num" role="cell" data-label="Q{x.quarter}">{signedCents(x.in_quarter_gap_cents)}</td>{/each}
 				</tr>
-				<tr class="strong">
-					<th scope="row" class="text">Gap on the books at quarter end</th>
-					{#each R.quarters as x}<td class="num">{signedCents(x.to_date_gap_cents)}</td>{/each}
+				<tr class="strong" role="row">
+					<th scope="row" class="text" role="rowheader">Gap on the books at quarter end</th>
+					{#each R.quarters as x}<td class="num" role="cell" data-label="Q{x.quarter}">{signedCents(x.to_date_gap_cents)}</td>{/each}
 				</tr>
 				{#each R.programs as p}
-					<tr>
-						<th scope="row" class="text sub">{p.label}, at quarter end</th>
-						{#each QS as q}<td class="num">{signedCents(p.to_date_gap_cents[q])}</td>{/each}
+					<tr role="row">
+						<th scope="row" class="text sub" role="rowheader">{p.label}, at quarter end</th>
+						{#each QS as q}<td class="num" role="cell" data-label="Q{q}">{signedCents(p.to_date_gap_cents[q])}</td>{/each}
 					</tr>
 				{/each}
 			</tbody>
@@ -143,8 +145,12 @@
 		color: var(--ll-london-5);
 	}
 	.drift-table {
-		min-width: 560px;
 		max-width: 860px;
+	}
+	@media (min-width: 641px) {
+		.drift-table {
+			min-width: 560px;
+		}
 	}
 	.strong th,
 	.strong td {

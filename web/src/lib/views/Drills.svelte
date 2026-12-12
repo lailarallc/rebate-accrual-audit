@@ -174,22 +174,24 @@
 						</p>
 					{/if}
 					<div class="table-scroll">
-					<table class="data-table stale-table">
-						<thead>
-							<tr>
-								<th scope="col" class="text">Agreement</th>
-								<th scope="col" class="text">Tier, Q1 to Q4</th>
-								<th scope="col" class="num">Gap each quarter</th>
-								<th scope="col" class="num">Gap for the year</th>
+					<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
+					<!-- svelte-ignore a11y_no_redundant_roles -->
+					<table class="data-table stale-table" role="table">
+						<thead role="rowgroup">
+							<tr role="row">
+								<th scope="col" class="text" role="columnheader">Agreement</th>
+								<th scope="col" class="text" role="columnheader">Tier, Q1 to Q4</th>
+								<th scope="col" class="num" role="columnheader">Gap each quarter</th>
+								<th scope="col" class="num" role="columnheader">Gap for the year</th>
 							</tr>
 						</thead>
-						<tbody>
+						<tbody role="rowgroup">
 							{#each stale as s}
-								<tr>
-									<th scope="row" class="text">{s.member}</th>
-									<td class="text">{s.tiers.join(', ')}</td>
-									<td class="num">{signedCents(s.gap_cents)}</td>
-									<td class="num">{signedCents(s.year_gap_cents)}</td>
+								<tr role="row">
+									<th scope="row" class="text" role="rowheader">{s.member}</th>
+									<td class="text" role="cell" data-label="Tier, Q1 to Q4">{s.tiers.join(', ')}</td>
+									<td class="num" role="cell" data-label="Gap each quarter">{signedCents(s.gap_cents)}</td>
+									<td class="num" role="cell" data-label="Gap for the year">{signedCents(s.year_gap_cents)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -288,7 +290,11 @@
 	}
 	.stale-table {
 		max-width: 640px;
-		min-width: 480px;
+	}
+	@media (min-width: 641px) {
+		.stale-table {
+			min-width: 480px;
+		}
 	}
 	.verdict-slot {
 		margin-top: 24px;

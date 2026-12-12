@@ -47,20 +47,22 @@
 		not been repeated or changed. None of these methods is taken from any real company.
 	</p>
 	<div class="table-scroll">
-		<table class="data-table method-table">
-			<thead>
-				<tr>
-					<th scope="col" class="text">Booking method</th>
-					<th scope="col" class="text">Agreements</th>
-					<th scope="col" class="text">Notes</th>
+		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
+		<!-- svelte-ignore a11y_no_redundant_roles -->
+		<table class="data-table method-table" role="table">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th scope="col" class="text" role="columnheader">Booking method</th>
+					<th scope="col" class="text" role="columnheader">Agreements</th>
+					<th scope="col" class="text" role="columnheader">Notes</th>
 				</tr>
 			</thead>
-			<tbody>
+			<tbody role="rowgroup">
 				{#each M.policies as p}
-					<tr>
-						<th scope="row" class="text">{p.label}</th>
-						<td class="text">{list(p.members.map(memberLabel))}</td>
-						<td class="text">{detail(p)}</td>
+					<tr role="row">
+						<th scope="row" class="text" role="rowheader">{p.label}</th>
+						<td class="text" role="cell" data-label="Agreements">{list(p.members.map(memberLabel))}</td>
+						<td class="text" role="cell" data-label="Notes">{detail(p)}</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -85,27 +87,29 @@
 		error explains.
 	</p>
 	<div class="table-scroll">
-		<table class="data-table drivers-table">
-			<thead>
-				<tr>
-					<th scope="col" class="text">Driver</th>
-					<th scope="col" class="text">What finance did</th>
-					<th scope="col" class="num">Quarters</th>
+		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
+		<!-- svelte-ignore a11y_no_redundant_roles -->
+		<table class="data-table drivers-table" role="table">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th scope="col" class="text" role="columnheader">Driver</th>
+					<th scope="col" class="text" role="columnheader">What finance did</th>
+					<th scope="col" class="num" role="columnheader">Quarters</th>
 				</tr>
 			</thead>
-			<tbody>
+			<tbody role="rowgroup">
 				{#each M.drivers as d}
-					<tr>
-						<th scope="row" class="text">{d.label}</th>
-						<td class="text">{MEANING[d.key]}</td>
-						<td class="num">{d.cells}</td>
+					<tr role="row">
+						<th scope="row" class="text" role="rowheader">{d.label}</th>
+						<td class="text" role="cell" data-label="What finance did">{MEANING[d.key]}</td>
+						<td class="num" role="cell" data-label="Quarters">{d.cells}</td>
 					</tr>
 				{/each}
 			</tbody>
-			<tfoot>
-				<tr>
-					<th scope="row" class="text" colspan="2">All quarters checked</th>
-					<td class="num">{M.cells}</td>
+			<tfoot role="rowgroup">
+				<tr role="row">
+					<th scope="row" class="text" colspan="2" role="rowheader">All quarters checked</th>
+					<td class="num" role="cell" data-label="Quarters">{M.cells}</td>
 				</tr>
 			</tfoot>
 		</table>
