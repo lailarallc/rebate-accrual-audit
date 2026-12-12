@@ -53,37 +53,39 @@
 
 		<h2 id="programs-title" class="table-title">The two accruals finance books</h2>
 		<div class="table-scroll">
-		<table class="programs" aria-labelledby="programs-title">
-			<thead>
-				<tr>
-					<th scope="col" class="text">Program</th>
-					<th scope="col" class="num">Booked</th>
-					<th scope="col" class="num">Earned</th>
-					<th scope="col" class="num">Gap</th>
-					<th scope="col" class="text">Books are</th>
+		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
+		<!-- svelte-ignore a11y_no_redundant_roles -->
+		<table class="programs" aria-labelledby="programs-title" role="table">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th scope="col" class="text" role="columnheader">Program</th>
+					<th scope="col" class="num" role="columnheader">Booked</th>
+					<th scope="col" class="num" role="columnheader">Earned</th>
+					<th scope="col" class="num" role="columnheader">Gap</th>
+					<th scope="col" class="text" role="columnheader">Books are</th>
 				</tr>
 			</thead>
-			<tbody>
+			<tbody role="rowgroup">
 				{#each V.programs as p}
-					<tr>
-						<th scope="row" class="text">
+					<tr role="row">
+						<th scope="row" class="text" role="rowheader">
 							{p.label}
 							<span class="muted">· {p.rows} {p.rows === 1 ? 'program' : 'distributor agreements'}</span>
 						</th>
-						<td class="num">{cents(p.booked_cents)}</td>
-						<td class="num">{cents(p.earned_cents)}</td>
-						<td class="num">{cents(p.gap_cents)}</td>
-						<td class="text">{dir(p.gap_cents)}-accrued by {pct(Math.abs(p.gap_cents), p.earned_cents)}</td>
+						<td class="num" role="cell" data-label="Booked">{cents(p.booked_cents)}</td>
+						<td class="num" role="cell" data-label="Earned">{cents(p.earned_cents)}</td>
+						<td class="num" role="cell" data-label="Gap">{cents(p.gap_cents)}</td>
+						<td class="text" role="cell" data-label="Books are">{dir(p.gap_cents)}-accrued by {pct(Math.abs(p.gap_cents), p.earned_cents)}</td>
 					</tr>
 				{/each}
 			</tbody>
-			<tfoot>
-				<tr>
-					<th scope="row" class="text">Total</th>
-					<td class="num">{cents(V.booked_cents)}</td>
-					<td class="num">{cents(V.earned_cents)}</td>
-					<td class="num">{cents(V.gap_cents)}</td>
-					<td class="text">{dir(V.gap_cents)}-accrued by {pct(Math.abs(V.gap_cents), V.earned_cents)}</td>
+			<tfoot role="rowgroup">
+				<tr role="row">
+					<th scope="row" class="text" role="rowheader">Total</th>
+					<td class="num" role="cell" data-label="Booked">{cents(V.booked_cents)}</td>
+					<td class="num" role="cell" data-label="Earned">{cents(V.earned_cents)}</td>
+					<td class="num" role="cell" data-label="Gap">{cents(V.gap_cents)}</td>
+					<td class="text" role="cell" data-label="Books are">{dir(V.gap_cents)}-accrued by {pct(Math.abs(V.gap_cents), V.earned_cents)}</td>
 				</tr>
 			</tfoot>
 		</table>
@@ -366,11 +368,61 @@
 			grid-template-columns: 1fr;
 			gap: 16px;
 		}
-		.table-scroll {
-			overflow-x: auto;
+		/* The programs table stacks each row as a block of labeled lines: nothing scrolls
+		   sideways on a phone (owner rule, 2026-12-09). The program name is the lead line. */
+		.programs,
+		.programs tbody,
+		.programs tfoot,
+		.programs tr,
+		.programs th,
+		.programs td {
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
 		}
-		.programs {
-			min-width: 640px;
+		.programs thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		.programs tr {
+			padding: 8px 0;
+			border-bottom: 1px solid var(--ll-london-90);
+		}
+		.programs tbody th,
+		.programs tfoot th,
+		.programs td,
+		.programs tfoot td {
+			border: none;
+			padding: 4px 12px;
+		}
+		.programs td[data-label] {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 12px;
+			text-align: right;
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+		.programs td[data-label]::before {
+			content: attr(data-label);
+			flex: 0 0 auto;
+			font-family: var(--ll-sans);
+			font-size: 13px;
+			text-align: left;
+			font-weight: 600;
+			color: var(--ll-london-35);
+		}
+		.programs td:empty {
+			display: none;
+		}
+		.programs tfoot tr {
+			background: var(--ll-london-95);
+			border-top: 2px solid var(--ll-london-85);
 		}
 		.split-row {
 			grid-template-columns: 1fr 80px;

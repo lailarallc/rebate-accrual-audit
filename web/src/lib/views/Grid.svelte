@@ -49,49 +49,51 @@
 	</div>
 
 	<div class="table-scroll">
-		<table class="data-table grid" aria-labelledby="grid-title">
-			<thead>
-				<tr>
-					<th scope="col" class="text">Agreement</th>
-					<th scope="col" class="text">Booking method</th>
-					{#each QS as q}<th scope="col" class="num">Q{q}</th>{/each}
-					<th scope="col" class="num">Year to date</th>
+		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
+		<!-- svelte-ignore a11y_no_redundant_roles -->
+		<table class="data-table grid" aria-labelledby="grid-title" role="table">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th scope="col" class="text" role="columnheader">Agreement</th>
+					<th scope="col" class="text" role="columnheader">Booking method</th>
+					{#each QS as q}<th scope="col" class="num" role="columnheader">Q{q}</th>{/each}
+					<th scope="col" class="num" role="columnheader">Year to date</th>
 				</tr>
 			</thead>
 			{#each groups as p}
-				<tbody>
-					<tr class="program">
-						<th scope="rowgroup" class="text" colspan="2">{p.label}</th>
-						{#each QS as q}<td class="num">{signed(p.quarter_gap_cents[q])}</td>{/each}
-						<td class="num">{signed(p.year_gap_cents)}</td>
+				<tbody role="rowgroup">
+					<tr class="program" role="row">
+						<th scope="rowgroup" class="text" colspan="2" role="rowheader">{p.label}</th>
+						{#each QS as q}<td class="num" role="cell" data-label="Q{q}">{signed(p.quarter_gap_cents[q])}</td>{/each}
+						<td class="num" role="cell" data-label="Year to date">{signed(p.year_gap_cents)}</td>
 					</tr>
 					{#each p.members as m (m.id)}
-						<tr>
-							<th scope="row" class="text">
+						<tr role="row">
+							<th scope="row" class="text" role="rowheader">
 								{m.id === 'install_bonus' ? m.name : m.id}
 								{#if m.id !== 'install_bonus'}<span class="muted name">{m.name}</span>{/if}
 							</th>
-							<td class="text method">
+							<td class="text method" role="cell" data-label="Booking method">
 								{m.method}
 								{#if m.control}<span class="muted note">checked against the rules by finance before booking</span>{/if}
 							</td>
 							{#each QS as q}
 								{@const c = m.cells[q]}
-								<td class="num cell {shade(c)}">
+								<td class="num cell {shade(c)}" role="cell" data-label="Q{q}">
 									<span class="gap">{signed(c.gap_cents)}</span>
 									<span class="driver">{c.driver_label}</span>
 								</td>
 							{/each}
-							<td class="num year">{signed(m.year_gap_cents)}</td>
+							<td class="num year" role="cell" data-label="Year to date">{signed(m.year_gap_cents)}</td>
 						</tr>
 					{/each}
 				</tbody>
 			{/each}
-			<tfoot>
-				<tr>
-					<th scope="row" class="text" colspan="2">Total</th>
-					{#each QS as q}<td class="num">{signed(G.total.quarter_gap_cents[q])}</td>{/each}
-					<td class="num">{signed(G.total.year_gap_cents)}</td>
+			<tfoot role="rowgroup">
+				<tr role="row">
+					<th scope="row" class="text" colspan="2" role="rowheader">Total</th>
+					{#each QS as q}<td class="num" role="cell" data-label="Q{q}">{signed(G.total.quarter_gap_cents[q])}</td>{/each}
+					<td class="num" role="cell" data-label="Year to date">{signed(G.total.year_gap_cents)}</td>
 				</tr>
 			</tfoot>
 		</table>
@@ -169,8 +171,10 @@
 		outline: 2px solid var(--ll-london-5);
 		outline-offset: 2px;
 	}
-	.grid {
-		min-width: 860px;
+	@media (min-width: 641px) {
+		.grid {
+			min-width: 860px;
+		}
 	}
 	.grid tbody tr {
 		background: transparent;
@@ -216,5 +220,23 @@
 	}
 	.verdict-slot {
 		margin-top: 24px;
+	}
+	/* Phones: a stacked cell puts its label on the left and the gap over its driver on the right. */
+	@media (max-width: 640px) {
+		.grid td.cell,
+		.grid td.method {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			column-gap: 12px;
+			border-left: 0;
+		}
+		.grid td.cell::before,
+		.grid td.method::before {
+			grid-row: span 2;
+		}
+		/* On a shaded cell the label takes the cell's own text colour, which is set for contrast. */
+		.grid td.cell::before {
+			color: inherit;
+		}
 	}
 </style>
