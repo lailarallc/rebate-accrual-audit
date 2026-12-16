@@ -123,6 +123,8 @@ readiness gate (step 6) for the owner.**
       **README done 2026-12-09 (D19): generated figures, `tests/test_readme.py`. `/pre-ship` 2026-12-09: READY (fresh clone runs end to end, 76 tests pass, no secrets).**
 - [ ] 14. Owner: Max audits the live page.
 - [ ] 15. Owner: case study, grid card, `/publish` (visibility flip), profile README row.
+      **`/publish` done: repo public; live at https://reservemath.lailarallc.com (R14). Open: case study,
+      grid card, profile README row (Max).**
 
 ## Out of scope for this arc
 
@@ -134,11 +136,14 @@ readiness gate (step 6) for the owner.**
 
 ## Definition of done for this arc
 
-- [ ] ANCHORS.md and DESIGN.md pinned before any booking value is drawn (git history shows the order; D12).
-- [ ] DESIGN.md frozen with seed before `build/accruals.json` exists.
-- [ ] All intent tests pass, run unpiped, including engine identity to the cent.
-- [ ] Five views live on the owner-named subdomain, built from committed JSON.
+- [x] ANCHORS.md and DESIGN.md pinned before any booking value is drawn (git history shows the order; D12).
+      Checked 2026-12-16: both added 13:41 (1a69eed, 728b791); accruals.json first added 14:20 (533b528).
+- [x] DESIGN.md frozen with seed before `build/accruals.json` exists.
+      The one later edit (7784cca, R8) appends section 8a, clarifications only; no value changed.
+- [x] All intent tests pass, run unpiped, including engine identity to the cent. (80/80, 2026-12-16.)
+- [x] Five views live on the owner-named subdomain, built from committed JSON. (200, 2026-12-16.)
 - [ ] Design gate passed and recorded; Max's audit signed off.
+      Gate passed and recorded (R12, `docs/design-gate.md`). Open: Max's sign-off (step 14).
 
 ## Estimate
 
