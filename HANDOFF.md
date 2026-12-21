@@ -171,3 +171,15 @@ brief against Payout Math at `75d6315` (`docs/clarify-log.md`). Logged eight for
 D1–D8). Wrote PLAN.md.
 
 **Next:** On the owner's reply, PLAN step 1: pin anchors in `docs/ANCHORS.md`.
+
+## 2026-12-21 13:43
+
+**What changed:** SvelteKit moved to 2.70.4 and the other build tools updated within their major versions; cookie held at 0.7.2 or later by an npm override.
+
+**Why:** OPEN-ITEMS #75: Dependabot and code-scan alerts.
+
+**State:** The new build matches the old one pixel for pixel at 1440 and 375. 80 tests pass. Nothing visitors see changed. Four SvelteKit alerts stay open: their only fix is version 3, and they concern server features this static site does not use.
+
+**Next:** Nothing open from this change.
+
+---
