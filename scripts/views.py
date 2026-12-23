@@ -63,6 +63,31 @@ def f2_cells(a):
             and abs(r["cells"][q]["residual_cents"]) >= abs(r["cells"][q]["gap_cents"])]
 
 
+# ---------------------------------------------------------------- view 1, the bridge
+
+# Booked, less each booking error, equals earned. Over-accruals come off first, then
+# under-accruals go back on, each group in a fixed order; quarters inside the band come last.
+BRIDGE_ORDER = ("ineligible_volume", "stale_booking_rate", "growth_misjudged", "retro_not_applied",
+                "timing", "tier_misjudged", "no_gap")
+
+
+def bridge(a):
+    """Each quarter's gap is counted under its one named driver, so the steps sum to the gap."""
+    cells = [c for r in a["rows"] for c in r["cells"].values()]
+    check({c["driver"] for c in cells} <= set(BRIDGE_ORDER), "a driver is missing from the bridge")
+    port = a["portfolio"]["4"]
+    steps, running = [], port["to_date_booked_cents"]
+    for key in BRIDGE_ORDER:
+        mine = [c for c in cells if c["driver"] == key]
+        gap = sum(c["gap_cents"] for c in mine)
+        steps.append({"key": key, "label": "Quarters inside the band" if key == "no_gap" else DRIVER_LABEL[key],
+                      "cells": len(mine), "gap_cents": gap, "from_cents": running, "to_cents": running - gap})
+        running -= gap
+    check(running == port["to_date_earned_cents"], "the bridge does not run from booked to earned")
+    check(sum(s["cells"] for s in steps) == len(cells), "the bridge does not count every quarter")
+    return steps
+
+
 # ---------------------------------------------------------------- view 2
 
 def grid(a):
@@ -74,9 +99,12 @@ def grid(a):
             members.append({
                 "id": r["member_id"], "name": nm[r["member_id"]], "policy": r["policy"],
                 "method": POLICY_SHORT[r["policy"]], "control": r["control"],
+                # booked, earned, residual and band let the page open any quarter's working.
                 "cells": {q: {"gap_cents": c["gap_cents"], "driver": c["driver"],
                               "driver_label": DRIVER_LABEL[c["driver"]], "direction": c["direction"],
-                              "size": size(c)} for q, c in r["cells"].items()},
+                              "size": size(c), "booked_cents": c["booked_cents"],
+                              "earned_cents": c["earned_cents"], "residual_cents": c["residual_cents"],
+                              "band_cents": c["band_cents"]} for q, c in r["cells"].items()},
                 "year_gap_cents": r["to_date"]["4"]["gap_cents"],
             })
         t = a["programs"][key]

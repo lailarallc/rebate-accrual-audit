@@ -1,5 +1,63 @@
 {
  "booked_cents": 55429379,
+ "bridge": [
+  {
+   "cells": 19,
+   "from_cents": 55429379,
+   "gap_cents": 6092143,
+   "key": "ineligible_volume",
+   "label": "Ineligible volume accrued",
+   "to_cents": 49337236
+  },
+  {
+   "cells": 15,
+   "from_cents": 49337236,
+   "gap_cents": 1571064,
+   "key": "stale_booking_rate",
+   "label": "Stale booking rate",
+   "to_cents": 47766172
+  },
+  {
+   "cells": 4,
+   "from_cents": 47766172,
+   "gap_cents": 268822,
+   "key": "growth_misjudged",
+   "label": "Growth bonus misjudged",
+   "to_cents": 47497350
+  },
+  {
+   "cells": 15,
+   "from_cents": 47497350,
+   "gap_cents": -3133878,
+   "key": "retro_not_applied",
+   "label": "Retroactive tier not applied",
+   "to_cents": 50631228
+  },
+  {
+   "cells": 1,
+   "from_cents": 50631228,
+   "gap_cents": -455000,
+   "key": "timing",
+   "label": "Timing",
+   "to_cents": 51086228
+  },
+  {
+   "cells": 1,
+   "from_cents": 51086228,
+   "gap_cents": -73103,
+   "key": "tier_misjudged",
+   "label": "Tier misjudged",
+   "to_cents": 51159331
+  },
+  {
+   "cells": 29,
+   "from_cents": 51159331,
+   "gap_cents": -4045,
+   "key": "no_gap",
+   "label": "Quarters inside the band",
+   "to_cents": 51163376
+  }
+ ],
  "cells": 84,
  "cells_no_gap": 29,
  "earned_cents": 51163376,
