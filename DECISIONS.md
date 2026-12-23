@@ -363,3 +363,15 @@ readiness gate.)
 ## Reversed / Superseded
 
 (none)
+
+## 2026-12-23 — 2027 refresh: frame 1.6.0, the bridge, and the working behind every quarter
+
+- **Decision (owner, 2027 plan):** Reserve Math takes its full pass: the 2027 frame, colors and tab icon, a first-person opening in voice v3, and its upgrade, a bridge from booked to earned.
+- **Bridge.** `views.bridge()` sums each quarter's gap under its one named driver, in a fixed order: over-accruals come off, under-accruals go back on, quarters inside the band last. It is checked to run from booked to earned and to count all 84 quarters once. The scale covers only the span the running reserve crosses, and the page says so.
+- **Number links.** Each bridge step marks its quarters in view 2 and prints their total. Each agreement opens its working: booked, earned, gap, named error and what is left after it, per quarter. `grid.json` cells gain booked, earned, residual and band.
+- **Max's and the owner's locked sentences are unchanged.** New copy sits beside them; every wording test still passes. Driver labels and method labels are unchanged.
+- **Phone page.** About 21,300px before, about 12,000px after: the grid shows a quarter strip per agreement and the first six agreements until asked; views 3 and 5 fold by heading. On a computer nothing folds.
+- **One-page PDF.** `/summary`, prerendered from the same data, prints on one letter sheet.
+- **Unchanged:** the vendored universe (still pinned at 75d6315), the draw, the booking methods, every dollar.
+- **Left for the owner:** the write-up on the website says "An independent review recomputed all 84 quarters". The review was a fresh Claude session (`docs/readiness-review.md`). Naming it and the no-AI rule pull in opposite directions, so the wording needs her ruling.
+

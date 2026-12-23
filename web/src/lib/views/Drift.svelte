@@ -31,7 +31,7 @@
 
 <section class="view" id="drift" aria-labelledby="drift-title">
 	<p class="eyebrow">4 · Through the year</p>
-	<h2 id="drift-title" class="view-title">How the gap built up, and how the close takes it out</h2>
+	<h2 id="drift-title" class="view-title">How the Gap Built Up, and How the Close Takes It Out</h2>
 	<p class="body">
 		A reserve gap does not stand still. Each quarter's estimate adds to the last, and the balance sheet carries the sum
 		until the year-end close replaces it with the real number.
@@ -39,7 +39,7 @@
 
 	<figure class="chart" aria-labelledby="drift-chart-title">
 		<figcaption>
-			<div id="drift-chart-title" class="block-title">Rebate reserve on the books minus what was earned, at each quarter end</div>
+			<div id="drift-chart-title" class="block-title">Rebate Reserve on the Books Minus What Was Earned, at Each Quarter End</div>
 			<p class="block-sub">Portfolio, 2025, cumulative. The year-end adjustment books earned in place of the estimate.</p>
 		</figcaption>
 		<ol class="steps">
@@ -60,7 +60,7 @@
 		</ol>
 	</figure>
 
-	<h3 id="drift-table-title" class="block-title">Quarter by quarter</h3>
+	<h3 id="drift-table-title" class="block-title">Quarter by Quarter</h3>
 	<div class="table-scroll">
 		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
 		<!-- svelte-ignore a11y_no_redundant_roles -->
