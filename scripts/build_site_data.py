@@ -76,6 +76,9 @@ def main():
         "record_as_of": earned["record_as_of"],
     }
 
+    import views  # noqa: E402  the bridge and views 2-5 need the engine
+    result["bridge"] = views.bridge(a)
+
     # Breakdowns sum to the verdict.
     for k in ("booked_cents", "earned_cents", "gap_cents"):
         if sum(p[k] for p in programs) != result[k]:
@@ -88,7 +91,6 @@ def main():
     write(OUT, result)
     print(f"verdict: booked {result['booked_cents']} earned {result['earned_cents']} gap {result['gap_cents']}")
 
-    import views  # noqa: E402  views 2-5 need the engine; view 1 does not
     for name, obj in views.build(a).items():
         write(DATA / name, obj)
         print(f"{name}: written")

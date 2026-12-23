@@ -1,4 +1,5 @@
 <script>
+	import Fold from '$lib/Fold.svelte';
 	// View 3: three cells worked through. Data: $lib/data/drills.json (scripts/views.py drills()),
 	// recomputed from the vendored data and checked to the cent against build/accruals.json.
 	import D from '$lib/data/drills.json';
@@ -39,20 +40,16 @@
 
 <section class="view" id="drills" aria-labelledby="drills-title">
 	<p class="eyebrow">3 · Three gaps worked through</p>
-	<h2 id="drills-title" class="view-title">Three gaps, worked through from the rules</h2>
+	<h2 id="drills-title" class="view-title">Three Gaps, Worked Through From the Rules</h2>
 	<p class="body">
 		Three drivers explain most of the money. Each is worked through below for one quarter, starting from the raw
 		claims, so a reviewer can follow the correction instead of taking the label on trust.
 	</p>
 
-	{#each D.drills as d}
+	{#each D.drills as d, i}
 		<article class="drill" aria-labelledby="drill-{d.member}-{d.quarter}">
-			<header class="drill-head">
-				<h3 id="drill-{d.member}-{d.quarter}" class="block-title">{d.driver_label}</h3>
-				<p class="block-sub">
-					{where(d)} · Q{d.quarter} 2025 · Booked by: {d.method.charAt(0).toLowerCase() + d.method.slice(1)}
-				</p>
-			</header>
+			<Fold id="drill-{d.member}-{d.quarter}" title={d.driver_label} phoneOpen={i === 0}
+				sub={where(d) + ' · Q' + d.quarter + ' 2025 · Booked by: ' + d.method.charAt(0).toLowerCase() + d.method.slice(1)}>
 
 			<div class="paths">
 				<div class="path">
@@ -199,6 +196,7 @@
 					</div>
 				</div>
 			{/if}
+			</Fold>
 		</article>
 	{/each}
 

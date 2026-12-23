@@ -4,7 +4,25 @@
 	import G from '$lib/data/grid.json';
 	import M from '$lib/data/method.json';
 	const noGap = M.cells - M.over_cells - M.under_cells;
-	import { dollars, signed } from '$lib/format.js';
+	import { dollars, signed, signedCents, cents } from '$lib/format.js';
+	import { trail } from '$lib/trail.svelte.js';
+
+	import { onMount } from 'svelte';
+
+	// A phone shows the first few agreements of a long program until asked for the rest. Marking a
+	// cause shows them all, so no marked quarter is hidden.
+	const SHORT = 6;
+	let showAll = $state(true);
+	onMount(() => {
+		if (window.matchMedia('(max-width: 640px)').matches) showAll = false;
+	});
+
+	// Which agreement's working is open, and the quarters a number on view 1 asked for.
+	let open = $state(null);
+	const marked = $derived(
+		trail.driver ? G.programs.flatMap((p) => p.members.flatMap((m) => Object.values(m.cells))).filter((c) => c.driver === trail.driver) : []
+	);
+	const markedGap = $derived(marked.reduce((s, c) => s + c.gap_cents, 0));
 
 	const QS = ['1', '2', '3', '4'];
 	let sortBy = $state('id');
@@ -26,7 +44,7 @@
 
 <section class="view" id="grid" aria-labelledby="grid-title">
 	<p class="eyebrow">2 · Every quarter</p>
-	<h2 id="grid-title" class="view-title">Every agreement, every quarter</h2>
+	<h2 id="grid-title" class="view-title" tabindex="-1">Every Agreement, Every Quarter</h2>
 	<p class="body">
 		Twenty distributor agreements and one install bonus, four quarters each. Every cell asks the same question: what
 		finance booked, minus what the rules say was earned.
@@ -48,10 +66,23 @@
 		</div>
 	</div>
 
+	<p class="body how">
+		Select an agreement to open its working: what was booked, what was earned and the gap in each quarter, and what
+		is left of the gap once the named error is put right.
+	</p>
+	{#if trail.driver}
+		<p class="showing" aria-live="polite">
+			Marked: the {marked.length} {marked.length === 1 ? 'quarter' : 'quarters'}
+			{trail.driver === 'no_gap' ? 'inside the band' : 'counted under ' + trail.label.toLowerCase()},
+			{signedCents(markedGap)} in all.
+			<button class="src" onclick={() => (trail.driver = null)}>Clear the marks</button>
+		</p>
+	{/if}
+
 	<div class="table-scroll">
 		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
 		<!-- svelte-ignore a11y_no_redundant_roles -->
-		<table class="data-table grid" aria-labelledby="grid-title" role="table">
+		<table class="data-table grid" class:marking={trail.driver} aria-labelledby="grid-title" role="table">
 			<thead role="rowgroup">
 				<tr role="row">
 					<th scope="col" class="text" role="columnheader">Agreement</th>
@@ -67,10 +98,10 @@
 						{#each QS as q}<td class="num" role="cell" data-label="Q{q}">{signed(p.quarter_gap_cents[q])}</td>{/each}
 						<td class="num" role="cell" data-label="Year to date">{signed(p.year_gap_cents)}</td>
 					</tr>
-					{#each p.members as m (m.id)}
+					{#each showAll || trail.driver ? p.members : p.members.slice(0, SHORT) as m (m.id)}
 						<tr role="row">
 							<th scope="row" class="text" role="rowheader">
-								{m.id === 'install_bonus' ? m.name : m.id}
+								<button class="src open" aria-expanded={open === m.id} onclick={() => (open = open === m.id ? null : m.id)}>{m.id === 'install_bonus' ? m.name : m.id}</button>
 								{#if m.id !== 'install_bonus'}<span class="muted name">{m.name}</span>{/if}
 							</th>
 							<td class="text method" role="cell" data-label="Booking method">
@@ -79,14 +110,44 @@
 							</td>
 							{#each QS as q}
 								{@const c = m.cells[q]}
-								<td class="num cell {shade(c)}" role="cell" data-label="Q{q}">
+								<td class="num cell {shade(c)}" class:mark={trail.driver === c.driver} role="cell" data-label="Q{q}">
 									<span class="gap">{signed(c.gap_cents)}</span>
 									<span class="driver">{c.driver_label}</span>
 								</td>
 							{/each}
 							<td class="num year" role="cell" data-label="Year to date">{signed(m.year_gap_cents)}</td>
 						</tr>
+						{#if open === m.id}
+							<tr class="working" role="row">
+								<td colspan="7" role="cell">
+									<p class="working-title">Working for {m.id === 'install_bonus' ? m.name : m.id + ', ' + m.name}</p>
+									<ul class="working-list">
+										{#each QS as q}
+											{@const c = m.cells[q]}
+											<li>
+												<strong>Q{q}.</strong>
+												Booked {cents(c.booked_cents)}, earned {cents(c.earned_cents)}: a gap of
+												{signedCents(c.gap_cents)}.
+												{#if c.driver === 'no_gap'}
+													That is inside the band of {cents(c.band_cents)}, so it counts as no gap.
+												{:else}
+													Named error: {c.driver_label.toLowerCase()}. With that one error put right, the gap
+													left is {signedCents(c.residual_cents)}.
+												{/if}
+											</li>
+										{/each}
+									</ul>
+								</td>
+							</tr>
+						{/if}
 					{/each}
+					{#if !(showAll || trail.driver) && p.members.length > SHORT}
+						<tr class="more" role="row">
+							<td colspan="7" role="cell">
+								<button class="src" onclick={() => (showAll = true)}>Show all {p.members.length} agreements</button>
+							</td>
+						</tr>
+					{/if}
 				</tbody>
 			{/each}
 			<tfoot role="rowgroup">
@@ -179,6 +240,60 @@
 	.grid tbody tr {
 		background: transparent;
 	}
+	.how {
+		margin-top: 16px;
+	}
+	/* The title takes focus when a number on view 1 sends the reader here; it shows no ring. */
+	#grid-title:focus {
+		outline: none;
+	}
+	#grid-title {
+		scroll-margin-top: calc(var(--ll-nav-height) + 16px);
+	}
+	.showing {
+		font-size: 15px;
+		color: var(--ll-london-20);
+		background: var(--ll-chicago-95);
+		border-left: 3px solid var(--ll-chicago-20);
+		padding: 8px 12px;
+		margin: 0 0 12px;
+		max-width: var(--ll-content-measure);
+	}
+	.showing .src {
+		margin-left: 8px;
+	}
+	.open {
+		font-weight: 600;
+		font-size: inherit;
+	}
+	/* While a cause is marked, its quarters keep their shade and an outline; the rest step back. */
+	.marking .cell:not(.mark) {
+		opacity: 0.3;
+	}
+	.cell.mark {
+		outline: 2px solid var(--ll-chicago-10);
+		outline-offset: -2px;
+	}
+	.working td {
+		background: var(--ll-chicago-95);
+		padding: 12px 16px;
+	}
+	.working-title {
+		font-weight: 600;
+		color: var(--ll-chicago-10);
+		margin: 0 0 6px;
+	}
+	.working-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	.working-list li {
+		padding: 4px 0;
+		border-top: 1px solid var(--ll-chicago-85);
+	}
 	.program th,
 	.program td {
 		background: var(--ll-london-95, #f2f2f2);
@@ -221,22 +336,52 @@
 	.verdict-slot {
 		margin-top: 24px;
 	}
-	/* Phones: a stacked cell puts its label on the left and the gap over its driver on the right. */
+	/* Phones: each agreement is its name, its method, then the four quarters side by side and
+	   the year beneath. A row is about half the height of one line per quarter. */
 	@media (max-width: 640px) {
-		.grid td.cell,
+		.grid tbody tr:not(.working):not(.more),
+		.grid tfoot tr {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 2px;
+		}
+		.grid tbody tr > th,
+		.grid tfoot tr > th,
+		.grid td.method,
+		.grid td.year,
+		.grid tr > td[data-label='Year to date'] {
+			grid-column: 1 / -1;
+		}
 		.grid td.method {
 			display: grid;
 			grid-template-columns: auto 1fr;
 			column-gap: 12px;
-			border-left: 0;
 		}
-		.grid td.cell::before,
 		.grid td.method::before {
 			grid-row: span 2;
 		}
-		/* On a shaded cell the label takes the cell's own text colour, which is set for contrast. */
-		.grid td.cell::before {
+		.grid tr > td[data-label^='Q'] {
+			display: block;
+			text-align: left;
+			padding: 4px 6px;
+			border-left: 0;
+			min-width: 0;
+		}
+		.grid tr > td[data-label^='Q']::before {
+			display: block;
+			font-size: 11px;
+			/* On a shaded cell the label takes the cell's own text colour, which is set for contrast. */
 			color: inherit;
+		}
+		.grid .gap {
+			font-size: 13px;
+		}
+		.grid .driver {
+			font-size: 10px;
+			overflow-wrap: anywhere;
+		}
+		.working td {
+			padding: 8px 12px;
 		}
 	}
 </style>

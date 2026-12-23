@@ -4,6 +4,20 @@ Session-by-session state. For durable choices see DECISIONS.md; for the arc see 
 
 ---
 
+## 2026-12-23 — 2027 refresh
+
+**Did:** Frame 1.6.0 (2027 colors, Source Serif 4, shared tab icon), header link to the write-up,
+first-person opening, the bridge from booked to earned on view 1, marked quarters and per-agreement
+working on view 2, view 6 "How to Check These Figures", `/summary` one-page print, phone page about
+21,300px to about 12,000px. 82 tests pass. Checked at 1440 and 375, nothing scrolls sideways.
+
+**State:** every dollar unchanged; Max's locked sentences unchanged.
+
+**Next:** new screenshot, video and share image, once and last. Owner ruling on the website
+write-up's "independent review" sentence.
+
+---
+
 ## 2026-12-09 (late) — Pre-publish: LICENSE, review, improve (branch add-license-review)
 
 **Did:** MIT LICENSE (byte-identical to gtin-validator and four other tool repos). Six-reviewer

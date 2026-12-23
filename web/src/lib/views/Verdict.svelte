@@ -3,6 +3,7 @@
 	// scripts/build_site_data.py writes from build/accruals.json. None is typed by hand.
 	import V from '$lib/data/verdict.json';
 	import { dollars, cents, signed, pct, dir } from '$lib/format.js';
+	import { showQuarters } from '$lib/trail.svelte.js';
 
 	const over = V.gap_cents > 0;
 	const q = 'Q' + V.quarter + ' ' + V.program_year;
@@ -10,6 +11,14 @@
 	// Per-policy split: bars diverge from a zero line. Scale to the largest absolute gap.
 	const maxAbs = Math.max(...V.policies.map((p) => Math.abs(p.gap_cents)));
 	const bars = V.policies.map((p) => ({ ...p, w: (50 * Math.abs(p.gap_cents)) / maxAbs }));
+
+	// The bridge: booked, less each booking error, equals earned. The scale runs over the span
+	// the running reserve covers, so the steps can be seen; every step prints its own figure.
+	const span = V.bridge.flatMap((s) => [s.from_cents, s.to_cents]);
+	const lo = Math.min(...span);
+	const hi = Math.max(...span);
+	const x = (c) => (100 * (c - lo)) / (hi - lo);
+	const quarters = (n) => n + (n === 1 ? ' quarter' : ' quarters');
 </script>
 
 <section class="verdict-view" id="verdict" aria-labelledby="verdict-title">
@@ -23,6 +32,10 @@
 					program rules say was earned.
 				</span>
 			</h1>
+			<p class="source">
+				<span class="tag">Counted</span>
+				<button class="src" onclick={() => showQuarters()}>See every quarter behind it</button>
+			</p>
 		</div>
 
 		<div class="stats">
@@ -49,9 +62,64 @@
 				quarter from an estimate. Reserve Math works that same reserve out from the program rules instead, and shows
 				where the two disagree.
 			</p>
+			<p class="lede">
+				I worked the reserve out from the rules for every agreement and every quarter, and put each answer next to
+				what finance booked. That is what re-derived means here. The bridge below takes the booked reserve down to
+				the earned amount one booking error at a time. Select any step to see the quarters behind it. Galewick
+				Climate Systems is an invented HVAC manufacturer, and its figures are a synthetic dataset.
+			</p>
 		</div>
 
-		<h2 id="programs-title" class="table-title">The two accruals finance books</h2>
+		<figure class="chart bridge" aria-labelledby="bridge-title">
+			<figcaption>
+				<div id="bridge-title" class="chart-title">From the Reserve on the Books to the Reserve the Rules Support</div>
+				<p class="chart-sub">
+					{dollars(V.booked_cents)} booked through {q}, less each booking error, leaves {dollars(V.earned_cents)} earned.
+					Each step is the reserve that one error put on the books, or kept off them.
+				</p>
+			</figcaption>
+			<ol class="steps">
+				<li class="end">
+					<span class="step-label">Booked to the rebate reserve</span>
+					<svg class="step-bar" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+						<line x1={x(V.booked_cents)} y1="0" x2={x(V.booked_cents)} y2="16" class="mark" />
+					</svg>
+					<span class="step-value">{dollars(V.booked_cents)}</span>
+				</li>
+				{#each V.bridge as s}
+					<li>
+						<span class="step-label">
+							{s.label}
+							<span class="muted">· {quarters(s.cells)}</span>
+							<button class="src" onclick={() => showQuarters(s.key, s.label)}
+								aria-label={'See the ' + quarters(s.cells) + ' behind ' + s.label}>See them</button>
+						</span>
+						<svg class="step-bar" viewBox="0 0 100 16" preserveAspectRatio="none" role="img"
+							aria-label="{s.label}: {signed(-s.gap_cents)}, leaving {dollars(s.to_cents)}">
+							<rect x={Math.min(x(s.from_cents), x(s.to_cents))} y="2"
+								width={Math.max(Math.abs(x(s.to_cents) - x(s.from_cents)), 0.4)} height="12"
+								class={s.gap_cents >= 0 ? 'bar-over' : 'bar-under'} />
+						</svg>
+						<span class="step-value">{signed(-s.gap_cents)} <span class="muted leaves">leaves {dollars(s.to_cents)}</span></span>
+					</li>
+				{/each}
+				<li class="end">
+					<span class="step-label">Earned under the program rules</span>
+					<svg class="step-bar" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+						<line x1={x(V.earned_cents)} y1="0" x2={x(V.earned_cents)} y2="16" class="mark" />
+					</svg>
+					<span class="step-value">{dollars(V.earned_cents)}</span>
+				</li>
+			</ol>
+			<p class="chart-pointer">
+				A step that comes off is reserve an error put on the books that the rules do not support. A step that goes
+				back on is reserve the rules support that an error kept off. Every quarter's gap is counted under the one
+				error that explains most of it, so the steps add up to the {cents(V.gap_cents)} gap exactly. The scale covers
+				{dollars(lo)} to {dollars(hi)}, not zero up, so that the steps can be seen.
+			</p>
+		</figure>
+
+		<h2 id="programs-title" class="table-title">The Two Accruals Finance Books</h2>
 		<div class="table-scroll">
 		<!-- display:block on phones strips table semantics, so the roles are set explicitly. -->
 		<!-- svelte-ignore a11y_no_redundant_roles -->
@@ -101,7 +169,7 @@
 
 		<figure class="chart" aria-labelledby="split-title">
 			<figcaption>
-				<div id="split-title" class="chart-title">Where the {dollars(Math.abs(V.gap_cents))} came from, by booking method</div>
+				<div id="split-title" class="chart-title">Where the {dollars(Math.abs(V.gap_cents))} Came From, by Booking Method</div>
 				<p class="chart-sub">Gap between booked and earned through {q}, by the method finance used. Right of the line is over-accrued; left is under.</p>
 			</figcaption>
 			<ol class="split">
@@ -164,14 +232,82 @@
 	}
 	.verdict .ll-headline-number {
 		display: block;
+		color: var(--ll-chicago-10);
+	}
+	.source {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px 12px;
+		margin: 8px 0 0;
+		font-size: 14px;
+	}
+	.tag {
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ll-hk-25);
+		border: 1px solid var(--ll-hk-25);
+		border-radius: var(--ll-radius);
+		padding: 0 6px;
+	}
+	.lede + .lede {
+		margin-top: 16px;
+	}
+	.bridge {
+		margin-top: 32px;
+	}
+	.steps {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.steps li {
+		display: grid;
+		grid-template-columns: minmax(0, 300px) 1fr minmax(0, 190px);
+		align-items: center;
+		gap: 12px;
+		padding: 8px 0;
+		border-bottom: 1px solid var(--ll-london-90);
+	}
+	.step-label {
+		font-size: 14px;
+		line-height: 1.35;
+		color: var(--ll-london-20);
+	}
+	.steps .end .step-label,
+	.steps .end .step-value {
+		font-weight: 600;
+		color: var(--ll-chicago-10);
+	}
+	.step-bar {
+		display: block;
+		width: 100%;
+		height: 16px;
+	}
+	.mark {
+		stroke: var(--ll-chicago-10);
+		stroke-width: 0.6;
+	}
+	.step-value {
+		font-size: 14px;
+		font-weight: 600;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
 		color: var(--ll-london-5);
+	}
+	.leaves {
+		display: block;
+		font-size: 12px;
 	}
 	.verdict-line {
 		display: block;
 		font-family: var(--ll-serif);
 		font-size: 28px;
 		line-height: 1.25;
-		color: var(--ll-london-5);
+		font-weight: 600;
+		color: var(--ll-chicago-10);
 		margin-top: 4px;
 	}
 	.lede {
@@ -206,7 +342,7 @@
 		margin: 12px 0 0;
 	}
 	.stat .ll-benchmark-value {
-		color: var(--ll-london-5);
+		color: var(--ll-chicago-10);
 	}
 	.stat-label {
 		font-size: 15px;
@@ -227,9 +363,9 @@
 		display: block;
 		font-family: var(--ll-serif);
 		font-size: 22px;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.3;
-		color: var(--ll-london-5);
+		color: var(--ll-chicago-10);
 		text-align: left;
 		margin: 0 0 12px;
 	}
@@ -426,6 +562,14 @@
 		}
 		.split-row {
 			grid-template-columns: 1fr 80px;
+		}
+		/* The bridge stacks: label, then the bar beside its figure. */
+		.steps li {
+			grid-template-columns: 1fr 104px;
+			gap: 4px 12px;
+		}
+		.step-label {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

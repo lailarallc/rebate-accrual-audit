@@ -7,31 +7,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 318506,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 202685,
        "gap_cents": 115821,
+       "residual_cents": 0,
        "size": 2
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 363008,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 231005,
        "gap_cents": 132003,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 345526,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 219880,
        "gap_cents": 125646,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 250283,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 159271,
        "gap_cents": 91012,
+       "residual_cents": 0,
        "size": 1
       }
      },
@@ -45,31 +61,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 190000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 187864,
        "gap_cents": 2136,
+       "residual_cents": 2136,
        "size": 0
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 230000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 234027,
        "gap_cents": -4027,
+       "residual_cents": -4027,
        "size": 0
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 230000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 227426,
        "gap_cents": 2574,
+       "residual_cents": 2574,
        "size": 0
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 150000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 148358,
        "gap_cents": 1642,
+       "residual_cents": 1642,
        "size": 0
       }
      },
@@ -83,31 +115,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 12032,
+       "booked_cents": 267222,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 601647,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       },
       "2": {
+       "band_cents": 14902,
+       "booked_cents": 410698,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 745123,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 17542,
+       "booked_cents": 542721,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 877146,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 15849,
+       "booked_cents": 458031,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 792456,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -121,31 +169,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 346146,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 186386,
        "gap_cents": 159760,
+       "residual_cents": 0,
        "size": 2
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 410187,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 220870,
        "gap_cents": 189317,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 10804,
+       "booked_cents": 540219,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 540219,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 343649,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 185042,
        "gap_cents": 158607,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -159,31 +223,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 14856,
+       "booked_cents": 408420,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 742845,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       },
       "2": {
+       "band_cents": 33240,
+       "booked_cents": 1327605,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 1662030,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 24402,
+       "booked_cents": 885719,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 1220144,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 29970,
+       "booked_cents": 1164094,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 1498519,
        "gap_cents": -334425,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -197,31 +277,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 150000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 147706,
        "gap_cents": 2294,
+       "residual_cents": 2294,
        "size": 0
       },
       "2": {
+       "band_cents": 12513,
+       "booked_cents": 630000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 625677,
        "gap_cents": 4323,
+       "residual_cents": 4323,
        "size": 0
       },
       "3": {
+       "band_cents": 12060,
+       "booked_cents": 600000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 603047,
        "gap_cents": -3047,
+       "residual_cents": -3047,
        "size": 0
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 240000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 241934,
        "gap_cents": -1934,
+       "residual_cents": -1934,
        "size": 0
       }
      },
@@ -235,31 +331,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 16220,
+       "booked_cents": 810000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 811029,
        "gap_cents": -1029,
+       "residual_cents": -1029,
        "size": 0
       },
       "2": {
+       "band_cents": 17874,
+       "booked_cents": 890000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 893721,
        "gap_cents": -3721,
+       "residual_cents": -3721,
        "size": 0
       },
       "3": {
+       "band_cents": 25061,
+       "booked_cents": 1250000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 1253072,
        "gap_cents": -3072,
+       "residual_cents": -3072,
        "size": 0
       },
       "4": {
+       "band_cents": 21245,
+       "booked_cents": 1060000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 1062279,
        "gap_cents": -2279,
+       "residual_cents": -2279,
        "size": 0
       }
      },
@@ -273,31 +385,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 18353,
+       "booked_cents": 1016030,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 917681,
        "gap_cents": 98349,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 19164,
+       "booked_cents": 1168788,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 958216,
        "gap_cents": 210572,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 26565,
+       "booked_cents": 1582278,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1328258,
        "gap_cents": 254020,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 15696,
+       "booked_cents": 914701,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 784824,
        "gap_cents": 129877,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -311,31 +439,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 201630,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 128310,
        "gap_cents": 73320,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 276108,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 175705,
        "gap_cents": 100403,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 263966,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 167978,
        "gap_cents": 95988,
+       "residual_cents": 0,
        "size": 1
       },
       "4": {
+       "band_cents": 6603,
+       "booked_cents": 462264,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 330188,
        "gap_cents": 132076,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -349,31 +493,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 35554,
        "direction": "over",
        "driver": "growth_misjudged",
        "driver_label": "Growth bonus misjudged",
+       "earned_cents": 0,
        "gap_cents": 35554,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 63952,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 106874,
        "gap_cents": -42922,
+       "residual_cents": 45803,
        "size": 1
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 137206,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 158152,
        "gap_cents": -20946,
+       "residual_cents": 67779,
        "size": 1
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 74658,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 114368,
        "gap_cents": -39710,
+       "residual_cents": 49015,
        "size": 1
       }
      },
@@ -387,31 +547,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 13124,
+       "booked_cents": 661179,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 656239,
        "gap_cents": 4940,
+       "residual_cents": 4940,
        "size": 0
       },
       "2": {
+       "band_cents": 21898,
+       "booked_cents": 1091558,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 1094913,
        "gap_cents": -3355,
+       "residual_cents": -3355,
        "size": 0
       },
       "3": {
+       "band_cents": 25605,
+       "booked_cents": 1207166,
        "direction": "under",
        "driver": "tier_misjudged",
        "driver_label": "Tier misjudged",
+       "earned_cents": 1280269,
        "gap_cents": -73103,
+       "residual_cents": 0,
        "size": 1
       },
       "4": {
+       "band_cents": 13292,
+       "booked_cents": 669639,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 664636,
        "gap_cents": 5003,
+       "residual_cents": 5003,
        "size": 0
       }
      },
@@ -425,31 +601,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 22982,
+       "booked_cents": 1415398,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1149130,
        "gap_cents": 266268,
+       "residual_cents": 0,
        "size": 2
       },
       "2": {
+       "band_cents": 20884,
+       "booked_cents": 1604036,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1044211,
        "gap_cents": 559825,
+       "residual_cents": 0,
        "size": 3
       },
       "3": {
+       "band_cents": 30275,
+       "booked_cents": 1801369,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1513765,
        "gap_cents": 287604,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 25361,
+       "booked_cents": 1540339,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1268068,
        "gap_cents": 272271,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -463,31 +655,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 193000,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 150111,
        "gap_cents": 42889,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 183442,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 142677,
        "gap_cents": 40765,
+       "residual_cents": 0,
        "size": 1
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 254486,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 197933,
        "gap_cents": 56553,
+       "residual_cents": 0,
        "size": 1
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 256067,
        "direction": "over",
        "driver": "stale_booking_rate",
        "driver_label": "Stale booking rate",
+       "earned_cents": 199163,
        "gap_cents": 56904,
+       "residual_cents": 0,
        "size": 1
       }
      },
@@ -501,31 +709,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 104783,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 104783,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 98576,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 98576,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 119846,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 119847,
        "gap_cents": -1,
+       "residual_cents": -1,
        "size": 0
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 117808,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 117808,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       }
      },
@@ -539,31 +763,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 173967,
        "direction": "over",
        "driver": "growth_misjudged",
        "driver_label": "Growth bonus misjudged",
+       "earned_cents": 121777,
        "gap_cents": 52190,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 7134,
+       "booked_cents": 356706,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 356706,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 354250,
        "direction": "over",
        "driver": "growth_misjudged",
        "driver_label": "Growth bonus misjudged",
+       "earned_cents": 247975,
        "gap_cents": 106275,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 249343,
        "direction": "over",
        "driver": "growth_misjudged",
        "driver_label": "Growth bonus misjudged",
+       "earned_cents": 174540,
        "gap_cents": 74803,
+       "residual_cents": 0,
        "size": 1
       }
      },
@@ -577,31 +817,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 90000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 89253,
        "gap_cents": 747,
+       "residual_cents": 747,
        "size": 0
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 110000,
        "direction": "over",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 108384,
        "gap_cents": 1616,
+       "residual_cents": 1616,
        "size": 0
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 120000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 123309,
        "gap_cents": -3309,
+       "residual_cents": -3309,
        "size": 0
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 90000,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 93545,
        "gap_cents": -3545,
+       "residual_cents": -3545,
        "size": 0
       }
      },
@@ -615,31 +871,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 18866,
+       "booked_cents": 1340006,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 943333,
        "gap_cents": 396673,
+       "residual_cents": 0,
        "size": 2
       },
       "2": {
+       "band_cents": 28283,
+       "booked_cents": 2239970,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1414161,
        "gap_cents": 825809,
+       "residual_cents": 0,
        "size": 3
       },
       "3": {
+       "band_cents": 21183,
+       "booked_cents": 1671625,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 1059165,
        "gap_cents": 612460,
+       "residual_cents": 0,
        "size": 3
       },
       "4": {
+       "band_cents": 16785,
+       "booked_cents": 1219922,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 839284,
        "gap_cents": 380638,
+       "residual_cents": 0,
        "size": 2
       }
      },
@@ -653,31 +925,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 181336,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 107692,
        "gap_cents": 73644,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 359273,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 213792,
        "gap_cents": 145481,
+       "residual_cents": 0,
        "size": 2
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 331295,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 202036,
        "gap_cents": 129259,
+       "residual_cents": 0,
        "size": 2
       },
       "4": {
+       "band_cents": 5000,
+       "booked_cents": 190687,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 116794,
        "gap_cents": 73893,
+       "residual_cents": 0,
        "size": 1
       }
      },
@@ -691,31 +979,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 212510,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 212510,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "2": {
+       "band_cents": 5000,
+       "booked_cents": 241893,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 241893,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "3": {
+       "band_cents": 5599,
+       "booked_cents": 279987,
        "direction": "none",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 279987,
        "gap_cents": 0,
+       "residual_cents": 0,
        "size": 0
       },
       "4": {
+       "band_cents": 5057,
+       "booked_cents": 252852,
        "direction": "under",
        "driver": "no_gap",
        "driver_label": "No gap",
+       "earned_cents": 252853,
        "gap_cents": -1,
+       "residual_cents": -1,
        "size": 0
       }
      },
@@ -729,31 +1033,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 5000,
+       "booked_cents": 117315,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 206040,
        "gap_cents": -88725,
+       "residual_cents": 0,
        "size": 1
       },
       "2": {
+       "band_cents": 5211,
+       "booked_cents": 171840,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 260565,
        "gap_cents": -88725,
+       "residual_cents": 0,
        "size": 1
       },
       "3": {
+       "band_cents": 5000,
+       "booked_cents": 151078,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 239803,
        "gap_cents": -88725,
+       "residual_cents": 0,
        "size": 1
       },
       "4": {
+       "band_cents": 5027,
+       "booked_cents": 162663,
        "direction": "under",
        "driver": "retro_not_applied",
        "driver_label": "Retroactive tier not applied",
+       "earned_cents": 251388,
        "gap_cents": -88725,
+       "residual_cents": 0,
        "size": 1
       }
      },
@@ -780,31 +1100,47 @@
     {
      "cells": {
       "1": {
+       "band_cents": 41850,
+       "booked_cents": 1637500,
        "direction": "under",
        "driver": "timing",
        "driver_label": "Timing",
+       "earned_cents": 2092500,
        "gap_cents": -455000,
+       "residual_cents": 127500,
        "size": 2
       },
       "2": {
+       "band_cents": 81430,
+       "booked_cents": 4153500,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 4071500,
        "gap_cents": 82000,
+       "residual_cents": -118000,
        "size": 1
       },
       "3": {
+       "band_cents": 62362,
+       "booked_cents": 4059000,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 3118125,
        "gap_cents": 940875,
+       "residual_cents": 338875,
        "size": 3
       },
       "4": {
+       "band_cents": 44607,
+       "booked_cents": 2583000,
        "direction": "over",
        "driver": "ineligible_volume",
        "driver_label": "Ineligible volume accrued",
+       "earned_cents": 2230375,
        "gap_cents": 352625,
+       "residual_cents": 78125,
        "size": 2
       }
      },

@@ -120,6 +120,32 @@ class VerdictData(unittest.TestCase):
         for k in ("booked_cents", "earned_cents", "gap_cents"):
             self.assertEqual(sum(p[k] for p in self.v["programs"]), self.v[k], k)
 
+    def test_bridge_runs_from_booked_to_earned_and_counts_every_quarter_once(self):
+        v = load("verdict.json")
+        steps = v["bridge"]
+        self.assertEqual(steps[0]["from_cents"], v["booked_cents"])
+        self.assertEqual(steps[-1]["to_cents"], v["earned_cents"])
+        for prev, nxt in zip(steps, steps[1:]):
+            self.assertEqual(prev["to_cents"], nxt["from_cents"])
+        self.assertEqual(sum(s["gap_cents"] for s in steps), v["gap_cents"])
+        self.assertEqual(sum(s["cells"] for s in steps), v["cells"])
+        # Each step is the sum of the artifact cells with that driver, worked out here from the build.
+        a = json.loads((ROOT / "build" / "accruals.json").read_text(encoding="utf-8"))
+        want = {}
+        for r in a["rows"]:
+            for c in r["cells"].values():
+                n, g = want.get(c["driver"], (0, 0))
+                want[c["driver"]] = (n + 1, g + c["gap_cents"])
+        self.assertEqual({s["key"]: (s["cells"], s["gap_cents"]) for s in steps}, want)
+
+    def test_grid_working_ties_booked_earned_and_gap_in_every_quarter(self):
+        for p in load("grid.json")["programs"]:
+            for m in p["members"]:
+                for q, c in m["cells"].items():
+                    self.assertEqual(c["booked_cents"] - c["earned_cents"], c["gap_cents"], f"{m['id']} Q{q}")
+                    if c["driver"] == "no_gap":
+                        self.assertLessEqual(abs(c["gap_cents"]), c["band_cents"], f"{m['id']} Q{q}")
+
     def test_no_gap_count_matches_the_cells(self):
         cells = [c for r in self.a["rows"] for c in r["cells"].values()]
         self.assertEqual(self.v["cells"], len(cells))

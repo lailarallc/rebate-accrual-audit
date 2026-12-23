@@ -1,5 +1,5 @@
 <script>
-	// Lailara brand frame (vendored lailara-frame.css v1.5.1). Header + main + dark footer.
+	// Lailara brand frame (vendored lailara-frame.css v1.6.0). Header + main + dark footer.
 	import '$lib/site.css';
 	let { children } = $props();
 </script>
@@ -8,7 +8,10 @@
 	<header class="lailara-header">
 		<nav class="lailara-nav-inner">
 			<a href="https://lailarallc.com" class="lailara-wordmark" target="_blank" rel="noopener">Lailara LLC</a>
-			<span class="lailara-tool-name">Reserve Math</span>
+			<span class="lailara-tool-name">
+				<a href="/">Reserve Math</a> ·
+				<a href="https://lailarallc.com/work/reserve-math" target="_blank" rel="noopener">Read the write-up</a>
+			</span>
 		</nav>
 	</header>
 
@@ -18,10 +21,24 @@
 
 	<footer class="lailara-footer">
 		<div class="lailara-footer-inner">
-			<p>Built by <a href="https://lailarallc.com" target="_blank" rel="noopener">Lailara LLC</a>: data hygiene and process hygiene across CPG retail and deduction data, campaign and web analytics, and rebate and incentive payouts.</p>
+			<p>Built by <a href="https://lailarallc.com" target="_blank" rel="noopener">Lailara LLC</a>: data operations, data and process hygiene, and business intelligence.</p>
 			<p class="lailara-footer-note">
-				Galewick Climate Systems is invented. Every claim, distributor, rule, and booking method on this site is synthetic; the method is real.
+				Galewick Climate Systems is an invented company. Every claim, distributor, rule and booking method on this site is a synthetic dataset. The method is real.
 			</p>
 		</div>
 	</footer>
 </div>
+
+<style>
+	.lailara-tool-name a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.lailara-tool-name a + a {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	.lailara-tool-name a:hover {
+		color: var(--ll-hk-25);
+	}
+</style>
