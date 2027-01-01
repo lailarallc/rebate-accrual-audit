@@ -93,8 +93,7 @@
 					{/each}
 				</tbody>
 			</table>
-		{/if}
-
+		{:else}
 		<h2>The Mix of Booking Methods Set the Direction</h2>
 		<p>
 			The books were {dir(V.gap_cents)}-accrued by {pct(Math.abs(V.gap_cents), V.earned_cents)} of earned.
@@ -107,6 +106,7 @@
 			{#each R.quarters as x, i}{i ? ', ' : ''}{signed(x.to_date_gap_cents)} at the end of Q{x.quarter}{/each}.
 			The year-end entry of {signed(R.year_end_adjustment_cents)} replaces the estimate with the earned amount.
 		</p>
+		{/if}
 
 		<h2>How to Check These Figures</h2>
 		<p>
