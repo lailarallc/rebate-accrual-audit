@@ -1,0 +1,3 @@
+{"dir":"web/build","pages":[{"name":"home","url":"/"},{"name":"grid","url":"/?error=timing&agreement=D004#grid"},{"name":"summary","url":"/summary","pdf":true,"full":true},{"name":"summary-set","url":"/summary?error=timing&sort=gap&agreement=D004","pdf":true,"full":true}],
+"flows":[{"name":"marks","url":"/","unknown":"?error=gone","read":".showing, .sort button[aria-pressed=true]","steps":[{"click":".steps button.src"},{"click":".sort button >> nth=1"}]},
+{"name":"open agreement","url":"/","unknown":"?agreement=D99","read":".working-title, .working-list","steps":[{"click":"button.open >> nth=8"}]}]}
