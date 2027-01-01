@@ -74,7 +74,7 @@
 			<tbody>
 				<tr class="total"><td>Booked to the rebate reserve through {q}</td><td class="num"></td><td class="num"></td><td class="num">{dollars(V.booked_cents)}</td></tr>
 				{#each V.bridge as s}
-					<tr class:marked={s.key === view.error}><td>{s.label}{#if s.key === view.error} (marked){/if}</td><td class="num">{s.cells}</td><td class="num">{signed(-s.gap_cents)}</td><td class="num">{dollars(s.to_cents)}</td></tr>
+					<tr class:marked={s.key === view.error}><td>{s.label}{#if s.key === view.error}{" (marked)"}{/if}</td><td class="num">{s.cells}</td><td class="num">{signed(-s.gap_cents)}</td><td class="num">{dollars(s.to_cents)}</td></tr>
 				{/each}
 				<tr class="total"><td>Earned under the program rules</td><td class="num">{V.cells}</td><td class="num">{signed(-V.gap_cents)}</td><td class="num">{dollars(V.earned_cents)}</td></tr>
 			</tbody>
