@@ -5,7 +5,10 @@
 	import M from '$lib/data/method.json';
 	const noGap = M.cells - M.over_cells - M.under_cells;
 	import { dollars, signed, signedCents, cents } from '$lib/format.js';
-	import { trail } from '$lib/trail.svelte.js';
+	import V from '$lib/data/verdict.json';
+	import { replaceState } from '$app/navigation';
+	import { trail, viewOf } from '$lib/trail.svelte.js';
+	import { parseView, toQuery } from '$lib/view.js';
 
 	import { onMount } from 'svelte';
 
@@ -14,23 +17,52 @@
 	const SHORT = 6;
 	let showAll = $state(true);
 	onMount(() => {
-		if (window.matchMedia('(max-width: 640px)').matches) showAll = false;
+		const link = parseView(location.search, V.bridge.map((s) => s.key), G.programs.flatMap((p) => p.members.map((m) => m.id)));
+		trail.driver = link.view.error || null;
+		trail.label = V.bridge.find((s) => s.key === link.view.error)?.label ?? '';
+		trail.sort = link.view.sort;
+		trail.open = link.view.agreement || null;
+		unknownLink = !link.known;
+		written = toQuery(link.view);
+		linkRead = true;
+		// A linked agreement may sit past the first few, so a phone shows them all.
+		if (window.matchMedia('(max-width: 640px)').matches && !trail.open) showAll = false;
 	});
 
-	// Which agreement's working is open, and the quarters a number on view 1 asked for.
-	let open = $state(null);
+	// The settings, kept in the address so a copied link opens this view.
+	let unknownLink = $state(false);
+	let linkRead = $state(false);
+	let copied = $state('');
+	let written = '';
+	const query = $derived(toQuery(viewOf(trail)));
+	$effect(() => {
+		if (!linkRead || query === written) return;
+		written = query;
+		copied = '';
+		unknownLink = false;
+		replaceState(location.pathname + (query ? '?' + query : '') + location.hash, {});
+	});
+	async function copyLink() {
+		try {
+			await navigator.clipboard.writeText(location.origin + location.pathname + (query ? '?' + query : '') + '#grid');
+			copied = 'Link copied.';
+		} catch {
+			copied = 'Copy failed. The link in the address bar opens this view.';
+		}
+	}
+
+	// The quarters a number on view 1 asked for.
 	const marked = $derived(
 		trail.driver ? G.programs.flatMap((p) => p.members.flatMap((m) => Object.values(m.cells))).filter((c) => c.driver === trail.driver) : []
 	);
 	const markedGap = $derived(marked.reduce((s, c) => s + c.gap_cents, 0));
 
 	const QS = ['1', '2', '3', '4'];
-	let sortBy = $state('id');
 	const groups = $derived(
 		G.programs.map((p) => ({
 			...p,
 			members:
-				sortBy === 'id' ? p.members : [...p.members].sort((a, b) => b.year_gap_cents - a.year_gap_cents)
+				trail.sort === 'id' ? p.members : [...p.members].sort((a, b) => b.year_gap_cents - a.year_gap_cents)
 		}))
 	);
 	const shade = (c) => (c.size === 0 ? 'nogap' : (c.gap_cents > 0 ? 'over-' : 'under-') + c.size);
@@ -61,8 +93,8 @@
 		</div>
 		<div class="sort" role="group" aria-label="Sort rows">
 			<span class="muted">Sort</span>
-			<button type="button" aria-pressed={sortBy === 'id'} onclick={() => (sortBy = 'id')}>By agreement</button>
-			<button type="button" aria-pressed={sortBy === 'gap'} onclick={() => (sortBy = 'gap')}>By year gap</button>
+			<button type="button" aria-pressed={trail.sort === 'id'} onclick={() => (trail.sort = 'id')}>By agreement</button>
+			<button type="button" aria-pressed={trail.sort === 'gap'} onclick={() => (trail.sort = 'gap')}>By year gap</button>
 		</div>
 	</div>
 
@@ -70,6 +102,14 @@
 		Select an agreement to open its working: what was booked, what was earned and the gap in each quarter, and what
 		is left of the gap once the named error is put right.
 	</p>
+	<p class="link-row">
+		<button type="button" class="copy" onclick={copyLink}>Copy link to this view</button>
+		<a href={'/summary' + (query ? '?' + query : '')}>Print this view on one page</a>
+		<span role="status">{copied}</span>
+	</p>
+	{#if unknownLink}
+		<p class="body" role="status">The link had a setting this page does not recognize, so the grid is shown unmarked and in order.</p>
+	{/if}
 	{#if trail.driver}
 		<p class="showing" aria-live="polite">
 			Marked: the {marked.length} {marked.length === 1 ? 'quarter' : 'quarters'}
@@ -101,7 +141,7 @@
 					{#each showAll || trail.driver ? p.members : p.members.slice(0, SHORT) as m (m.id)}
 						<tr role="row">
 							<th scope="row" class="text" role="rowheader">
-								<button class="src open" aria-expanded={open === m.id} onclick={() => (open = open === m.id ? null : m.id)}>{m.id === 'install_bonus' ? m.name : m.id}</button>
+								<button class="src open" aria-expanded={trail.open === m.id} onclick={() => (trail.open = trail.open === m.id ? null : m.id)}>{m.id === 'install_bonus' ? m.name : m.id}</button>
 								{#if m.id !== 'install_bonus'}<span class="muted name">{m.name}</span>{/if}
 							</th>
 							<td class="text method" role="cell" data-label="Booking method">
@@ -117,7 +157,7 @@
 							{/each}
 							<td class="num year" role="cell" data-label="Year to date">{signed(m.year_gap_cents)}</td>
 						</tr>
-						{#if open === m.id}
+						{#if trail.open === m.id}
 							<tr class="working" role="row">
 								<td colspan="7" role="cell">
 									<p class="working-title">Working for {m.id === 'install_bonus' ? m.name : m.id + ', ' + m.name}</p>
@@ -203,6 +243,35 @@
 	.swatch.nogap {
 		background: #fff;
 		border: 1px solid var(--ll-london-85);
+	}
+	.link-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 20px;
+		margin: 0 0 16px;
+		font-size: 15px;
+		color: var(--ll-london-20);
+	}
+	.link-row a {
+		color: var(--ll-chicago-20);
+		text-underline-offset: 2px;
+	}
+	.copy {
+		font-family: var(--ll-sans);
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--ll-chicago-20);
+		background: transparent;
+		border: 1px solid var(--ll-chicago-20);
+		border-radius: var(--ll-radius);
+		min-height: 44px;
+		padding: 8px 16px;
+		cursor: pointer;
+	}
+	.copy:hover {
+		color: var(--ll-chicago-10);
+		border-color: var(--ll-chicago-10);
 	}
 	.sort {
 		display: flex;

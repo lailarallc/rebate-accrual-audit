@@ -3,8 +3,24 @@
 	import V from '$lib/data/verdict.json';
 	import M from '$lib/data/method.json';
 	import R from '$lib/data/drift.json';
+	import G from '$lib/data/grid.json';
+	import { onMount } from 'svelte';
 	import { dollars, signed, pct, dir } from '$lib/format.js';
+	import { DEFAULT, SORTS, parseView, toQuery } from '$lib/view.js';
 	const q = 'Q' + V.quarter + ' ' + V.program_year;
+
+	// The settings a link carries: the error marked, the sort, and the agreement that is open.
+	const members = G.programs.flatMap((p) => p.members);
+	let view = $state.raw({ ...DEFAULT });
+	let unknown = $state(false);
+	onMount(() => {
+		const link = parseView(location.search, V.bridge.map((s) => s.key), members.map((m) => m.id));
+		view = link.view;
+		unknown = !link.known;
+	});
+	const step = $derived(V.bridge.find((s) => s.key === view.error));
+	const agreement = $derived(members.find((m) => m.id === view.agreement));
+	const named = (m) => (m.id === 'install_bonus' ? m.name : m.id + ', ' + m.name);
 </script>
 
 <svelte:head>
@@ -15,7 +31,7 @@
 
 <div class="lailara-container">
 	<p class="bar no-print">
-		<a href="/">Back to Reserve Math</a>
+		<a href={'/' + (toQuery(view) ? '?' + toQuery(view) + '#grid' : '')}>Back to Reserve Math</a>
 		<button onclick={() => window.print()}>Print or save as a PDF</button>
 	</p>
 
@@ -45,6 +61,12 @@
 		</p>
 
 		<h2>From the Reserve on the Books to the Reserve the Rules Support</h2>
+		{#if unknown}<p class="note" role="status">The link had a setting this page does not recognize, so the summary is shown with none.</p>{/if}
+		<p class="note settings">
+			<strong>Settings in effect:</strong>
+			{step ? 'Error marked: ' + step.label : 'No error marked'}. Sorted {SORTS[view.sort].toLowerCase()}.
+			{agreement ? 'Agreement open: ' + named(agreement) : 'No agreement open'}.
+		</p>
 		<table>
 			<thead>
 				<tr><th>Step</th><th class="num">Quarters</th><th class="num">Change</th><th class="num">Leaves</th></tr>
@@ -52,12 +74,26 @@
 			<tbody>
 				<tr class="total"><td>Booked to the rebate reserve through {q}</td><td class="num"></td><td class="num"></td><td class="num">{dollars(V.booked_cents)}</td></tr>
 				{#each V.bridge as s}
-					<tr><td>{s.label}</td><td class="num">{s.cells}</td><td class="num">{signed(-s.gap_cents)}</td><td class="num">{dollars(s.to_cents)}</td></tr>
+					<tr class:marked={s.key === view.error}><td>{s.label}{#if s.key === view.error} (marked){/if}</td><td class="num">{s.cells}</td><td class="num">{signed(-s.gap_cents)}</td><td class="num">{dollars(s.to_cents)}</td></tr>
 				{/each}
 				<tr class="total"><td>Earned under the program rules</td><td class="num">{V.cells}</td><td class="num">{signed(-V.gap_cents)}</td><td class="num">{dollars(V.earned_cents)}</td></tr>
 			</tbody>
 		</table>
 		<p class="note under">Each quarter's gap is counted under the one booking error that explains most of it.</p>
+
+		{#if agreement}
+			<h2>Working for {named(agreement)}</h2>
+			<table>
+				<thead>
+					<tr><th>Quarter</th><th>Named error</th><th class="num">Booked</th><th class="num">Earned</th><th class="num">Gap</th></tr>
+				</thead>
+				<tbody>
+					{#each Object.entries(agreement.cells) as [n, c]}
+						<tr><td>Q{n}</td><td>{c.driver === 'no_gap' ? 'None, inside the band' : c.driver_label}</td><td class="num">{dollars(c.booked_cents)}</td><td class="num">{dollars(c.earned_cents)}</td><td class="num">{signed(c.gap_cents)}</td></tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
 
 		<h2>The Mix of Booking Methods Set the Direction</h2>
 		<p>
@@ -162,6 +198,13 @@
 	.note {
 		font-size: 12px;
 		color: var(--ll-london-35);
+	}
+	.settings {
+		color: var(--ll-london-20);
+	}
+	.marked td {
+		font-weight: 600;
+		background: var(--ll-chicago-95);
 	}
 	.under {
 		margin-top: 6px;
