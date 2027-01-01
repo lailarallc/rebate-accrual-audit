@@ -3,6 +3,9 @@
 	import V from '$lib/data/verdict.json';
 	import D from '$lib/data/drills.json';
 	import { dollars, cents } from '$lib/format.js';
+	import { trail, viewOf } from '$lib/trail.svelte.js';
+	import { toQuery } from '$lib/view.js';
+	const query = $derived(toQuery(viewOf(trail)));
 	const first = D.drills[0];
 </script>
 
@@ -37,7 +40,7 @@
 		range.
 	</p>
 	<p class="body actions">
-		<a class="button" href="/summary">One-page summary to print or save as a PDF</a>
+		<a class="button" href={'/summary' + (query ? '?' + query : '')}>One-page summary to print or save as a PDF</a>
 		<a href="https://lailarallc.com/work/reserve-math" target="_blank" rel="noopener">Read the write-up</a>
 	</p>
 </section>
